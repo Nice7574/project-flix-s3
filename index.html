@@ -590,7 +590,7 @@
             </div>
             <h3 class="text-lg font-bold text-white">ESP32-S3 &amp; Custom CAD</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Dual-core 240 MHz ESP32-S3 N16R8 (16 MB Flash / 8 MB PSRAM) running ~2k lines of readable Flix C++, paired with 3D-printable STL/STEP frames (65 mm stock or extended 75 mm CAD arms).
+              Dual-core 240 MHz ESP32-S3 N16R8 (16 MB Flash / 8 MB PSRAM) running ~2k lines of readable Flix C++, paired with 3D-printable STL/STEP frames (55 mm).
             </p>
           </div>
 
@@ -760,7 +760,7 @@
             <div id="shipments-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
           </div>
 
-          <!-- Local Sourcing Box: Remaining Components to be Found / Added / Scrambled Together -->
+          <!-- Local Sourcing Box: Remaining Components to be Scrambled Together -->
           <div class="rounded-xl bg-[#070a10]/90 border border-cyan-500/25 p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -989,12 +989,12 @@
         },
         { partId: 'resistors', 
           item: 'Resistors', 
-          detail: '10 kΩ',
+          detail: '6x 10 kΩ',
           source: 'ORDER LINK',
           link: 'https://amzn.eu/d/0aOCtgGq',
           linkLabel: 'Order on Amazon.de',
         },
-        { partId: 'tape', item: 'Tape & Double-Sided Tape', detail: 'Insulation & mounting tape', source: 'BENCH / LAB' },
+        { partId: 'tape', item: 'Tape & Double-Sided Tape', detail: 'Insulation & mounting tape', source: 'ALREADY OWNED' },
       ],
       // Pre-Deployment Operations to work on while awaiting the supply drop
       interimOps: [
@@ -1004,7 +1004,7 @@
           title: 'Study & Run the Gazebo Simulation',
           desc: 'Read how the Flix Gazebo simulator runs the exact Arduino flight controller code in physics—test stabilization and Python flight scripts before a single real motor spins.',
           linkLabel: 'Open Simulation Docs',
-          linkUrl: 'https://github.com/okalachev/flix/blob/master/docs/simulation.md',
+          linkUrl: 'https://github.com/okalachev/flix/blob/master/gazebo/README.md',
         },
         {
           id: 'op_3dprint',
@@ -1012,12 +1012,12 @@
           title: '3D Print the Frame Parts at Uni',
           desc: 'Pull the STL/STEP models (Main Frame, Top Frame, 2x IMU Washers) from the repo and queue them on the university 3D printer (0.2 mm layer, 0.4 mm line, 100% infill).',
           linkLabel: 'Browse Frame Models',
-          linkUrl: 'https://github.com/okalachev/flix',
+          linkUrl: 'https://github.com/okalachev/flix/tree/master/docs/assets',
         },
         {
           id: 'op_recon',
           code: 'OP-03 // SCHEMATICS & CODE RECON',
-          title: 'Get Comfortable with Firmware & Wiring',
+          title: 'Get Comfortable with Firmware & Wiring & ASSEMBLY',
           desc: 'Review the ~2k-line Flix firmware architecture, the GY-91 SPI pinout, and the MOSFET pull-down wiring schematic so soldering day is effortless.',
           linkLabel: 'Read Assembly & Docs',
           linkUrl: 'https://github.com/okalachev/flix/blob/master/docs/assembly.md',
@@ -1821,7 +1821,7 @@
         id: 'props',
         name: 'Propellers (Rotors)',
         qty: '4x (2 CW, 2 CCW)',
-        spec: '65 mm (or 55 mm stock / 75 mm extended CAD) matching motor shaft',
+        spec: '55 mm matching motor shaft',
         note: 'Matched 2 CW (type A) and 2 CCW (type B) blades converting motor torque into lift while canceling net reaction yaw torque.',
         warning: null,
         badge: 'AWAITING DELIVERY',
@@ -3426,7 +3426,7 @@
         '## First Flight & Safety Protocol',
         '- Always verify motor spin and CW/CCW direction without propellers attached first.',
         '- Confirm GY-91 SPI orientation and PID response on the bench before indoor hover tests.',
-        '- Stock Flix arms fit 65 mm props; extend arm lengths in CAD if upgrading to 75 mm blades.',
+        '- Stock Flix arms fit 55 mm props.',
       ];
 
       const markdown = lines.join('\n');
