@@ -702,9 +702,6 @@
             <li>
               <strong class="text-white">Verify SPI Telemetry &amp; PID:</strong> Confirm GY-91 orientation, axis signs, and PID reaction on the bench before indoor hover tests.
             </li>
-            <li>
-              <strong class="text-white">75 mm Prop CAD Note:</strong> Stock Flix arms fit 65 mm props; if upgrading to 75 mm blades, extend arm lengths in CAD to maintain tip clearance.
-            </li>
           </ul>
         </div>
 
@@ -960,11 +957,11 @@
         { partId: 'esp32s3', item: 'Microcontroller Board (ESP32-S3)', qty: '1x', status: 'AWAITING DELIVERY' },
         { partId: 'gy91', item: 'IMU & Barometer (GY-91)', qty: '1x', status: 'AWAITING DELIVERY' },
         { partId: 'motors', item: 'Motors (8520 3.7V Brushed)', qty: '4x', status: 'AWAITING DELIVERY' },
-        { partId: 'props', item: 'Rotors / Propellers (65 / 75 mm)', qty: '4x', status: 'AWAITING DELIVERY' },
+        { partId: 'props', item: 'Rotors / Propellers (55 mm)', qty: '4x', status: 'AWAITING DELIVERY' },
         { partId: 'mosfets', item: 'MOSFETs (UMW 100N03A)', qty: '4x', status: 'AWAITING DELIVERY' },
         { partId: 'resistors', item: 'Resistors (10 kΩ)', qty: '6x', status: 'AWAITING DELIVERY' },
-        { partId: 'battery', item: '3.7V Li-Po Battery (25C, ~1000 mAh)', qty: '1x', status: 'AWAITING DELIVERY' },
-        { partId: 'charger', item: 'Li-Po Battery Charger (1S)', qty: '1x', status: 'AWAITING DELIVERY' },
+        { partId: 'battery', item: '3.7V Li-Po Battery (25C, ~1000 mAh)', qty: '2x', status: 'AWAITING DELIVERY' },
+        { partId: 'charger', item: 'Li-Po Battery Charger (1S)', qty: '2x', status: 'AWAITING DELIVERY' },
       ],
       // Remaining 9 components to be found, printed, or scrambled together locally
       localScramble: [
@@ -972,8 +969,8 @@
           partId: 'battery_cable',
           item: 'Battery Connector Cable',
           detail: '1x MX2.0 2P female',
-          source: 'ORDER LINK'
-          link: 'https://amz.eu/d/04HiKr7p',
+          source: 'ORDER LINK',
+          link: 'https://www.amazon.de/gp/product/B09M7MLC2G/ref=ewc_pr_img_2?smid=AE5BQTJHC6NVL&th=1',
           linkLabel: 'Order on Amazon.de',
         },
         { partId: 'screws_imu', item: 'Screws for IMU Mounting', detail: '2x M3x5 — Buy in hardware store or from cellar', source: 'HARDWARE STORE / CELLAR' },
@@ -987,7 +984,7 @@
           item: 'Wires',
           detail: '26 AWG silicone wire',
           source: 'ORDER LINK',
-          link: 'https://amzm.eu/d/0d2cLJnf',
+          link: 'https://www.amazon.de/-/en/gp/product/B0D1XRFYSN/ref=ewc_pr_img_1?smid=A1O6DRQQGB6QVP&th=1',
           linkLabel: 'Order on Amazon.de',
         },
         { partId: 'tape', item: 'Tape & Double-Sided Tape', detail: 'Insulation & mounting tape', source: 'BENCH / LAB' },
@@ -1812,6 +1809,15 @@
         note: 'High-RPM brushed actuators providing lift and differential thrust. Must be exact 3.7V (not 3.7V–6V ranged) and match the propeller shaft hole diameter.',
         warning: null,
         badge: 'EXACT 3.7V ONLY',
+      },
+      {
+        id: 'props',
+        name: 'Propellers (Rotors)',
+        qty: '4x (2 CW, 2 CCW)',
+        spec: '65 mm (or 55 mm stock / 75 mm extended CAD) matching motor shaft',
+        note: 'Matched 2 CW (type A) and 2 CCW (type B) blades converting motor torque into lift while canceling net reaction yaw torque.',
+        warning: null,
+        badge: 'AWAITING DELIVERY',
       },
       {
         id: 'mosfets',
