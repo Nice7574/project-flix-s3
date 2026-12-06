@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIRECTIVE: MK-S3 // CLASSIFIED DOSSIER</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Deep Classified Blueprint Grid Background */
+    body {
+      background-color: #070a10;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.032) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.08), transparent 55%);
+      background-size: 38px 38px, 38px 38px, 100% 100%;
+      background-attachment: fixed;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CRT / Tactical Scanline Texture */
+    .scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 3px,
+        rgba(0, 0, 0, 0.14) 4px
+      );
+      pointer-events: none;
+    }
+
+    /* Redacted Classified Text Blocks */
+    .redacted {
+      display: inline-block;
+      background-color: #1e293b;
+      color: transparent;
+      border-radius: 3px;
+      padding: 0 6px;
+      user-select: none;
+      letter-spacing: 0.05em;
+      box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.15);
+    }
+
+    /* Classified Stamps */
+    .stamp-secret {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.4);
+    }
+    .stamp-declassified {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.45), 0 0 22px rgba(16, 185, 129, 0.18);
+    }
+
+    /* Smooth Screen Transitions */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .screen.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Radar & Rotor Animations */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .animate-spin-slow {
+      transform-origin: center;
+      animation: spinSlow 16s linear infinite;
+    }
+    .animate-spin-cw {
+      transform-origin: center;
+      animation: spinSlow 4s linear infinite;
+    }
+    .animate-spin-ccw {
+      transform-origin: center;
+      animation: spinReverse 4s linear infinite;
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    /* Approaching Drone Launch Overlay Animations */
+    @keyframes droneApproach {
+      0% { transform: scale(0.14) translateY(42px) rotate(-9deg); opacity: 0.25; }
+      35% { transform: scale(0.45) translateY(14px) rotate(6deg); opacity: 0.9; }
+      70% { transform: scale(0.85) translateY(-6px) rotate(-3deg); opacity: 1; }
+      100% { transform: scale(1.18) translateY(0px) rotate(0deg); opacity: 1; }
+    }
+    @keyframes rotorBlurSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes rotorBlurSpinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes navBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+    @keyframes warpPulse {
+      0% { transform: scale(0.8); opacity: 0.15; }
+      50% { transform: scale(1.12); opacity: 0.55; }
+      100% { transform: scale(1.35); opacity: 0.1; }
+    }
+    .drone-approaching {
+      animation: droneApproach 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .rotor-blur-cw {
+      transform-origin: center;
+      animation: rotorBlurSpin 0.22s linear infinite;
+    }
+    .rotor-blur-ccw {
+      transform-origin: center;
+      animation: rotorBlurSpinCCW 0.22s linear infinite;
+    }
+    .nav-led-blink {
+      animation: navBlink 0.55s steps(2, start) infinite;
+    }
+    .warp-ring {
+      transform-origin: center;
+      animation: warpPulse 1.4s ease-out infinite;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070a10; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ===================================================================== -->
+  <!-- TOP CLASSIFIED MISSION-CONTROL NAVIGATION BAR                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#070a10]/90 border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Brand / Classified File ID -->
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+        <div class="flex items-center gap-2.5">
+          <span class="relative flex h-2.5 w-2.5">
+            <span id="nav-dot-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+            <span id="nav-dot-core" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+          </span>
+          <span id="nav-title" class="font-mono font-bold tracking-wider text-sm sm:text-base text-white">
+            DIRECTIVE: <span class="text-cyan-400">MK-S3</span>
+          </span>
+        </div>
+        <span id="nav-status-pill" class="sm:hidden font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40">
+          LOCKED
+        </span>
+      </div>
+
+      <!-- 4-Stage Sequential Navigation Pills (03 & 04 locked until decrypted) -->
+      <nav aria-label="Mission Stages" class="flex items-center gap-1 sm:gap-2 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+        <button id="nav-1" onclick="navigateTo(1)" class="nav-btn flex-1 sm:flex-none whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200">
+          01 Dossier
+        </button>
+        <button id="nav-2" onclick="navigateTo(2)" class="nav-btn flex-1 sm:flex-none whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200">
+          02 Decryption
+        </button>
+        <button id="nav-3" onclick="navigateTo(3)" class="nav-btn flex-1 sm:flex-none whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200">
+          03 Declassified
+        </button>
+        <button id="nav-4" onclick="navigateTo(4)" class="nav-btn flex-1 sm:flex-none whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200">
+          04 Build &amp; ETA
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 1: ULTRA-MYSTERIOUS CLASSIFIED OPENER (NO SPOILERS!)         -->
+    <!-- =================================================================== -->
+    <section id="screen-1" class="screen active">
+      <div class="relative rounded-2xl bg-[#0e1420]/95 border border-slate-800 shadow-2xl overflow-hidden p-6 sm:p-10 lg:p-12">
+        <!-- Subtle Scanline Overlay -->
+        <div class="scanlines absolute inset-0"></div>
+
+        <!-- Corner Blueprint Reticles -->
+        <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-cyan-500/40 rounded-tl-2xl pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-rose-500/30 rounded-tr-2xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-rose-500/30 rounded-bl-2xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-cyan-500/40 rounded-br-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Column: Cryptic Classified Briefing -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="stamp-secret font-mono text-[11px] font-bold px-3 py-1 rounded bg-rose-500/10 text-rose-300 border border-rose-500/40">
+                EYES ONLY // MECH-DIVISION
+              </span>
+              <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/35">
+                CLEARANCE: LOCKED
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">
+                // INCOMING ENCRYPTED TRANSMISSION — FILE #20
+              </p>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                DIRECTIVE: <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-300">MK-S3</span>
+              </h1>
+            </div>
+
+            <!-- Classified Metadata Terminal Box -->
+            <div class="font-mono text-xs bg-[#070a10]/90 border border-slate-800 rounded-xl p-4 space-y-1.5 text-slate-400">
+              <div><span class="text-slate-500">RECIPIENT :</span> <span class="text-white">BIRTHDAY OPERATIVE (MECH-ENG)</span></div>
+              <div><span class="text-slate-500">HARDWARE  :</span> <span class="redacted">AUTONOMOUS QUADCOPTER</span> <span class="text-rose-400">[REDACTED]</span></div>
+              <div><span class="text-slate-500">OBJECTIVE :</span> <span class="redacted">BUILD, SOLDER &amp; FLY</span> <span class="text-rose-400">[ENCRYPTED]</span></div>
+              <div><span class="text-slate-500">DELIVERY  :</span> <span class="text-amber-300">CONTAINED IN FINAL ARCHIVE</span></div>
+            </div>
+
+            <div class="space-y-3.5 text-slate-300 text-base sm:text-lg leading-relaxed">
+              <p>
+                <strong class="text-white">Happy Birthday.</strong> Standard gifts are for civilians. You have been assigned a classified, hands-on engineering dossier engineered specifically for your skillset.
+              </p>
+              <p class="text-sm sm:text-base text-slate-400">
+                The hardware blueprints, bill of materials, and arrival coordinates are currently encrypted. Pass the 10-stage Mech-Division verification protocol to unlock what is waiting for you.
+              </p>
+            </div>
+
+            <!-- Primary CTA -->
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <button onclick="navigateTo(2)" class="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-base shadow-[0_0_25px_rgba(34,211,238,0.3)] hover:shadow-[0_0_35px_rgba(34,211,238,0.5)] transition-all duration-200 cursor-pointer w-full sm:w-auto">
+                <span>Initiate Decryption</span>
+                <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              <span class="font-mono text-xs text-slate-500">10 STAGES // AES-MECH</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Mysterious Encrypted Radar (NO DRONE SILHOUETTE YET!) -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+              <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-[0_0_20px_rgba(34,211,238,0.18)]">
+                <!-- Outer Concentric Rings -->
+                <circle cx="150" cy="150" r="136" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 6" />
+                <circle cx="150" cy="150" r="102" fill="none" stroke="#1e293b" stroke-width="1" />
+                <circle cx="150" cy="150" r="68" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 5" />
+                <circle cx="150" cy="150" r="34" fill="#070a10" stroke="#22d3ee" stroke-width="1.5" opacity="0.8" />
+
+                <!-- Tactical Crosshairs -->
+                <line x1="150" y1="10" x2="150" y2="290" stroke="#1e293b" stroke-width="1" />
+                <line x1="10" y1="150" x2="290" y2="150" stroke="#1e293b" stroke-width="1" />
+
+                <!-- Rotating Radar Sweep -->
+                <g class="animate-spin-slow">
+                  <path d="M150,150 L150,14 A136,136 0 0,1 246,54 Z" fill="url(#radarGrad)" opacity="0.35" />
+                  <line x1="150" y1="150" x2="150" y2="14" stroke="#22d3ee" stroke-width="1.5" opacity="0.85" />
+                </g>
+
+                <!-- Cryptic Unknown Target Blips -->
+                <circle cx="195" cy="96" r="3.5" fill="#f43f5e" class="animate-pulse-glow" />
+                <circle cx="104" cy="192" r="2.5" fill="#f59e0b" class="animate-pulse-glow" style="animation-delay: 0.8s;" />
+
+                <!-- Padlock / Cipher Core -->
+                <rect x="139" y="147" width="22" height="17" rx="3" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8" />
+                <path d="M144 147 V141 A6 6 0 0 1 156 141 V147" fill="none" stroke="#22d3ee" stroke-width="1.8" />
+                <circle cx="150" cy="155" r="2" fill="#f43f5e" />
+
+                <defs>
+                  <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="mt-2 font-mono text-[11px] text-rose-400/90 tracking-[0.2em] uppercase">
+              SIGNAL ENCRYPTED // CLEARANCE REQUIRED
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 2: PROGRESSIVE 10-STEP CRYPTIC-TO-CLEAR DECRYPTION           -->
+    <!-- =================================================================== -->
+    <section id="screen-2" class="screen">
+      <div class="space-y-6">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">STAGE 02 // CIPHER VERIFICATION</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Decryption Sequence &amp; Readiness</h2>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span id="clearance-badge" class="stamp-secret font-mono text-xs font-bold px-3 py-1 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40">
+              TOP SECRET
+            </span>
+            <button id="quiz-reset-btn" onclick="handleQuizReset()" class="font-mono text-[11px] px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition-colors cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Decryption Progress Bar -->
+        <div class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-4 sm:p-5 space-y-2.5">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span id="quiz-progress-label" class="text-cyan-300 font-semibold">DECRYPTION PROGRESS: 0 / 10</span>
+            <span id="quiz-score-label" class="text-slate-400">VERIFIED: 0 / 0</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 transition-all duration-500 ease-out rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- PART A: Progressive 10-Question Card -->
+        <div id="quiz-card" class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="quiz-question-tag" class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+              CIPHER 01 / 10
+            </span>
+            <span id="quiz-status-badge" class="font-mono text-xs text-amber-400">
+              AWAITING INPUT
+            </span>
+          </div>
+
+          <h3 id="quiz-question-text" class="text-lg sm:text-xl font-semibold text-white leading-snug"></h3>
+
+          <!-- Dynamic Multiple-Choice Options -->
+          <div id="quiz-options" class="space-y-3"></div>
+
+          <!-- B.Eng. Engineering Brief Feedback Box -->
+          <div id="quiz-feedback" class="hidden rounded-xl p-4 sm:p-5 text-sm leading-relaxed border space-y-2"></div>
+
+          <!-- Quiz Navigation Footer -->
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80">
+            <button id="quiz-prev-btn" onclick="prevQuizQuestion()" class="px-4 py-2 rounded-xl font-mono text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              &larr; Previous
+            </button>
+
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl font-bold text-sm bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all cursor-pointer">
+              Next Cipher &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- PART B: Compact Hardware Readiness Toggles (Revealed after Q10) -->
+        <div id="readiness-panel" class="hidden rounded-2xl bg-[#0e1420]/95 border border-emerald-500/40 shadow-[0_0_30px_rgba(16,185,129,0.08)] p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+                FINAL GATE // LAB READINESS
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-2">Signal Clear — Arm Your Lab Gear</h3>
+              <p class="text-sm text-slate-300 mt-0.5">
+                Confirm your equipment is ready to declassify the MK-S3 dossier:
+              </p>
+            </div>
+            <span id="readiness-count" class="font-mono text-xs text-slate-400">0 / 3 ARMED</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button onclick="toggleReadiness('printer')" id="toggle-printer" class="p-4 rounded-xl bg-slate-900/80 hover:bg-slate-800/80 border border-slate-700/80 transition-all duration-200 flex flex-col justify-between gap-3 text-left cursor-pointer">
+              <div>
+                <div class="font-semibold text-white text-sm">University 3D Printer</div>
+                <div class="text-xs text-slate-400 mt-0.5">For custom CAD airframe fabrication</div>
+              </div>
+              <span class="toggle-pill self-start font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-800 text-slate-400 border border-slate-700">
+                STANDBY
+              </span>
+            </button>
+
+            <button onclick="toggleReadiness('solder')" id="toggle-solder" class="p-4 rounded-xl bg-slate-900/80 hover:bg-slate-800/80 border border-slate-700/80 transition-all duration-200 flex flex-col justify-between gap-3 text-left cursor-pointer">
+              <div>
+                <div class="font-semibold text-white text-sm">Soldering Station</div>
+                <div class="text-xs text-slate-400 mt-0.5">For MOSFET power stage &amp; wiring</div>
+              </div>
+              <span class="toggle-pill self-start font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-800 text-slate-400 border border-slate-700">
+                STANDBY
+              </span>
+            </button>
+
+            <button onclick="toggleReadiness('xbox')" id="toggle-xbox" class="p-4 rounded-xl bg-slate-900/80 hover:bg-slate-800/80 border border-slate-700/80 transition-all duration-200 flex flex-col justify-between gap-3 text-left cursor-pointer">
+              <div>
+                <div class="font-semibold text-white text-sm">Xbox Controller</div>
+                <div class="text-xs text-slate-400 mt-0.5">For Wi-Fi / MAVLink manual flight</div>
+              </div>
+              <span class="toggle-pill self-start font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-800 text-slate-400 border border-slate-700">
+                STANDBY
+              </span>
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="unlock-hint" class="font-mono text-xs text-slate-400">
+              ARM ALL 3 SWITCHES TO DECLASSIFY DOSSIER
+            </p>
+            <button id="unlock-btn" onclick="unlockMission()" disabled class="w-full sm:w-auto py-3.5 px-7 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all duration-300 bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span id="unlock-btn-text">Arm All 3 Switches to Decrypt</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 3: THE BIG DECLASSIFIED REVEAL ("PROJECT FLIX // MK-S3")     -->
+    <!-- =================================================================== -->
+    <section id="screen-3" class="screen">
+      <div class="space-y-8">
+        <div class="rounded-2xl bg-gradient-to-br from-[#0e1420] via-[#0c1a2c] to-[#0e1420] border border-emerald-400/45 shadow-[0_0_40px_rgba(16,185,129,0.12)] p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Reveal Text -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 stamp-declassified font-mono text-xs font-bold px-3.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/50">
+                <span>&#10003;</span> DECLASSIFIED // PROJECT FLIX MK-S3
+              </div>
+
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                Build &amp; Fly Your Own <span class="text-cyan-400">Flix MK-S3</span> Autonomous Drone
+              </h2>
+
+              <p id="reveal-description" class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                Your secret birthday mission is revealed: you are building, soldering, 3D-printing, and programming an open-source <strong class="text-white">Flix</strong> autonomous micro-quadcopter upgraded with an <strong class="text-cyan-300">ESP32-S3 N16R8</strong> dual-core flight computer and a <strong class="text-cyan-300">GY-91 9-axis SPI IMU</strong>.
+              </p>
+
+              <!-- Primary Links -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a id="github-reveal-link" href="https://github.com/okalachev/flix" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-sm sm:text-base transition-all shadow-lg w-full sm:w-auto">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                  <span>View Flix on GitHub</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+
+                <button onclick="navigateTo(4)" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm sm:text-base transition-all shadow-[0_0_20px_rgba(34,211,238,0.3)] cursor-pointer w-full sm:w-auto">
+                  <span>Open Build Manifest &amp; ETA</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- MK-S3 Quadcopter Blueprint Diagram (Revealed ONLY here!) -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div class="w-full max-w-xs rounded-2xl bg-[#070a10]/90 border border-slate-800 p-4">
+                <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 mb-2">
+                  <span>SCHEMATIC: MK-S3 X-QUAD</span>
+                  <span class="text-cyan-400">ESP32-S3 + GY-91</span>
+                </div>
+                <svg viewBox="0 0 320 280" class="w-full h-auto">
+                  <defs>
+                    <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.6" />
+                    </pattern>
+                  </defs>
+                  <rect width="320" height="280" fill="url(#smallGrid)" rx="8" />
+
+                  <!-- Front Indicator -->
+                  <polygon points="160,14 152,28 168,28" fill="#22d3ee" />
+                  <text x="160" y="42" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">FRONT (YAW 0°)</text>
+
+                  <!-- X-Frame Arms -->
+                  <line x1="80" y1="78" x2="240" y2="218" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+                  <line x1="240" y1="78" x2="80" y2="218" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+                  <line x1="80" y1="78" x2="240" y2="218" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+                  <line x1="240" y1="78" x2="80" y2="218" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+
+                  <!-- Center ESP32-S3 / GY-91 Core -->
+                  <rect x="124" y="112" width="72" height="72" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="2" />
+                  <rect x="134" y="122" width="52" height="24" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+                  <text x="160" y="137" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="7.5" font-weight="bold">ESP32-S3</text>
+                  <rect x="138" y="152" width="44" height="20" rx="2" fill="#1e293b" stroke="#f59e0b" stroke-width="1" />
+                  <text x="160" y="165" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono" font-size="7.5" font-weight="bold">GY-91 SPI</text>
+
+                  <!-- Rotors -->
+                  <circle cx="80" cy="78" r="32" fill="#070a10" fill-opacity="0.45" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="8 4" class="animate-spin-cw" />
+                  <circle cx="80" cy="78" r="10" fill="#1e293b" stroke="#22d3ee" stroke-width="2" />
+                  <text x="80" y="40" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="9" font-weight="bold">M1 • CW ↻</text>
+
+                  <circle cx="240" cy="78" r="32" fill="#070a10" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="8 4" class="animate-spin-ccw" />
+                  <circle cx="240" cy="78" r="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+                  <text x="240" y="40" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono" font-size="9" font-weight="bold">M2 • CCW ↺</text>
+
+                  <circle cx="80" cy="218" r="32" fill="#070a10" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="8 4" class="animate-spin-ccw" />
+                  <circle cx="80" cy="218" r="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+                  <text x="80" y="266" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono" font-size="9" font-weight="bold">M3 • CCW ↺</text>
+
+                  <circle cx="240" cy="218" r="32" fill="#070a10" fill-opacity="0.45" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="8 4" class="animate-spin-cw" />
+                  <circle cx="240" cy="218" r="10" fill="#1e293b" stroke="#22d3ee" stroke-width="2" />
+                  <text x="240" y="266" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="9" font-weight="bold">M4 • CW ↻</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Capability Feature Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-6 space-y-3 hover:border-cyan-500/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">ESP32-S3 &amp; Custom CAD</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Dual-core 240 MHz ESP32-S3 N16R8 (16 MB Flash / 8 MB PSRAM) running ~2k lines of readable Flix C++, paired with 3D-printable STL/STEP frames (65 mm stock or extended 75 mm CAD arms).
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-6 space-y-3 hover:border-amber-500/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Xbox Controller &amp; MAVLink</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Fly from your laptop using an <strong class="text-white">Xbox controller</strong> over Wi-Fi / MAVLink via QGroundControl, or send custom autonomous flight commands from Python scripts.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-6 space-y-3 hover:border-emerald-500/40 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Real-Time PID &amp; Gazebo Sim</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              High-speed SPI telemetry from the GY-91 (9-axis + BMP280 barometer) enables crisp PID tuning, sensor fusion experiments, and full physics testing in Gazebo before takeoff.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 4: PARTS CHECKLIST, LAUNCH GATE & COUNTDOWN AT COMPLETE END  -->
+    <!-- =================================================================== -->
+    <section id="screen-4" class="screen">
+      <div class="space-y-7">
+        <!-- Header & Actions -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">STAGE 04 // MK-S3 BILL OF MATERIALS</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Hardware Manifest &amp; Build Hub</h2>
+            <p class="text-sm text-slate-400 mt-1">
+              Check off each component as it arrives or clears bench inspection. State persists automatically.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="copy-md-btn" onclick="copyPartsMarkdown()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 font-mono text-xs font-semibold transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span id="copy-md-text">Copy Parts List (Markdown)</span>
+            </button>
+
+            <button id="reset-btn" onclick="handleResetClick()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-700 font-mono text-xs transition-all cursor-pointer">
+              <span id="reset-btn-text">Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Progress Bar -->
+        <div class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-5 space-y-3">
+          <div class="flex items-center justify-between font-mono text-xs sm:text-sm">
+            <span class="text-slate-300 font-semibold">HARDWARE READINESS PROGRESS</span>
+            <span id="progress-label" class="text-cyan-400 font-bold">0 / 9 Parts Ready — 0%</span>
+          </div>
+          <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500 ease-out rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 9-Item MK-S3 Parts Checklist -->
+        <div id="parts-list" class="space-y-3"></div>
+
+        <!-- Launch Construction Gate (Unlocks at 9/9) -->
+        <div id="launch-panel" class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-6 transition-all duration-300">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span id="launch-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="font-mono text-xs uppercase tracking-widest text-slate-400">LAUNCH CONSTRUCTION // FINAL GATE</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Authorize Flix MK-S3 Build</h3>
+              <p id="launch-status-text" class="font-mono text-xs text-amber-400">
+                LOCKED — 9 PARTS REMAINING TO AUTHORIZE BUILD LAUNCH
+              </p>
+            </div>
+
+            <button id="launch-github-btn" onclick="triggerDroneLaunch()" disabled class="w-full md:w-auto px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all duration-300 bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>Start Constructing on GitHub</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- First Flight & Safety Notes -->
+        <div class="rounded-2xl bg-amber-500/5 border border-amber-500/30 p-6 space-y-3">
+          <div class="flex items-center gap-2.5 text-amber-400">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <h3 class="font-mono font-bold text-sm sm:text-base tracking-wide uppercase">First Flight &amp; Bench Safety Protocol</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside leading-relaxed">
+            <li>
+              <strong class="text-white">Props Off First:</strong> Always verify motor spin, MOSFET switching, and CW/CCW direction <strong class="text-amber-300">without propellers attached</strong> before first flight.
+            </li>
+            <li>
+              <strong class="text-white">Verify SPI Telemetry &amp; PID:</strong> Confirm GY-91 orientation, axis signs, and PID reaction on the bench before indoor hover tests.
+            </li>
+            <li>
+              <strong class="text-white">75 mm Prop CAD Note:</strong> Stock Flix arms fit 65 mm props; if upgrading to 75 mm blades, extend arm lengths in CAD to maintain tip clearance.
+            </li>
+          </ul>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- COMPLETE END: CLASSIFIED TARGET HARDWARE ARRIVAL COUNTDOWN      -->
+        <!-- =============================================================== -->
+        <div class="relative rounded-2xl bg-gradient-to-b from-[#0e1420] to-[#080c14] border border-cyan-500/35 shadow-[0_0_35px_rgba(34,211,238,0.08)] p-6 sm:p-8 space-y-6 overflow-hidden">
+          <div class="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-cyan-500/40 rounded-tl-2xl pointer-events-none"></div>
+          <div class="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-cyan-500/40 rounded-br-2xl pointer-events-none"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
+                FINAL TRANSMISSION // SUPPLY DROP ETA
+              </p>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">
+                Target Hardware Arrival Countdown
+              </h3>
+            </div>
+            <span id="countdown-status-tag" class="self-start sm:self-auto font-mono text-xs font-bold px-3 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">
+              T-MINUS ACTIVE
+            </span>
+          </div>
+
+          <!-- Large Countdown Readout -->
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-4 text-center max-w-xl mx-auto">
+            <div class="rounded-xl bg-[#070a10] border border-slate-800 py-4 px-2">
+              <div id="cd-days" class="font-mono text-3xl sm:text-4xl font-extrabold text-white">00</div>
+              <div class="font-mono text-[10px] sm:text-xs text-slate-400 uppercase mt-1">Days</div>
+            </div>
+            <div class="rounded-xl bg-[#070a10] border border-slate-800 py-4 px-2">
+              <div id="cd-hours" class="font-mono text-3xl sm:text-4xl font-extrabold text-white">00</div>
+              <div class="font-mono text-[10px] sm:text-xs text-slate-400 uppercase mt-1">Hours</div>
+            </div>
+            <div class="rounded-xl bg-[#070a10] border border-slate-800 py-4 px-2">
+              <div id="cd-mins" class="font-mono text-3xl sm:text-4xl font-extrabold text-white">00</div>
+              <div class="font-mono text-[10px] sm:text-xs text-slate-400 uppercase mt-1">Mins</div>
+            </div>
+            <div class="rounded-xl bg-[#070a10] border border-slate-800 py-4 px-2">
+              <div id="cd-secs" class="font-mono text-3xl sm:text-4xl font-extrabold text-cyan-400">00</div>
+              <div class="font-mono text-[10px] sm:text-xs text-slate-400 uppercase mt-1">Secs</div>
+            </div>
+          </div>
+
+          <div id="countdown-date-label" class="font-mono text-xs text-slate-400 text-center">
+            CALCULATING ARRIVAL WINDOW...
+          </div>
+
+          <!-- Compact Shipment Status Strip -->
+          <div id="shipments-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-slate-800/80"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN APPROACHING DRONE LAUNCH OVERLAY                          -->
+  <!-- ===================================================================== -->
+  <div id="drone-launch-overlay" class="hidden fixed inset-0 z-[100] bg-[#05080f]/95 backdrop-blur-md flex flex-col items-center justify-center p-6 overflow-hidden">
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-cyan-500/20 warp-ring"></div>
+      <div class="absolute w-48 h-48 sm:w-64 sm:h-64 rounded-full border border-emerald-400/20 warp-ring" style="animation-delay: 0.45s;"></div>
+    </div>
+
+    <div class="relative z-10 font-mono text-xs text-cyan-400/80 tracking-[0.25em] uppercase mb-6">
+      // FLIGHT TELEMETRY UPLINK ACTIVE
+    </div>
+
+    <div id="approaching-drone-wrap" class="relative z-10 w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+      <svg viewBox="0 0 320 320" class="w-full h-full drop-shadow-[0_0_28px_rgba(34,211,238,0.35)]">
+        <line x1="76" y1="84" x2="244" y2="236" stroke="#334155" stroke-width="14" stroke-linecap="round" />
+        <line x1="244" y1="84" x2="76" y2="236" stroke="#334155" stroke-width="14" stroke-linecap="round" />
+        <line x1="76" y1="84" x2="244" y2="236" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+        <line x1="244" y1="84" x2="76" y2="236" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+
+        <rect x="122" y="114" width="76" height="92" rx="14" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5" />
+        <rect x="136" y="128" width="48" height="32" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+        <text x="160" y="148" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="9.5" font-weight="bold">MK-S3</text>
+
+        <circle cx="136" cy="182" r="5" fill="#ef4444" class="nav-led-blink" />
+        <circle cx="184" cy="182" r="5" fill="#10b981" class="nav-led-blink" style="animation-delay: 0.25s;" />
+
+        <g transform="translate(76, 84)">
+          <circle r="44" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="2" stroke-dasharray="18 10" class="rotor-blur-cw" />
+          <circle r="10" fill="#0f172a" stroke="#22d3ee" stroke-width="2" />
+        </g>
+        <g transform="translate(244, 84)">
+          <circle r="44" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="18 10" class="rotor-blur-ccw" />
+          <circle r="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+        </g>
+        <g transform="translate(76, 236)">
+          <circle r="44" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="18 10" class="rotor-blur-ccw" />
+          <circle r="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+        </g>
+        <g transform="translate(244, 236)">
+          <circle r="44" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="2" stroke-dasharray="18 10" class="rotor-blur-cw" />
+          <circle r="10" fill="#0f172a" stroke="#22d3ee" stroke-width="2" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="relative z-10 mt-6 text-center space-y-4 max-w-md">
+      <p id="launch-telemetry-msg" class="font-mono text-sm sm:text-base font-bold text-cyan-300 tracking-wider">
+        ARMING MOTORS...
+      </p>
+
+      <div id="launch-fallback-actions" class="hidden flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <a id="github-overlay-link" href="https://github.com/okalachev/flix" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm transition-all">
+          <span>Open GitHub Manually</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+        <button onclick="closeDroneLaunchOverlay()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-mono text-xs font-semibold transition-all cursor-pointer">
+          Return to Hub
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-800/80 py-6 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-500">
+      <span>DIRECTIVE: MK-S3 // CLASSIFIED BIRTHDAY EDITION</span>
+      <span>EYES ONLY // MECH-DIVISION</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MISSION_CONFIG & APPLICATION LOGIC                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * MISSION_CONFIG — CUSTOMIZE DATES, SHIPMENTS & REPO URL HERE
+     * =========================================================================
+     */
+    const MISSION_CONFIG = {
+      repoUrl: 'https://github.com/okalachev/flix',
+      // Target hardware arrival date (ISO 8601 format) — displayed ONLY at the complete end!
+      targetArrivalISO: '2026-12-18T17:00:00Z',
+      shipments: [
+        { item: 'ESP32-S3 N16R8 + GY-91 SPI', eta: 'Dec 12, 2026', status: 'CLEARED FOR LAB' },
+        { item: '8520 3.7V Motors + 65/75 mm Props', eta: 'Dec 15, 2026', status: 'IN TRANSIT' },
+        { item: 'UMW 100N03A + 10 kΩ + 26 AWG', eta: 'Dec 16, 2026', status: 'IN TRANSIT' },
+        { item: '1S LiPo (800–1000 mAh 25C, MX2.0)', eta: 'Dec 18, 2026', status: 'AWAITING DELIVERY' },
+        { item: '3D-Printed Frame (Uni CAD Queue)', eta: 'Lab Ready', status: 'CLEARED FOR LAB' },
+        { item: 'Flix Firmware + Gazebo Sim', eta: 'Available Now', status: 'CLEARED FOR LAB' },
+      ],
+    };
+
+    const STORAGE_KEYS = {
+      PARTS: 'mks3_classified_parts_v1',
+      UNLOCKED: 'mks3_classified_unlocked_v1',
+      QUIZ: 'mks3_classified_quiz_v1',
+    };
+
+    /**
+     * Progressive 10-Question Quiz:
+     * Q1–Q4: Completely cryptic (zero mention of drones/quadcopters/Flix)
+     * Q5–Q7: Signals emerging (differential lift, sensor fusion, 1S LiPo sag)
+     * Q8–Q10: Signal clear (ESP32-S3 + GY-91, 65/75 mm CAD arms, props-off safety)
+     */
+    const QUIZ_DATA = [
+      {
+        tag: 'CIPHER 01 // ROTATIONAL MECHANICS',
+        question: 'A free-floating machine uses spinning actuators to accelerate air downward, yet its central chassis begins violently spinning in the opposite direction. What principle causes this, and how do you cancel it without adding a tail fin?',
+        options: [
+          'Electromagnetic induction — wrap the chassis in copper foil.',
+          'Newton\'s 3rd Law & conservation of angular momentum — pair equal CW and CCW actuators so reaction torques sum to zero.',
+          'Bernoulli\'s principle — make the central body heavier than the actuators.',
+          'Harmonic resonance — spin each actuator at a different prime RPM.',
+        ],
+        correct: 1,
+        brief: 'Every spinning rotor exerts an equal and opposite reaction torque on the structure. Pairing 2 clockwise (CW) and 2 counter-clockwise (CCW) rotors cancels net yaw moment to zero without needing a tail rotor.',
+      },
+      {
+        tag: 'CIPHER 02 // SIGNAL PROCESSING',
+        question: 'You estimate an object\'s orientation solely by integrating an angular-rate sensor over time (θ(t) = θ₀ + ∫ω dt). Even when completely motionless on a desk, the calculated angle slowly drifts away. Why?',
+        options: [
+          'The microcontroller runs out of floating-point memory after 10 seconds.',
+          'Earth\'s gravity reverses the sign of the integral every minute.',
+          'Integrating even a tiny constant zero-rate bias accumulates unbounded linear drift (b·t) over time.',
+          'Angular-rate sensors cannot measure angles below 30 degrees.',
+        ],
+        correct: 2,
+        brief: 'In calculus, integrating a tiny constant bias b yields b·t, which grows without bound. Real MEMS gyroscopes always have small thermal bias, so raw integration alone cannot hold a true level reference.',
+      },
+      {
+        tag: 'CIPHER 03 // CONTROL THEORY',
+        question: 'You are balancing an inherently unstable inverted system using a PID feedback loop. The system overshoots its target and oscillates like an undamped spring. Which term adds virtual damping to tame the ringing?',
+        options: [
+          'Proportional (P) — multiplies instantaneous error by a gain.',
+          'Integral (I) — sums historical error to eliminate steady-state offset.',
+          'Derivative (D) — opposes rapid rate-of-change (de/dt) to damp overshoot.',
+          'Open-loop feedforward — ignores sensor measurements completely.',
+        ],
+        correct: 2,
+        brief: 'In a 2nd-order rotational system, Kp acts like torsional spring stiffness while Kd acts like viscous damping. Increasing Kd opposes angular velocity, absorbing overshoot energy so the system settles cleanly.',
+      },
+      {
+        tag: 'CIPHER 04 // POWER ELECTRONICS',
+        question: 'A 3.3V logic pin can safely output ~20 mA, but a compact brushed DC actuator draws 2–3 A under load. Why do we switch it with a verified logic-level N-channel MOSFET (like UMW 100N03A) and avoid problematic KIA 100N03A batches?',
+        options: [
+          'A true logic-level MOSFET reaches low R_DS(on) at V_GS = 3.3V so it switches full current via PWM without overheating; poor-threshold parts stay resistive and overheat.',
+          'MOSFETs convert 3.7V DC into 120V AC.',
+          'KIA variants are optical sensors that block Wi-Fi signals.',
+          'Connecting two 3.3V GPIO pins in parallel safely supplies 5 A.',
+        ],
+        correct: 0,
+        brief: 'At 3.3V gate drive, a MOSFET with too high a threshold voltage stays partially ON in its resistive region, wasting I²·R heat and starving the load. Verified logic-level MOSFETs like UMW 100N03A saturate cleanly.',
+      },
+      {
+        tag: 'CIPHER 05 // CIRCUIT PROTECTION',
+        question: 'During the brief milliseconds a microcontroller takes to boot, its GPIO pins float at undefined voltages. What passive component guarantees MOSFET-driven actuators stay safely OFF at power-up?',
+        options: [
+          'A 50 A fuse wired in series with the USB port.',
+          'A 10 kΩ pull-down resistor from each MOSFET gate to ground.',
+          'A capacitor wired directly across the LiPo charger.',
+          'An LED placed across the SPI clock line.',
+        ],
+        correct: 1,
+        brief: 'MOSFET gates act like tiny capacitors—stray charge on a floating boot pin can trigger full-power spin-up. Four 10 kΩ pull-downs hold gates safely at 0V during boot, while two extra 10 kΩ resistors form a battery voltage divider.',
+      },
+      {
+        tag: 'CIPHER 06 // SENSOR FUSION',
+        question: 'To compute drift-free 3D roll and pitch in real time, a system merges a fast gyroscope (clean short-term, drifts long-term) with an accelerometer (tracks gravity long-term, noisy under vibration). What is this called?',
+        options: [
+          'Sensor fusion (Complementary, Madgwick, or Kalman filtering).',
+          'Fast Fourier audio compression.',
+          'Pulse-Width Modulation (PWM) stepping.',
+          'Static linear regression once per minute.',
+        ],
+        correct: 0,
+        brief: 'Sensor fusion trusts the gyroscope for high-frequency rotation while using the accelerometer\'s gravity vector to continuously correct long-term drift—delivering rock-solid attitude estimates.',
+      },
+      {
+        tag: 'CIPHER 07 // POWER DELIVERY & SAG',
+        question: 'A compact 1S 3.7V LiPo (800–1000 mAh 25C) powers four high-burst actuators over 26 AWG silicone wire. Why can an optional 5V step-up boost converter still prevent mid-operation resets?',
+        options: [
+          'It doubles the battery\'s energy capacity in milliamp-hours.',
+          'Burst current causes transient battery voltage sag (V = V_oc − I·R_int); a 5V boost keeps the flight computer\'s power rail rock-solid against brownouts.',
+          'It eliminates the need for 10 kΩ pull-down resistors.',
+          'It cools the motors using Peltier refrigeration.',
+        ],
+        correct: 1,
+        brief: 'Under sudden full-throttle demand, internal cell and connector resistance can briefly pull a 1S LiPo below 3.5V. Boosting the avionics rail to 5V isolates the microcontroller from brownout resets.',
+      },
+      {
+        tag: 'CIPHER 08 // AVIONICS ARCHITECTURE',
+        question: 'Now the signal is clearing: why pair a dual-core 240 MHz ESP32-S3 N16R8 with a GY-91 9-axis IMU wired over SPI instead of I2C?',
+        options: [
+          'SPI delivers multi-MHz low-latency sensor reads for tight PID loops, while dual cores separate real-time flight stabilization from Wi-Fi/MAVLink telemetry.',
+          'SPI disables the gyroscope so only the BMP280 barometer runs.',
+          'The two CPU cores mechanically spin two of the rotors.',
+          'I2C cannot transmit negative angles.',
+        ],
+        correct: 0,
+        brief: 'High-speed SPI minimizes IMU read latency and phase lag. Meanwhile, Core 1 runs the deterministic Flix flight loop while Core 0 handles Wi-Fi / MAVLink / Xbox controller bridging with 16 MB Flash & 8 MB PSRAM to spare.',
+      },
+      {
+        tag: 'CIPHER 09 // PROPULSION & CAD CLEARANCE',
+        question: 'Your 8520 coreless motors must be exact 3.7V rated (not 3.7V–6V) with 1.0 mm shafts. If you upgrade from stock 65 mm propellers to 75 mm propellers, what CAD adjustment is mandatory?',
+        options: [
+          'None — 75 mm blades drop straight onto the stock 65 mm frame.',
+          'Extend the 3D-printed arm geometry in CAD to preserve positive blade-tip clearance, and verify exact 3.7V windings for full RPM on 1S power.',
+          'Reverse all four motors so blades push air upward.',
+          'Print the frame at 5% infill so the arms bend away from the props.',
+        ],
+        correct: 1,
+        brief: '3.7V–6V motors have lower KV and spin too slowly on a 1S LiPo. Upgrading from 65 mm to 75 mm props adds 10 mm across adjacent rotor diameters, requiring longer CAD arms so blade tips never collide.',
+      },
+      {
+        tag: 'CIPHER 10 // FINAL BENCH PROTOCOL',
+        question: 'You\'ve soldered the ESP32-S3, GY-91, MOSFETs, and 8520 motors onto your 3D-printed Flix frame. What is the mandatory Mech-Division safety rule before first power-up?',
+        options: [
+          'Press-fit all propellers tightly and test at 100% throttle indoors.',
+          'Keep ALL propellers removed! Verify CW/CCW spin orientation, IMU axis signs, and PID response safely on the bench first.',
+          'Disable the IMU so the drone ignores tilt during testing.',
+          'Charge the 1S LiPo to 6.0V for extra lift margin.',
+        ],
+        correct: 1,
+        brief: 'A single inverted IMU axis or swapped motor pin creates positive feedback and instant full-throttle runaway. Always verify motor direction and PID stabilization on the bench with propellers OFF first.',
+      },
+    ];
+
+    /**
+     * Complete 9-Item MK-S3 Hardware & Build Checklist
+     */
+    const PARTS_DATA = [
+      {
+        id: 'esp32s3',
+        name: 'Flight Computer (MCU)',
+        qty: '1x',
+        spec: 'ESP32-S3 N16R8 (240 MHz Dual-Core, 16 MB Flash, 8 MB PSRAM)',
+        note: 'The upgraded brain of MK-S3. Runs the ~2k-line open-source Flix firmware on one core for deterministic PID loops while the second core handles Wi-Fi / MAVLink telemetry and Xbox controller control.',
+        warning: null,
+        badge: 'DUAL-CORE S3',
+      },
+      {
+        id: 'imu',
+        name: '9-Axis SPI IMU + Barometer',
+        qty: '1x',
+        spec: 'GY-91 (MPU-9250 9-Axis IMU + BMP280 Barometer, SPI Bus)',
+        note: 'High-speed SPI inertial sensor board mounted rigidly and flat near the center of gravity. Streams low-latency gyro/accel data for real-time sensor fusion plus barometric pressure for altitude experiments.',
+        warning: null,
+        badge: 'SPI BUS',
+      },
+      {
+        id: 'motors',
+        name: 'Brushed Coreless Motors',
+        qty: '4x (2 CW, 2 CCW)',
+        spec: '8520 3.7V brushed coreless motors — 1.0 mm shaft, exact 3.7V rating',
+        note: 'Lightweight, high-RPM coreless actuators generating lift and differential thrust. Must be exact 3.7V-rated windings (avoid 3.7V–6V variants, which spin too slowly on a 1S LiPo).',
+        warning: null,
+        badge: 'EXACT 3.7V ONLY',
+      },
+      {
+        id: 'props',
+        name: 'Propellers (1.0 mm Shaft)',
+        qty: '4x (2 CW, 2 CCW)',
+        spec: '65 mm (stock Flix frame) or 75 mm (requires longer CAD arms)',
+        note: 'Matched CW/CCW blades press-fit onto 1.0 mm motor shafts to cancel yaw torque. 65 mm fits stock STL arms directly; 75 mm boosts thrust margin but requires extending arm clearance in CAD.',
+        warning: null,
+        badge: '65 MM / 75 MM CAD',
+      },
+      {
+        id: 'mosfets',
+        name: 'Logic-Level MOSFETs',
+        qty: '4x',
+        spec: 'UMW 100N03A (or verified 3.3V logic-level N-channel analog)',
+        note: 'High-speed PWM power switches allowing 3.3V ESP32-S3 GPIOs to throttle 2–3 A per motor channel cleanly with minimal voltage drop.',
+        warning: 'DO NOT use KIA 100N03A — problematic batches fail to fully saturate at 3.3V gate drive, causing overheating or weak thrust.',
+        badge: null,
+      },
+      {
+        id: 'resistors',
+        name: 'Pull-Down & Divider Resistors',
+        qty: '6x',
+        spec: '10 kΩ resistors + 26 AWG flexible silicone wire',
+        note: 'Four 10 kΩ resistors act as MOSFET gate pull-downs (safe OFF on boot), two form a battery voltage divider for ADC telemetry, and 26 AWG silicone wire handles motor current without transmitting vibration.',
+        warning: null,
+        badge: null,
+      },
+      {
+        id: 'lipo',
+        name: '1S High-Discharge LiPo Battery',
+        qty: '1x',
+        spec: '1S 3.7V LiPo (800–1000 mAh, 25C, MX2.0 connector + 1S charger)',
+        note: '25C discharge rating provides 20–25 A burst headroom to minimize voltage sag during aggressive throttle punches while keeping takeoff weight agile.',
+        warning: null,
+        badge: '25C // MX2.0',
+      },
+      {
+        id: 'boost',
+        name: 'Optional: 5V Boost Converter',
+        qty: '1x',
+        spec: 'Compact 5V step-up boost module',
+        note: 'Isolates the ESP32-S3 avionics rail from transient 1S LiPo voltage sag under heavy throttle, preventing mid-flight brownout resets.',
+        warning: null,
+        badge: 'OPTIONAL',
+      },
+      {
+        id: 'frame',
+        name: '3D-Printed X-Frame (CAD)',
+        qty: '1 set',
+        spec: 'Flix Repository STL/STEP Models (University 3D Printer)',
+        note: 'Lightweight PLA/PETG X-frame printed at the university lab. Keeps motors, ESP32-S3, and GY-91 rigidly aligned—extend arm lengths in CAD if running 75 mm props.',
+        warning: null,
+        badge: 'UNI 3D PRINT',
+      },
+    ];
+
+    /**
+     * Application State
+     */
+    const state = {
+      currentScreen: 1,
+      quizIndex: 0,
+      quizAnswers: {},
+      quizCompleted: false,
+      readiness: { printer: false, solder: false, xbox: false },
+      missionUnlocked: false,
+      checkedParts: {},
+      resetConfirmPending: false,
+      quizResetConfirmPending: false,
+      launchTimers: [],
+    };
+
+    /**
+     * Boot Application
+     */
+    function init() {
+      document.getElementById('github-reveal-link').href = MISSION_CONFIG.repoUrl;
+      document.getElementById('github-overlay-link').href = MISSION_CONFIG.repoUrl;
+
+      try {
+        if (localStorage.getItem(STORAGE_KEYS.UNLOCKED) === 'true') {
+          state.missionUnlocked = true;
+          state.quizCompleted = true;
+          state.readiness = { printer: true, solder: true, xbox: true };
+        }
+
+        const savedQuiz = localStorage.getItem(STORAGE_KEYS.QUIZ);
+        if (savedQuiz) {
+          const parsed = JSON.parse(savedQuiz);
+          if (parsed && typeof parsed === 'object') {
+            state.quizIndex = Number.isInteger(parsed.quizIndex)
+              ? Math.min(Math.max(parsed.quizIndex, 0), QUIZ_DATA.length - 1)
+              : 0;
+            state.quizAnswers = parsed.quizAnswers || {};
+            state.quizCompleted = !!parsed.quizCompleted || state.missionUnlocked;
+          }
+        }
+
+        const savedParts = localStorage.getItem(STORAGE_KEYS.PARTS);
+        if (savedParts) {
+          state.checkedParts = JSON.parse(savedParts) || {};
+        }
+      } catch (err) {
+        console.warn('LocalStorage unavailable; using session-only mode.', err);
+      }
+
+      renderQuizQuestion();
+      renderPartsList();
+      renderShipmentsStrip();
+      startCountdown();
+      updateProgress();
+      syncReadinessUI();
+      updateNavUI();
+    }
+
+    /**
+     * Screen Navigation (Screens 3 & 4 strictly locked until decrypted)
+     */
+    function navigateTo(screenNum) {
+      if ((screenNum === 3 || screenNum === 4) && !state.missionUnlocked) {
+        return;
+      }
+
+      state.currentScreen = screenNum;
+      document.querySelectorAll('.screen').forEach((el) => el.classList.remove('active'));
+      const target = document.getElementById(`screen-${screenNum}`);
+      if (target) target.classList.add('active');
+
+      updateNavUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavUI() {
+      // Update top status dot & title once declassified
+      const dotPing = document.getElementById('nav-dot-ping');
+      const dotCore = document.getElementById('nav-dot-core');
+      const navTitle = document.getElementById('nav-title');
+      const statusPill = document.getElementById('nav-status-pill');
+
+      if (state.missionUnlocked) {
+        if (dotPing) dotPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
+        if (dotCore) dotCore.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400';
+        if (navTitle) navTitle.innerHTML = 'PROJECT FLIX // <span class="text-cyan-400">MK-S3</span>';
+        if (statusPill) {
+          statusPill.textContent = 'OPEN';
+          statusPill.className = 'sm:hidden font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+        }
+      } else {
+        if (dotPing) dotPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75';
+        if (dotCore) dotCore.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500';
+        if (navTitle) navTitle.innerHTML = 'DIRECTIVE: <span class="text-cyan-400">MK-S3</span>';
+        if (statusPill) {
+          statusPill.textContent = 'LOCKED';
+          statusPill.className = 'sm:hidden font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40';
+        }
+      }
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`nav-${i}`);
+        if (!btn) continue;
+
+        const isLocked = (i === 3 || i === 4) && !state.missionUnlocked;
+        const isActive = state.currentScreen === i;
+        btn.disabled = isLocked;
+
+        if (isActive) {
+          btn.className = 'nav-btn flex-1 sm:flex-none whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200 bg-cyan-500/15 text-cyan-300 border-cyan-400/60 font-semibold shadow-[0_0_12px_rgba(34,211,238,0.2)] cursor-pointer';
+        } else if (isLocked) {
+          btn.className = 'nav-btn flex-1 sm:flex-none whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200 bg-slate-900/40 text-slate-600 border-slate-800/60 cursor-not-allowed';
+        } else {
+          btn.className = 'nav-btn flex-1 sm:flex-none whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200 bg-slate-900/70 text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white cursor-pointer';
+        }
+      }
+    }
+
+    /**
+     * Screen 2: Progressive 10-Step Quiz Logic
+     */
+    function saveQuizState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.QUIZ,
+          JSON.stringify({
+            quizIndex: state.quizIndex,
+            quizAnswers: state.quizAnswers,
+            quizCompleted: state.quizCompleted,
+          })
+        );
+      } catch (err) {
+        console.warn('Could not persist quiz state.', err);
+      }
+    }
+
+    function handleQuizReset() {
+      const btn = document.getElementById('quiz-reset-btn');
+      if (!state.quizResetConfirmPending) {
+        state.quizResetConfirmPending = true;
+        btn.textContent = 'Confirm?';
+        btn.className = 'font-mono text-[11px] px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/50 transition-colors cursor-pointer';
+        setTimeout(() => {
+          if (state.quizResetConfirmPending) {
+            state.quizResetConfirmPending = false;
+            btn.textContent = 'Reset';
+            btn.className = 'font-mono text-[11px] px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition-colors cursor-pointer';
+          }
+        }, 3000);
+        return;
+      }
+
+      state.quizResetConfirmPending = false;
+      state.quizIndex = 0;
+      state.quizAnswers = {};
+      state.quizCompleted = false;
+      saveQuizState();
+      btn.textContent = 'Reset';
+      btn.className = 'font-mono text-[11px] px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition-colors cursor-pointer';
+      renderQuizQuestion();
+      syncReadinessUI();
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_DATA[state.quizIndex];
+      const total = QUIZ_DATA.length;
+      const answeredCount = Object.keys(state.quizAnswers).length;
+      const correctCount = Object.entries(state.quizAnswers).filter(
+        ([idx, ans]) => QUIZ_DATA[Number(idx)] && QUIZ_DATA[Number(idx)].correct === ans
+      ).length;
+
+      document.getElementById('quiz-progress-label').textContent = `DECRYPTION PROGRESS: ${answeredCount} / ${total}`;
+      document.getElementById('quiz-score-label').textContent = `VERIFIED: ${correctCount} / ${answeredCount}`;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      const badge = document.getElementById('clearance-badge');
+      if (state.quizIndex <= 3) {
+        badge.textContent = 'TOP SECRET';
+        badge.className = 'stamp-secret font-mono text-xs font-bold px-3 py-1 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40';
+      } else if (state.quizIndex <= 6) {
+        badge.textContent = 'DECRYPTING';
+        badge.className = 'stamp-secret font-mono text-xs font-bold px-3 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/40';
+      } else {
+        badge.textContent = 'SIGNAL CLEAR';
+        badge.className = 'stamp-declassified font-mono text-xs font-bold px-3 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+      }
+
+      document.getElementById('quiz-question-tag').textContent = q.tag;
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      const selectedIdx = state.quizAnswers[state.quizIndex];
+      const hasAnswered = selectedIdx !== undefined;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('quiz-options').innerHTML = q.options
+        .map((optText, idx) => {
+          let classes = 'bg-slate-900/80 hover:bg-slate-800/90 border-slate-700/80';
+          let letterClasses = 'bg-slate-800 text-slate-300';
+
+          if (hasAnswered) {
+            if (idx === q.correct) {
+              classes = 'bg-emerald-500/15 border-emerald-500';
+              letterClasses = 'bg-emerald-500/30 text-emerald-200';
+            } else if (idx === selectedIdx && idx !== q.correct) {
+              classes = 'bg-rose-500/15 border-rose-500';
+              letterClasses = 'bg-rose-500/30 text-rose-200';
+            } else {
+              classes = 'bg-slate-900/40 border-slate-800/70 opacity-60';
+            }
+          }
+
+          return `
+            <button onclick="selectQuizOption(${idx})" class="w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-start gap-3 cursor-pointer ${classes}">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded mt-0.5 shrink-0 ${letterClasses}">${letters[idx]}</span>
+              <span class="text-sm sm:text-base text-slate-200">${optText}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const statusBadge = document.getElementById('quiz-status-badge');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (hasAnswered) {
+        const isCorrect = selectedIdx === q.correct;
+        statusBadge.textContent = isCorrect ? 'VERIFIED ✓' : 'LOGGED // REVIEW';
+        statusBadge.className = isCorrect
+          ? 'font-mono text-xs font-bold text-emerald-400'
+          : 'font-mono text-xs font-bold text-amber-400';
+
+        feedbackEl.className = isCorrect
+          ? 'rounded-xl p-4 sm:p-5 text-sm leading-relaxed border space-y-2 bg-emerald-500/10 border-emerald-500/40 text-emerald-100'
+          : 'rounded-xl p-4 sm:p-5 text-sm leading-relaxed border space-y-2 bg-amber-500/10 border-amber-500/40 text-amber-100';
+
+        feedbackEl.innerHTML = `
+          <div class="font-mono text-xs font-bold tracking-wider uppercase ${isCorrect ? 'text-emerald-300' : 'text-amber-300'}">
+            ${isCorrect ? '✓ VERIFIED' : '✗ REVIEW — CORRECT ANSWER HIGHLIGHTED'} // MECH-ENG BRIEF
+          </div>
+          <p class="text-slate-200 leading-relaxed">${q.brief}</p>
+        `;
+
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent =
+          state.quizIndex === total - 1
+            ? 'Proceed to Lab Readiness ↓'
+            : 'Next Cipher →';
+      } else {
+        statusBadge.textContent = 'AWAITING INPUT';
+        statusBadge.className = 'font-mono text-xs text-amber-400';
+        feedbackEl.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      }
+
+      prevBtn.disabled = state.quizIndex === 0;
+
+      const readinessPanel = document.getElementById('readiness-panel');
+      if (state.quizCompleted) {
+        readinessPanel.classList.remove('hidden');
+      } else {
+        readinessPanel.classList.add('hidden');
+      }
+    }
+
+    function selectQuizOption(idx) {
+      state.quizAnswers[state.quizIndex] = idx;
+      if (state.quizIndex === QUIZ_DATA.length - 1) {
+        state.quizCompleted = true;
+      }
+      saveQuizState();
+      renderQuizQuestion();
+      checkUnlockReady();
+    }
+
+    function prevQuizQuestion() {
+      if (state.quizIndex > 0) {
+        state.quizIndex--;
+        saveQuizState();
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (state.quizIndex < QUIZ_DATA.length - 1) {
+        state.quizIndex++;
+        saveQuizState();
+        renderQuizQuestion();
+      } else {
+        state.quizCompleted = true;
+        saveQuizState();
+        renderQuizQuestion();
+        document.getElementById('readiness-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    /**
+     * Hardware Readiness Switches & Mission Unlock
+     */
+    function toggleReadiness(key) {
+      state.readiness[key] = !state.readiness[key];
+      syncReadinessUI();
+      checkUnlockReady();
+    }
+
+    function syncReadinessUI() {
+      const keys = ['printer', 'solder', 'xbox'];
+      let armedCount = 0;
+
+      keys.forEach((key) => {
+        const isArmed = state.readiness[key];
+        if (isArmed) armedCount++;
+        const btn = document.getElementById(`toggle-${key}`);
+        if (!btn) return;
+        const pill = btn.querySelector('.toggle-pill');
+
+        if (isArmed) {
+          btn.classList.remove('border-slate-700/80', 'bg-slate-900/80');
+          btn.classList.add('border-emerald-500/60', 'bg-emerald-500/10');
+          pill.textContent = 'ARMED ✓';
+          pill.className = 'toggle-pill self-start font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        } else {
+          btn.classList.remove('border-emerald-500/60', 'bg-emerald-500/10');
+          btn.classList.add('border-slate-700/80', 'bg-slate-900/80');
+          pill.textContent = 'STANDBY';
+          pill.className = 'toggle-pill self-start font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-800 text-slate-400 border border-slate-700';
+        }
+      });
+
+      const countEl = document.getElementById('readiness-count');
+      if (countEl) {
+        countEl.textContent = `${armedCount} / 3 ARMED`;
+        countEl.className = armedCount === 3 ? 'font-mono text-xs font-bold text-emerald-400' : 'font-mono text-xs text-slate-400';
+      }
+
+      checkUnlockReady();
+    }
+
+    function checkUnlockReady() {
+      const allArmed = state.readiness.printer && state.readiness.solder && state.readiness.xbox;
+      const ready = state.quizCompleted && allArmed;
+      const btn = document.getElementById('unlock-btn');
+      const btnText = document.getElementById('unlock-btn-text');
+      const hint = document.getElementById('unlock-hint');
+      if (!btn) return;
+
+      if (ready) {
+        btn.disabled = false;
+        btn.className = 'w-full sm:w-auto py-3.5 px-7 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all duration-300 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.4)] cursor-pointer';
+        btnText.textContent = 'Declassify & Reveal Mission';
+        hint.textContent = 'ALL SYSTEMS GREEN // CLEARANCE GRANTED';
+        hint.className = 'font-mono text-xs text-emerald-400';
+      } else {
+        btn.disabled = true;
+        btn.className = 'w-full sm:w-auto py-3.5 px-7 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all duration-300 bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed';
+        btnText.textContent = 'Arm All 3 Switches to Decrypt';
+        hint.textContent = 'ARM ALL 3 SWITCHES TO DECLASSIFY DOSSIER';
+        hint.className = 'font-mono text-xs text-slate-400';
+      }
+    }
+
+    function unlockMission() {
+      state.missionUnlocked = true;
+      try {
+        localStorage.setItem(STORAGE_KEYS.UNLOCKED, 'true');
+      } catch (err) {
+        console.warn('Could not persist unlock state.', err);
+      }
+      navigateTo(3);
+    }
+
+    /**
+     * Screen 4: Parts Checklist, Progress & Launch Gate
+     */
+    function renderPartsList() {
+      const container = document.getElementById('parts-list');
+      if (!container) return;
+
+      container.innerHTML = PARTS_DATA.map((part) => {
+        const isChecked = !!state.checkedParts[part.id];
+
+        let badgeHtml = '';
+        if (part.badge) {
+          let badgeColor = 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+          if (part.badge === 'OPTIONAL') badgeColor = 'bg-slate-800 text-slate-300 border-slate-700';
+          else if (part.badge === 'UNI 3D PRINT') badgeColor = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+          else if (part.badge === 'DUAL-CORE S3' || part.badge === 'SPI BUS') badgeColor = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35';
+          badgeHtml = `<span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded border ${badgeColor}">${part.badge}</span>`;
+        }
+
+        const warningHtml = part.warning
+          ? `
+            <div class="mt-2.5 flex items-start gap-2 rounded-lg bg-rose-500/10 border border-rose-500/40 px-3 py-2 text-xs text-rose-200 leading-relaxed">
+              <span class="font-mono font-bold text-rose-400 shrink-0">WARNING:</span>
+              <span>${part.warning}</span>
+            </div>
+          `
+          : '';
+
+        return `
+          <div
+            role="checkbox"
+            aria-checked="${isChecked}"
+            tabindex="0"
+            onclick="togglePart('${part.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePart('${part.id}');}"
+            class="group rounded-2xl border p-4 sm:p-5 transition-all duration-200 cursor-pointer select-none ${
+              isChecked
+                ? 'bg-emerald-500/5 border-emerald-500/40'
+                : 'bg-[#0e1420]/95 hover:bg-[#141c2c] border-slate-800 hover:border-slate-700'
+            }"
+          >
+            <div class="flex items-start gap-4">
+              <div class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all ${
+                isChecked
+                  ? 'bg-emerald-400 border-emerald-400 text-slate-950'
+                  : 'bg-slate-900 border-slate-600 group-hover:border-cyan-400'
+              }">
+                ${
+                  isChecked
+                    ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>'
+                    : ''
+                }
+              </div>
+
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-bold text-base sm:text-lg transition-colors ${isChecked ? 'text-slate-400 line-through' : 'text-white'}">
+                    ${part.name}
+                  </h3>
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                    ${part.qty}
+                  </span>
+                  ${badgeHtml}
+                </div>
+
+                <p class="font-mono text-xs sm:text-sm ${isChecked ? 'text-slate-500' : 'text-sky-300'}">
+                  ${part.spec}
+                </p>
+
+                <p class="text-xs sm:text-sm leading-relaxed ${isChecked ? 'text-slate-500' : 'text-slate-300'}">
+                  ${part.note}
+                </p>
+
+                ${warningHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePart(partId) {
+      state.checkedParts[partId] = !state.checkedParts[partId];
+      try {
+        localStorage.setItem(STORAGE_KEYS.PARTS, JSON.stringify(state.checkedParts));
+      } catch (err) {
+        console.warn('Could not persist checked parts.', err);
+      }
+      renderPartsList();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = PARTS_DATA.length;
+      const checkedCount = PARTS_DATA.filter((p) => state.checkedParts[p.id]).length;
+      const remaining = total - checkedCount;
+      const percent = Math.round((checkedCount / total) * 100);
+
+      document.getElementById('progress-label').textContent = `${checkedCount} / ${total} Parts Ready — ${percent}%`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+
+      const panel = document.getElementById('launch-panel');
+      const dot = document.getElementById('launch-status-dot');
+      const statusText = document.getElementById('launch-status-text');
+      const launchBtn = document.getElementById('launch-github-btn');
+
+      if (checkedCount === total) {
+        panel.className = 'rounded-2xl bg-gradient-to-r from-emerald-500/10 via-[#0e1420] to-cyan-500/10 border border-emerald-400/50 shadow-[0_0_30px_rgba(16,185,129,0.15)] p-6 transition-all duration-300';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+        statusText.textContent = 'ALL SYSTEMS VERIFIED — READY FOR BUILD';
+        statusText.className = 'font-mono text-xs font-bold text-emerald-400';
+        launchBtn.disabled = false;
+        launchBtn.className = 'w-full md:w-auto px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all duration-300 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.4)] cursor-pointer';
+        launchBtn.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>Start Constructing on GitHub</span>
+        `;
+      } else {
+        panel.className = 'rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-6 transition-all duration-300';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-600';
+        statusText.textContent = `LOCKED — ${remaining} ${remaining === 1 ? 'PART' : 'PARTS'} REMAINING TO AUTHORIZE BUILD LAUNCH`;
+        statusText.className = 'font-mono text-xs text-amber-400';
+        launchBtn.disabled = true;
+        launchBtn.className = 'w-full md:w-auto px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all duration-300 bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed';
+        launchBtn.innerHTML = `
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Start Constructing on GitHub</span>
+        `;
+      }
+    }
+
+    /**
+     * Approaching Drone Animation & GitHub Launch
+     */
+    function triggerDroneLaunch() {
+      const overlay = document.getElementById('drone-launch-overlay');
+      const droneWrap = document.getElementById('approaching-drone-wrap');
+      const telemetryMsg = document.getElementById('launch-telemetry-msg');
+      const fallbackActions = document.getElementById('launch-fallback-actions');
+
+      state.launchTimers.forEach((t) => clearTimeout(t));
+      state.launchTimers = [];
+
+      fallbackActions.classList.add('hidden');
+      telemetryMsg.textContent = 'ARMING MOTORS...';
+      telemetryMsg.className = 'font-mono text-sm sm:text-base font-bold text-cyan-300 tracking-wider';
+
+      droneWrap.classList.remove('drone-approaching');
+      overlay.classList.remove('hidden');
+      void droneWrap.offsetWidth;
+      droneWrap.classList.add('drone-approaching');
+
+      state.launchTimers.push(
+        setTimeout(() => {
+          telemetryMsg.textContent = 'PID LOOP LOCKED...';
+          telemetryMsg.className = 'font-mono text-sm sm:text-base font-bold text-amber-300 tracking-wider';
+        }, 800)
+      );
+
+      state.launchTimers.push(
+        setTimeout(() => {
+          telemetryMsg.textContent = 'TARGET LOCKED — LAUNCHING FLIX REPOSITORY...';
+          telemetryMsg.className = 'font-mono text-sm sm:text-base font-bold text-emerald-400 tracking-wider';
+        }, 1650)
+      );
+
+      state.launchTimers.push(
+        setTimeout(() => {
+          window.open(MISSION_CONFIG.repoUrl, '_blank', 'noopener,noreferrer');
+          fallbackActions.classList.remove('hidden');
+        }, 2400)
+      );
+    }
+
+    function closeDroneLaunchOverlay() {
+      state.launchTimers.forEach((t) => clearTimeout(t));
+      state.launchTimers = [];
+      document.getElementById('drone-launch-overlay')?.classList.add('hidden');
+    }
+
+    /**
+     * Complete-End Target Arrival Countdown & Shipment Strip
+     */
+    function startCountdown() {
+      const targetMs = new Date(MISSION_CONFIG.targetArrivalISO).getTime();
+      const dateLabel = document.getElementById('countdown-date-label');
+
+      if (!isNaN(targetMs) && dateLabel) {
+        const formatted = new Date(targetMs).toLocaleDateString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+        dateLabel.textContent = `ESTIMATED ARRIVAL WINDOW: ${formatted}`;
+      }
+
+      function tick() {
+        const diff = Math.max(0, targetMs - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+
+        const tag = document.getElementById('countdown-status-tag');
+        if (diff === 0 && tag) {
+          tag.textContent = 'ARRIVAL WINDOW REACHED';
+          tag.className = 'self-start sm:self-auto font-mono text-xs font-bold px-3 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+        }
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function renderShipmentsStrip() {
+      const strip = document.getElementById('shipments-strip');
+      if (!strip) return;
+
+      strip.innerHTML = MISSION_CONFIG.shipments
+        .map((s) => {
+          let cls = 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+          if (s.status === 'CLEARED FOR LAB') cls = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+          else if (s.status === 'IN TRANSIT') cls = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40';
+
+          return `
+            <div class="rounded-xl bg-[#070a10]/90 border border-slate-800 p-3.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border ${cls}">${s.status}</span>
+                <span class="font-mono text-[10px] text-slate-500">${s.eta}</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-200">${s.item}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Copy Markdown Parts List & Inline Two-Click Reset
+     */
+    function copyPartsMarkdown() {
+      const lines = [
+        '# PROJECT FLIX // MK-S3 — Hardware Manifest',
+        `Repo: ${MISSION_CONFIG.repoUrl}`,
+        '',
+        ...PARTS_DATA.map((p) => {
+          const mark = state.checkedParts[p.id] ? 'x' : ' ';
+          let line = `- [${mark}] **${p.name} (${p.qty})**: ${p.spec}`;
+          if (p.warning) line += `\n  - ⚠️ ${p.warning}`;
+          return line;
+        }),
+        '',
+        '## Bench & Flight Safety',
+        '- Keep propellers OFF during initial motor spin and PID bench testing.',
+        '- Stock Flix frame fits 65 mm props; extend CAD arms for 75 mm props.',
+      ];
+
+      const textarea = document.createElement('textarea');
+      textarea.value = lines.join('\n');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showCopySuccess();
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textarea.value).then(showCopySuccess);
+        }
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function showCopySuccess() {
+      const btnText = document.getElementById('copy-md-text');
+      if (!btnText) return;
+      const original = btnText.textContent;
+      btnText.textContent = 'Copied!';
+      setTimeout(() => {
+        btnText.textContent = original;
+      }, 2000);
+    }
+
+    function handleResetClick() {
+      const btnText = document.getElementById('reset-btn-text');
+      if (!state.resetConfirmPending) {
+        state.resetConfirmPending = true;
+        btnText.textContent = 'Confirm Reset?';
+        setTimeout(() => {
+          state.resetConfirmPending = false;
+          btnText.textContent = 'Reset';
+        }, 3000);
+        return;
+      }
+
+      state.resetConfirmPending = false;
+      state.checkedParts = {};
+      try {
+        localStorage.removeItem(STORAGE_KEYS.PARTS);
+      } catch (err) {
+        console.warn('Could not clear localStorage.', err);
+      }
+      btnText.textContent = 'Reset';
+      renderPartsList();
+      updateProgress();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
