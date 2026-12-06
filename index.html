@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DIRECTIVE: MK-S3 // CLASSIFIED DOSSIER</title>
 
+  <!-- Web Hosting, Privacy & Spoiler-Free Link Preview Metadata -->
+  <meta name="description" content="EYES ONLY // BLACK-OPS FLIGHT DIVISION. Encrypted birthday transmission awaiting operative readiness evaluation." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#070a10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DIRECTIVE: MK-S3 // CLASSIFIED DOSSIER" />
+  <meta property="og:description" content="EYES ONLY // BLACK-OPS FLIGHT DIVISION. Pass the classified readiness test to prove you are cleared for deployment." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="DIRECTIVE: MK-S3 // CLASSIFIED DOSSIER" />
+  <meta name="twitter:description" content="EYES ONLY // BLACK-OPS FLIGHT DIVISION. Encrypted transmission awaiting operative verification." />
+
+  <!-- Inline SVG Tactical Reticle Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a10'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2322d3ee' stroke-width='3' stroke-dasharray='8 5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23f43f5e'/%3E%3C/svg%3E" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -161,6 +175,15 @@
       animation: warpPulse 1.4s ease-out infinite;
     }
 
+    /* Tactical Clearance Unlocked HUD Toast */
+    @keyframes toastSlideIn {
+      0% { transform: translate(-50%, 24px) scale(0.96); opacity: 0; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+    .toast-active {
+      animation: toastSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     /* Subtle Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #070a10; }
@@ -197,7 +220,7 @@
           01 Dossier
         </button>
         <button id="nav-2" onclick="navigateTo(2)" class="nav-btn flex-1 sm:flex-none whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200">
-          02 Decryption
+          02 Readiness Test
         </button>
         <button id="nav-3" onclick="navigateTo(3)" class="nav-btn flex-1 sm:flex-none whitespace-nowrap font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-200">
           03 Declassified
@@ -233,7 +256,7 @@
           <div class="lg:col-span-7 space-y-6">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="stamp-secret font-mono text-[11px] font-bold px-3 py-1 rounded bg-rose-500/10 text-rose-300 border border-rose-500/40">
-                EYES ONLY // MECH-DIVISION
+                EYES ONLY // BLACK-OPS FLIGHT DIVISION
               </span>
               <span class="font-mono text-[11px] font-semibold px-3 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/35">
                 CLEARANCE: LOCKED
@@ -242,7 +265,7 @@
 
             <div class="space-y-2">
               <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">
-                // INCOMING ENCRYPTED TRANSMISSION — FILE #20
+                // INTERCEPTED BIRTHDAY TRANSMISSION — CASEFILE #20
               </p>
               <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
                 DIRECTIVE: <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-300">MK-S3</span>
@@ -251,30 +274,30 @@
 
             <!-- Classified Metadata Terminal Box -->
             <div class="font-mono text-xs bg-[#070a10]/90 border border-slate-800 rounded-xl p-4 space-y-1.5 text-slate-400">
-              <div><span class="text-slate-500">RECIPIENT :</span> <span class="text-white">BIRTHDAY OPERATIVE (MECH-ENG)</span></div>
-              <div><span class="text-slate-500">HARDWARE  :</span> <span class="redacted">AUTONOMOUS QUADCOPTER</span> <span class="text-rose-400">[REDACTED]</span></div>
-              <div><span class="text-slate-500">OBJECTIVE :</span> <span class="redacted">BUILD, SOLDER &amp; FLY</span> <span class="text-rose-400">[ENCRYPTED]</span></div>
-              <div><span class="text-slate-500">DELIVERY  :</span> <span class="text-amber-300">CONTAINED IN FINAL ARCHIVE</span></div>
+              <div><span class="text-slate-500">OPERATIVE :</span> <span class="text-white">BIRTHDAY AGENT // CODENAME: SKY-20</span></div>
+              <div><span class="text-slate-500">ASSET     :</span> <span class="redacted">AUTONOMOUS QUADCOPTER</span> <span class="text-rose-400">[REDACTED]</span></div>
+              <div><span class="text-slate-500">DIRECTIVE :</span> <span class="redacted">BUILD, SOLDER &amp; FLY</span> <span class="text-rose-400">[ENCRYPTED]</span></div>
+              <div><span class="text-slate-500">PROTOCOL  :</span> <span class="text-amber-300">FIELD READINESS EVALUATION REQUIRED</span></div>
             </div>
 
             <div class="space-y-3.5 text-slate-300 text-base sm:text-lg leading-relaxed">
               <p>
-                <strong class="text-white">Happy Birthday.</strong> Standard gifts are for civilians. You have been assigned a classified, hands-on engineering dossier engineered specifically for your skillset.
+                <strong class="text-white">Happy Birthday, Operative.</strong> Civilian gifts have been intercepted and replaced with a classified black-ops hardware assignment.
               </p>
               <p class="text-sm sm:text-base text-slate-400">
-                The hardware blueprints, bill of materials, and arrival coordinates are currently encrypted. Pass the 10-stage Mech-Division verification protocol to unlock what is waiting for you.
+                Before Command releases the blueprints, hardware manifest, and supply-drop coordinates, you must prove whether you are <strong class="text-slate-200">truly ready for deployment</strong>. Step into the <strong class="text-cyan-300">Operative Readiness Test</strong>—four classified flight-science volumes—and clear all four volumes (40/40 ciphers) to unlock your dossier.
               </p>
             </div>
 
             <!-- Primary CTA -->
             <div class="pt-2 flex flex-wrap items-center gap-4">
               <button onclick="navigateTo(2)" class="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-base shadow-[0_0_25px_rgba(34,211,238,0.3)] hover:shadow-[0_0_35px_rgba(34,211,238,0.5)] transition-all duration-200 cursor-pointer w-full sm:w-auto">
-                <span>Initiate Decryption</span>
+                <span>Begin Readiness Evaluation</span>
                 <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </button>
-              <span class="font-mono text-xs text-slate-500">10 STAGES // AES-MECH</span>
+              <span class="font-mono text-xs text-slate-500">4 VOLUMES • 40 CIPHERS // AES-256</span>
             </div>
           </div>
 
@@ -324,42 +347,55 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SCREEN 2: PROGRESSIVE 10-STEP CRYPTIC-TO-CLEAR DECRYPTION           -->
+    <!-- SCREEN 2: OPERATIVE READINESS EVALUATION (4 VOLUMES) & LAB GATE     -->
     <!-- =================================================================== -->
     <section id="screen-2" class="screen">
       <div class="space-y-6">
         <!-- Section Header -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">STAGE 02 // CIPHER VERIFICATION</p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Decryption Sequence &amp; Readiness</h2>
+            <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">STAGE 02 // OPERATIVE READINESS EVALUATION</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Are You Ready for Deployment?</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Command does not hand classified flight hardware to untrained agents. Prove your readiness by clearing <strong class="text-cyan-300">all 4 volumes (40/40 ciphers)</strong>—wrong answers are logged and must be corrected before advancing. You can return and replay any volume anytime.
+            </p>
           </div>
-          <div class="flex items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
             <span id="clearance-badge" class="stamp-secret font-mono text-xs font-bold px-3 py-1 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40">
               TOP SECRET
             </span>
             <button id="quiz-reset-btn" onclick="handleQuizReset()" class="font-mono text-[11px] px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition-colors cursor-pointer">
-              Reset
+              Replay Vol
+            </button>
+            <button id="quiz-reset-all-btn" onclick="handleAllQuizReset()" class="font-mono text-[11px] px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-rose-300 border border-slate-800 transition-colors cursor-pointer">
+              Reset All
             </button>
           </div>
         </div>
 
-        <!-- Quiz Decryption Progress Bar -->
-        <div class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-4 sm:p-5 space-y-2.5">
-          <div class="flex items-center justify-between font-mono text-xs">
-            <span id="quiz-progress-label" class="text-cyan-300 font-semibold">DECRYPTION PROGRESS: 0 / 10</span>
-            <span id="quiz-score-label" class="text-slate-400">VERIFIED: 0 / 0</span>
+        <!-- 4-Volume Theme Selector Grid -->
+        <div id="module-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <!-- Active Volume Progress & Live Right / Wrong Telemetry Bar -->
+        <div class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+            <span id="quiz-progress-label" class="text-cyan-300 font-semibold">VOLUME PROGRESS: 0 / 10</span>
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span id="quiz-right-label" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold">✓ RIGHT: 0</span>
+              <span id="quiz-wrong-label" class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/35 font-bold">✗ WRONG: 0</span>
+              <span id="academy-total-label" class="text-slate-400 font-semibold">TOTAL: 0 / 40</span>
+            </div>
           </div>
           <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
             <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 transition-all duration-500 ease-out rounded-full" style="width: 0%"></div>
           </div>
         </div>
 
-        <!-- PART A: Progressive 10-Question Card -->
+        <!-- PART A: Active Volume 10-Question Card -->
         <div id="quiz-card" class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-6 sm:p-7 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="quiz-question-tag" class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
-              CIPHER 01 / 10
+              VOL 01 • CIPHER 01 / 10
             </span>
             <span id="quiz-status-badge" class="font-mono text-xs text-amber-400">
               AWAITING INPUT
@@ -371,7 +407,7 @@
           <!-- Dynamic Multiple-Choice Options -->
           <div id="quiz-options" class="space-y-3"></div>
 
-          <!-- B.Eng. Engineering Brief Feedback Box -->
+          <!-- Specific Wrong-Answer Critique OR Declassified Brief Box -->
           <div id="quiz-feedback" class="hidden rounded-xl p-4 sm:p-5 text-sm leading-relaxed border space-y-2"></div>
 
           <!-- Quiz Navigation Footer -->
@@ -386,16 +422,16 @@
           </div>
         </div>
 
-        <!-- PART B: Compact Hardware Readiness Toggles (Revealed after Q10) -->
+        <!-- PART B: Compact Hardware Readiness Toggles (Revealed once ALL 4 volumes are cleared) -->
         <div id="readiness-panel" class="hidden rounded-2xl bg-[#0e1420]/95 border border-emerald-500/40 shadow-[0_0_30px_rgba(16,185,129,0.08)] p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
-                FINAL GATE // LAB READINESS
+                FINAL GATE // FIELD EQUIPMENT CHECK
               </span>
-              <h3 class="text-lg sm:text-xl font-bold text-white mt-2">Signal Clear — Arm Your Lab Gear</h3>
+              <h3 class="text-lg sm:text-xl font-bold text-white mt-2">Readiness Verified — Arm Your Lab Gear</h3>
               <p class="text-sm text-slate-300 mt-0.5">
-                Confirm your equipment is ready to declassify the MK-S3 dossier:
+                Confirm your field equipment is online to decrypt the classified MK-S3 dossier:
               </p>
             </div>
             <span id="readiness-count" class="font-mono text-xs text-slate-400">0 / 3 ARMED</span>
@@ -618,17 +654,17 @@
         <div class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-5 space-y-3">
           <div class="flex items-center justify-between font-mono text-xs sm:text-sm">
             <span class="text-slate-300 font-semibold">HARDWARE READINESS PROGRESS</span>
-            <span id="progress-label" class="text-cyan-400 font-bold">0 / 9 Parts Ready — 0%</span>
+            <span id="progress-label" class="text-cyan-400 font-bold">0 / 17 Parts Ready — 0%</span>
           </div>
           <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
             <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500 ease-out rounded-full" style="width: 0%"></div>
           </div>
         </div>
 
-        <!-- 9-Item MK-S3 Parts Checklist -->
+        <!-- 17-Item MK-S3 Parts Checklist (Full Flix BOM minus RC Receiver & Boost Converter) -->
         <div id="parts-list" class="space-y-3"></div>
 
-        <!-- Launch Construction Gate (Unlocks at 9/9) -->
+        <!-- Launch Construction Gate (Unlocks at 17/17) -->
         <div id="launch-panel" class="rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-6 transition-all duration-300">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1.5">
@@ -638,7 +674,7 @@
               </div>
               <h3 class="text-lg sm:text-xl font-bold text-white">Authorize Flix MK-S3 Build</h3>
               <p id="launch-status-text" class="font-mono text-xs text-amber-400">
-                LOCKED — 9 PARTS REMAINING TO AUTHORIZE BUILD LAUNCH
+                LOCKED — 17 PARTS REMAINING TO AUTHORIZE BUILD LAUNCH
               </p>
             </div>
 
@@ -717,8 +753,78 @@
             CALCULATING ARRIVAL WINDOW...
           </div>
 
-          <!-- Compact Shipment Status Strip -->
-          <div id="shipments-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-slate-800/80"></div>
+          <!-- Incoming Shipment Manifest (8 Core Ordered Components — Awaiting Delivery) -->
+          <div class="space-y-3 pt-4 border-t border-slate-800/80">
+            <div class="flex items-center justify-between">
+              <span id="shipments-count-label" class="font-mono text-xs uppercase tracking-widest text-amber-400">
+                INCOMING SUPPLY DROP // AWAITING DELIVERY (8 ITEMS)
+              </span>
+            </div>
+            <div id="shipments-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <!-- Local Sourcing Box: Remaining Components to be Found / Added / Scrambled Together -->
+          <div class="rounded-xl bg-[#070a10]/90 border border-cyan-500/25 p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-400">
+                  FIELD SCAVENGE &amp; UNI LAB // LOCAL SOURCING
+                </p>
+                <h4 class="text-base sm:text-lg font-bold text-white mt-0.5">
+                  To Be Found / Added / Scrambled Together
+                </h4>
+              </div>
+              <span id="local-scramble-count" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                9 REMAINING ITEMS
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">
+              These remaining build items are not in the main hardware shipment—print them at the university lab, pull them from your bench/toolbox, or grab your gamepad:
+            </p>
+            <div id="local-scramble-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1"></div>
+          </div>
+
+          <!-- Pre-Deployment Operations: What to Do While Awaiting Supply Drop -->
+          <div class="rounded-xl bg-[#070a10]/90 border border-emerald-500/25 p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-400">
+                  INTERIM DIRECTIVES // WHILE AWAITING SUPPLY DROP
+                </p>
+                <h4 class="text-base sm:text-lg font-bold text-white mt-0.5">
+                  Pre-Deployment Operations (In the Meantime)
+                </h4>
+              </div>
+              <span id="interim-ops-count" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                0 / 4 COMPLETED
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">
+              Don't wait for the courier to start your mission—complete these prep ops now so you can assemble and fly the moment the hardware lands:
+            </p>
+            <div id="interim-ops-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1"></div>
+          </div>
+
+          <!-- Anytime Replayable Training Archive (Access All 4 Quizzes Again & Again) -->
+          <div class="rounded-xl bg-[#070a10]/90 border border-sky-500/30 p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400">
+                  CLASSIFIED TRAINING ARCHIVE // UNLIMITED REPLAY
+                </p>
+                <h4 class="text-base sm:text-lg font-bold text-white mt-0.5">
+                  Re-Enter the Readiness Evaluation Anytime
+                </h4>
+              </div>
+              <span id="archive-score-pill" class="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-sky-500/10 text-sky-300 border border-sky-500/30">
+                0 / 40 SOLVED
+              </span>
+            </div>
+            <p class="text-xs text-slate-400">
+              Want to sharpen your flight-science instincts, challenge the remaining volumes, or replay a test for a 0-error perfect run? Jump straight into any classified volume below—your unlocked dossier and checklist stay safe:
+            </p>
+            <div id="archive-quiz-links" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -791,12 +897,48 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- TACTICAL CLEARANCE UNLOCKED HUD NOTIFICATION                          -->
+  <!-- ===================================================================== -->
+  <div id="clearance-toast" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] w-[92vw] max-w-lg rounded-2xl bg-[#0b1220]/95 backdrop-blur-md border border-emerald-400/50 shadow-[0_0_35px_rgba(16,185,129,0.25)] p-4 sm:p-5">
+    <div class="flex items-start gap-3.5">
+      <div id="toast-icon-wrap" class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span id="toast-rank" class="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-emerald-300">
+            CLEARANCE UPGRADED
+          </span>
+          <button onclick="dismissClearanceBanner()" aria-label="Dismiss notification" class="text-slate-500 hover:text-slate-200 transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <h4 id="toast-title" class="text-sm sm:text-base font-bold text-white leading-snug">
+          Congratulations, Operative
+        </h4>
+        <p id="toast-msg" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          New clearance level unlocked.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- FOOTER                                                                -->
   <!-- ===================================================================== -->
   <footer class="border-t border-slate-800/80 py-6 mt-auto">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-500">
       <span>DIRECTIVE: MK-S3 // CLASSIFIED BIRTHDAY EDITION</span>
-      <span>EYES ONLY // MECH-DIVISION</span>
+      <div class="flex items-center gap-4">
+        <span>EYES ONLY // BLACK-OPS FLIGHT DIVISION</span>
+        <button id="full-reset-btn" onclick="handleFullReset()" class="text-slate-600 hover:text-rose-400 transition-colors cursor-pointer">
+          [Re-Encrypt]
+        </button>
+      </div>
     </div>
   </footer>
 
@@ -813,235 +955,975 @@
       repoUrl: 'https://github.com/okalachev/flix',
       // Target hardware arrival date (ISO 8601 format) — displayed ONLY at the complete end!
       targetArrivalISO: '2026-12-18T17:00:00Z',
+      // Only the 8 core ordered items shown under the countdown as AWAITING DELIVERY
       shipments: [
-        { item: 'ESP32-S3 N16R8 + GY-91 SPI', eta: 'Dec 12, 2026', status: 'CLEARED FOR LAB' },
-        { item: '8520 3.7V Motors + 65/75 mm Props', eta: 'Dec 15, 2026', status: 'IN TRANSIT' },
-        { item: 'UMW 100N03A + 10 kΩ + 26 AWG', eta: 'Dec 16, 2026', status: 'IN TRANSIT' },
-        { item: '1S LiPo (800–1000 mAh 25C, MX2.0)', eta: 'Dec 18, 2026', status: 'AWAITING DELIVERY' },
-        { item: '3D-Printed Frame (Uni CAD Queue)', eta: 'Lab Ready', status: 'CLEARED FOR LAB' },
-        { item: 'Flix Firmware + Gazebo Sim', eta: 'Available Now', status: 'CLEARED FOR LAB' },
+        { partId: 'esp32s3', item: 'Microcontroller Board (ESP32-S3)', qty: '1x', status: 'AWAITING DELIVERY' },
+        { partId: 'gy91', item: 'IMU & Barometer (GY-91)', qty: '1x', status: 'AWAITING DELIVERY' },
+        { partId: 'motors', item: 'Motors (8520 3.7V Brushed)', qty: '4x', status: 'AWAITING DELIVERY' },
+        { partId: 'props', item: 'Rotors / Propellers (65 / 75 mm)', qty: '4x', status: 'AWAITING DELIVERY' },
+        { partId: 'mosfets', item: 'MOSFETs (UMW 100N03A)', qty: '4x', status: 'AWAITING DELIVERY' },
+        { partId: 'resistors', item: 'Resistors (10 kΩ)', qty: '6x', status: 'AWAITING DELIVERY' },
+        { partId: 'battery', item: '3.7V Li-Po Battery (25C, ~1000 mAh)', qty: '1x', status: 'AWAITING DELIVERY' },
+        { partId: 'charger', item: 'Li-Po Battery Charger (1S)', qty: '1x', status: 'AWAITING DELIVERY' },
+      ],
+      // Remaining 9 components to be found, printed, or scrambled together locally
+      localScramble: [
+        { partId: 'battery_cable', item: 'Battery Connector Cable', detail: '1x MX2.0 2P female', source: 'SCRAMBLE / SOLDER' },
+        { partId: 'screws_imu', item: 'Screws for IMU Mounting', detail: '2x M3x5', source: 'HARDWARE / LAB' },
+        { partId: 'screws_frame', item: 'Screws for Frame Assembly', detail: '4x M1.4x5', source: 'HARDWARE / LAB' },
+        { partId: 'frame_main', item: 'Frame Main Part', detail: '1x 3D Printed (STL/STEP)', source: 'UNI 3D PRINTER' },
+        { partId: 'frame_top', item: 'Frame Top Part', detail: '1x 3D Printed (STL/STEP)', source: 'UNI 3D PRINTER' },
+        { partId: 'imu_washers', item: 'Washer for IMU Mounting', detail: '2x 3D Printed (STL/STEP)', source: 'UNI 3D PRINTER' },
+        { partId: 'controller', item: 'Controller', detail: '1x Xbox Gamepad (Wi-Fi)', source: 'ALREADY OWNED' },
+        { partId: 'wires', item: 'Wires', detail: '26 AWG silicone wire', source: 'BENCH / LAB' },
+        { partId: 'tape', item: 'Tape & Double-Sided Tape', detail: 'Insulation & mounting tape', source: 'BENCH / LAB' },
+      ],
+      // Pre-Deployment Operations to work on while awaiting the supply drop
+      interimOps: [
+        {
+          id: 'op_sim',
+          code: 'OP-01 // VIRTUAL FLIGHT SIM',
+          title: 'Study & Run the Gazebo Simulation',
+          desc: 'Read how the Flix Gazebo simulator runs the exact Arduino flight controller code in physics—test stabilization and Python flight scripts before a single real motor spins.',
+          linkLabel: 'Open Simulation Docs',
+          linkUrl: 'https://github.com/okalachev/flix/blob/master/docs/simulation.md',
+        },
+        {
+          id: 'op_3dprint',
+          code: 'OP-02 // AIRFRAME FABRICATION',
+          title: '3D Print the Frame Parts at Uni',
+          desc: 'Pull the STL/STEP models (Main Frame, Top Frame, 2x IMU Washers) from the repo and queue them on the university 3D printer (0.2 mm layer, 0.4 mm line, 100% infill).',
+          linkLabel: 'Browse Frame Models',
+          linkUrl: 'https://github.com/okalachev/flix',
+        },
+        {
+          id: 'op_recon',
+          code: 'OP-03 // SCHEMATICS & CODE RECON',
+          title: 'Get Comfortable with Firmware & Wiring',
+          desc: 'Review the ~2k-line Flix firmware architecture, the GY-91 SPI pinout, and the MOSFET pull-down wiring schematic so soldering day is effortless.',
+          linkLabel: 'Read Assembly & Docs',
+          linkUrl: 'https://github.com/okalachev/flix/blob/master/docs/assembly.md',
+        },
+        {
+          id: 'op_ground',
+          code: 'OP-04 // GROUND STATION SETUP',
+          title: 'Arm Your Laptop & Xbox Controller',
+          desc: 'Install Arduino IDE (with ESP32 board support) and QGroundControl, then verify your Xbox controller inputs on your PC so your ground station is ready on Day 1.',
+          linkLabel: 'View Usage Guide',
+          linkUrl: 'https://github.com/okalachev/flix/blob/master/docs/usage.md',
+        },
       ],
     };
 
     const STORAGE_KEYS = {
-      PARTS: 'mks3_classified_parts_v1',
+      PARTS: 'mks3_classified_parts_v2',
       UNLOCKED: 'mks3_classified_unlocked_v1',
-      QUIZ: 'mks3_classified_quiz_v1',
+      QUIZ: 'mks3_classified_quiz_v4',
+      INTERIM: 'mks3_classified_interim_v1',
+    };
+
+    const SCREEN_HASHES = {
+      1: '#dossier',
+      2: '#decryption',
+      3: '#declassified',
+      4: '#manifest',
     };
 
     /**
-     * Progressive 10-Question Quiz:
-     * Q1–Q4: Completely cryptic (zero mention of drones/quadcopters/Flix)
-     * Q5–Q7: Signals emerging (differential lift, sensor fusion, 1S LiPo sag)
-     * Q8–Q10: Signal clear (ESP32-S3 + GY-91, 65/75 mm CAD arms, props-off safety)
+     * 4 Theme-Based Volumes (10 Questions Each = 40 Questions Total)
+     * Grounded in "Introduction to Autonomous Flight" covering:
+     *   VOL 01: Fundamentals of Flight & Fluid Dynamics
+     *   VOL 02: Quadcopter Dynamics & Rigid-Body Flight
+     *   VOL 03: Sensors, Avionics & State Estimation
+     *   VOL 04: Control, Stabilization & Autonomy
+     * Every wrong option includes a specific explanation of WHY it is wrong
+     * without revealing the correct answer prematurely.
      */
-    const QUIZ_DATA = [
+    const QUIZ_MODULES = [
       {
-        tag: 'CIPHER 01 // ROTATIONAL MECHANICS',
-        question: 'A free-floating machine uses spinning actuators to accelerate air downward, yet its central chassis begins violently spinning in the opposite direction. What principle causes this, and how do you cancel it without adding a tail fin?',
-        options: [
-          'Electromagnetic induction — wrap the chassis in copper foil.',
-          'Newton\'s 3rd Law & conservation of angular momentum — pair equal CW and CCW actuators so reaction torques sum to zero.',
-          'Bernoulli\'s principle — make the central body heavier than the actuators.',
-          'Harmonic resonance — spin each actuator at a different prime RPM.',
+        id: 'aero',
+        code: 'VOL 01',
+        shortTitle: 'Flight & Fluids',
+        title: 'Fundamentals of Flight & Fluid Dynamics',
+        rankBadge: 'AERO SPECIALIST',
+        accent: 'cyan',
+        description: 'Momentum theory, disk loading, propeller scaling, airfoils, ground effect, and vortex ring state.',
+        questions: [
+          {
+            tag: 'VOL 01 • Q01 // ACTUATOR DISK MOMENTUM THEORY',
+            question: 'According to Actuator Disk Momentum Theory, if two hover-capable rotorcraft have the same weight, why does a craft with a larger total rotor swept area require less hover power?',
+            options: [
+              'It accelerates a larger mass of air more slowly, reducing induced velocity and induced power loss (lower disk loading).',
+              'Larger disks increase air density directly beneath the blades via adiabatic compression.',
+              'Larger swept areas eliminate profile drag on the blade tips completely.',
+              'Momentum theory states hover power is independent of disk area.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Rotor airflow at hover speeds is virtually incompressible—blades do not significantly compress or raise air density beneath the disk.',
+              2: 'Larger blades actually still experience viscous profile drag along their entire span and tips; increasing area never eliminates profile drag.',
+              3: 'In momentum theory, induced hover power scales inversely with √A, so rotor disk area directly governs how much power hover demands.',
+            },
+            brief: 'In momentum theory, thrust is T = ṁ·v_i while induced power is P_i = T·v_i / 2 = T^(3/2) / √(2ρA). Pushing more air more slowly (lower disk loading T/A) produces the same lift with significantly less power.',
+          },
+          {
+            tag: 'VOL 01 • Q02 // PROPELLER DIAMETER SCALING',
+            question: 'In static hover aerodynamics, propeller thrust scales roughly as T ∝ ρ·n²·D⁴ and aerodynamic drag torque as Q ∝ ρ·n²·D⁵. What happens when you increase propeller diameter D at constant RPM?',
+            options: [
+              'Thrust grows linearly with D while torque stays constant.',
+              'Thrust grows with the fourth power (D⁴), while required shaft torque grows even faster (D⁵).',
+              'Thrust decreases because tip velocity drops at larger diameters.',
+              'Diameter has no effect unless blade pitch exceeds 45 degrees.',
+            ],
+            correct: 1,
+            wrongReasons: {
+              0: 'Look closely at the exponents in the scaling laws—both thrust and torque scale far steeper than linearly with diameter D.',
+              2: 'At constant RPM, tip speed is v = ω·(D/2), which actually increases—not decreases—when diameter grows.',
+              3: 'Propeller diameter is one of the strongest drivers of thrust and torque at every normal blade pitch angle, well below 45 degrees.',
+            },
+            brief: 'Because T ∝ D⁴ and Q ∝ D⁵, even a 10–15% bump in propeller diameter boosts lift dramatically—but demands much higher motor torque/current and enough frame arm clearance.',
+          },
+          {
+            tag: 'VOL 01 • Q03 // AIRFOIL LIFT & ANGLE OF ATTACK',
+            question: 'Each rotating propeller blade is essentially a spinning wing (airfoil). What happens if the local angle of attack α of the blade exceeds its critical stall angle?',
+            options: [
+              'Lift increases exponentially while drag drops to zero.',
+              'Airflow separates from the upper surface, causing a sharp drop in lift and a spike in aerodynamic drag.',
+              'The propeller reverses direction automatically.',
+              'The Reynolds number becomes negative.',
+            ],
+            correct: 1,
+            wrongReasons: {
+              0: 'Lift only rises roughly linearly with angle of attack up to the stall limit, and aerodynamic drag never drops to zero in real viscous air.',
+              2: 'Aerodynamic stall changes how air flows over the blade surface, but it cannot physically reverse the motor\'s rotation direction.',
+              3: 'Reynolds number Re = ρvL/μ is a ratio of positive physical quantities and can never become negative.',
+            },
+            brief: 'Just like a fixed wing, a propeller blade stalls when airflow separates from the suction side. Excessive pitch or aggressive maneuvers can stall blade sections, wasting battery power as drag instead of thrust.',
+          },
+          {
+            tag: 'VOL 01 • Q04 // BLADE TWIST & TANGENTIAL SPEED',
+            question: 'Why are real drone propellers twisted—having a steep pitch angle near the hub and a shallower pitch angle near the blade tip?',
+            options: [
+              'To make them easier to injection-mold without warping.',
+              'Because tangential velocity (ω·r) increases linearly from hub to tip, so twist keeps the local angle of attack efficient along the entire span.',
+              'To reduce the magnetic signature of the motor shaft.',
+              'Because the hub spins at a higher RPM than the tip.',
+            ],
+            correct: 1,
+            wrongReasons: {
+              0: 'A twisted 3D blade geometry is actually harder to mold than a flat paddle—engineers include twist strictly for aerodynamic efficiency.',
+              2: 'Plastic or carbon propeller twist has no effect on electromagnetic or magnetic fields around the motor shaft.',
+              3: 'On a rigid spinning propeller, every point from hub to tip rotates at the exact same RPM (angular velocity ω)—it is linear speed that changes with radius.',
+            },
+            brief: 'At radius r, blade speed is v = ω·r. Without geometric twist, the fast-moving tip would experience a different inflow angle than the slow root, causing uneven lift distribution and wasted induced power.',
+          },
+          {
+            tag: 'VOL 01 • Q05 // INDUCED VS. PROFILE POWER',
+            question: 'The total power a rotor consumes in hover is the sum of Induced Power (creating downwash) and Profile Power (overcoming blade viscous drag). Why do tiny micro-drones suffer more from profile drag than full-size helicopters?',
+            options: [
+              'They operate at much lower Reynolds numbers, where air viscosity dominates and airfoil lift-to-drag ratios are lower.',
+              'Air density is 10x lower near the floor.',
+              'Small blades cannot generate Bernoulli pressure differences.',
+              'Profile power only exists on plastic blades.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Air density is practically uniform from floor to ceiling—in fact, air is slightly denser at lower altitudes, not 10x thinner.',
+              2: 'Micro-drone blades still fly using pressure differences across their upper and lower surfaces, just with lower aerodynamic efficiency.',
+              3: 'Profile drag comes from air viscosity and surface friction over any moving airfoil, regardless of whether it is metal, carbon, or plastic.',
+            },
+            brief: 'At micro-UAV scale (low Reynolds number Re = ρvL/μ), boundary layers are thick and prone to laminar separation, increasing viscous profile drag relative to lift.',
+          },
+          {
+            tag: 'VOL 01 • Q06 // AERODYNAMIC GROUND EFFECT',
+            question: 'When a multirotor hovers within roughly one rotor diameter of a flat floor, it requires noticeably less throttle to hold altitude. What phenomenon is occurring?',
+            options: [
+              'Ground Effect — the floor blocks downward slipstream expansion and weakens tip vortices, reducing induced power.',
+              'Bernoulli Suction — accelerated air pulls the craft toward the floor.',
+              'Thermal Updraft — motor heat creates a rising thermal column.',
+              'Static Electricity — the plastic frame repels the ground.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'If suction were pulling the craft down toward the floor, you would need MORE throttle to hold altitude, not less.',
+              2: 'Tiny micro-motors do not heat the surrounding air fast enough to generate a meaningful convective updraft under a hovering craft.',
+              3: 'Electrostatic forces on a small airframe are orders of magnitude too weak to support the weight of a drone.',
+            },
+            brief: 'In Ground Effect (IGE), the surface impedes downwash and reduces tip vortex losses. Autonomous altitude controllers must account for this extra lift cushion during takeoff and landing.',
+          },
+          {
+            tag: 'VOL 01 • Q07 // VORTEX RING STATE (VRS)',
+            question: 'Why can descending straight down rapidly through your own propeller downwash cause sudden violent wobbling and loss of lift?',
+            options: [
+              'The craft enters Vortex Ring State (VRS), recirculating turbulent air back through the rotor disk instead of clean air.',
+              'The battery voltage drops to zero during descent.',
+              'The propellers spin backward when descending.',
+              'Gravity increases during rapid vertical descent.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Descending actually reduces throttle and current draw, so battery voltage sags LESS during descent rather than dropping to zero.',
+              2: 'Standard quadcopter motors keep spinning in the same direction during descent—they simply reduce RPM.',
+              3: 'Gravitational acceleration near Earth\'s surface stays constant at ~9.81 m/s² regardless of how fast you descend.',
+            },
+            brief: 'When descent rate approaches the rotor\'s induced downwash velocity, airflow recirculates in a toroidal vortex ring around the blades. Pilots and autonomous planners avoid VRS by descending with gentle forward horizontal velocity.',
+          },
+          {
+            tag: 'VOL 01 • Q08 // TRANSLATIONAL LIFT',
+            question: 'As a hovering multirotor accelerates smoothly into forward flight (at moderate speed), why does its total required hover power initially decrease?',
+            options: [
+              'Effective Translational Lift — clean horizontal air enters the rotor disk continuously, reducing induced velocity and power.',
+              'Gravity acts at a shallower angle during forward flight.',
+              'Parasitic drag turns negative at low forward speeds.',
+              'The rear motors shut off completely.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Gravity always pulls straight down toward Earth\'s center with the exact same magnitude whether you hover or fly forward.',
+              2: 'Aerodynamic parasitic drag always opposes motion and can never become negative.',
+              3: 'All four motors must stay running in forward flight to balance pitch torque and support the airframe\'s weight.',
+            },
+            brief: 'In forward flight, the rotors sweep through fresh, undisturbed air at a higher mass flow rate. Induced power drops significantly until high-speed parasitic body drag (∝ v³) begins to dominate.',
+          },
+          {
+            tag: 'VOL 01 • Q09 // AIR DENSITY & ALTITUDE',
+            question: 'How does flying on a hot summer day or at high mountain elevation affect a drone\'s hover throttle and endurance?',
+            options: [
+              'Lower air density ρ reduces thrust per RPM, forcing motors to spin faster and draw more current to hover.',
+              'Lower air density increases lift because there is less drag.',
+              'Air density has no effect on electric multirotors.',
+              'Propellers automatically increase their pitch in thin air.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Thinner air does slightly reduce profile drag, but because lift/thrust depends directly on air mass flow (∝ ρ), total thrust drops—it never increases.',
+              2: 'Electric motors don\'t need oxygen for combustion, but their propellers still rely on pushing air molecules—so air density directly affects thrust.',
+              3: 'Fixed-pitch multirotor propellers are rigid molded blades and cannot change their geometric pitch angle in flight.',
+            },
+            brief: 'Since T ∝ ρ·n²·D⁴, thinner air (higher altitude or temperature) means rotors must spin faster to push the same mass of air per second, reducing thrust margin and battery flight time.',
+          },
+          {
+            tag: 'VOL 01 • Q10 // PROPELLER PITCH VS. EFFICIENCY',
+            question: 'Comparing two propellers of identical diameter, how does a lower-pitch blade generally differ from a high-pitch ("aggressive") blade?',
+            options: [
+              'Lower pitch moves less air per revolution—yielding higher hover efficiency and lower motor current, whereas higher pitch trades efficiency for higher top speed and burst acceleration.',
+              'Lower pitch always draws twice as much current.',
+              'Higher pitch cannot produce static thrust.',
+              'Pitch only affects sound and never affects thrust or current.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'A shallower pitch slices through air with less aerodynamic drag torque, so it draws LESS current at a given RPM, not twice as much.',
+              2: 'High-pitch propellers definitely produce strong static thrust—they just require significantly more torque and current to spin.',
+              3: 'Blade pitch directly changes the angle of attack and how much air is accelerated per revolution, strongly impacting both thrust and current draw.',
+            },
+            brief: 'Selecting pitch is a classic flight-design trade-off: shallow pitch maximizes hover endurance and keeps small brushed motors cool, while steeper pitch delivers faster top speed at higher torque/current draw.',
+          },
         ],
-        correct: 1,
-        brief: 'Every spinning rotor exerts an equal and opposite reaction torque on the structure. Pairing 2 clockwise (CW) and 2 counter-clockwise (CCW) rotors cancels net yaw moment to zero without needing a tail rotor.',
       },
       {
-        tag: 'CIPHER 02 // SIGNAL PROCESSING',
-        question: 'You estimate an object\'s orientation solely by integrating an angular-rate sensor over time (θ(t) = θ₀ + ∫ω dt). Even when completely motionless on a desk, the calculated angle slowly drifts away. Why?',
-        options: [
-          'The microcontroller runs out of floating-point memory after 10 seconds.',
-          'Earth\'s gravity reverses the sign of the integral every minute.',
-          'Integrating even a tiny constant zero-rate bias accumulates unbounded linear drift (b·t) over time.',
-          'Angular-rate sensors cannot measure angles below 30 degrees.',
+        id: 'dynamics',
+        code: 'VOL 02',
+        shortTitle: 'Quad Dynamics',
+        title: 'Quadcopter Dynamics & Rigid-Body Flight',
+        rankBadge: 'DYNAMICS ARCHITECT',
+        accent: 'amber',
+        description: '6-DOF kinematics, CW/CCW torque balance, mixer matrices, inertia, CG offset, and underactuated flight.',
+        questions: [
+          {
+            tag: 'VOL 02 • Q01 // NEWTON\'S 3RD LAW & YAW BALANCE',
+            question: 'A symmetric four-rotor airframe hovers without a tail rotor. How does it prevent the fuselage from spinning uncontrollably around the vertical (yaw) axis?',
+            options: [
+              'By canting all four motors 15° inward toward the center.',
+              'By spinning two diagonally opposite rotors CW and the other two CCW so aerodynamic reaction torques cancel to zero.',
+              'By pulsing all four motors sequentially one at a time.',
+              'By adding heavy landing gear to lock the yaw axis.',
+            ],
+            correct: 1,
+            wrongReasons: {
+              0: 'Tilting all motors inward would waste vertical lift and still leave four unmatched reaction torques spinning the frame if they turned the same way.',
+              2: 'Pulsing one motor at a time would immediately flip the airframe off-axis rather than canceling net reaction torque.',
+              3: 'Once airborne, landing gear has nothing to grip—added mass only increases weight without creating any opposing yaw torque.',
+            },
+            brief: 'Every spinning rotor exerts an opposing drag torque on the chassis. Pairing 2 CW and 2 CCW rotors balances net yaw torque in hover—and allows controlled yaw by creating a speed differential between the CW and CCW pairs.',
+          },
+          {
+            tag: 'VOL 02 • Q02 // UNDERACTUATED 6-DOF FLIGHT',
+            question: 'A quadcopter moves in 6 degrees of freedom (x, y, z, roll, pitch, yaw) but has only 4 rotor thrust inputs. Because it is underactuated, how does it accelerate horizontally forward?',
+            options: [
+              'By firing a dedicated rear horizontal thruster.',
+              'By pitching its nose downward so a horizontal component of total thrust (T·sin θ) accelerates it forward.',
+              'By reversing the spin direction of the front two propellers.',
+              'By shifting an internal counterweight along a rail.',
+            ],
+            correct: 1,
+            wrongReasons: {
+              0: 'Standard quadcopters have only four vertically mounted rotors—there is no fifth rear horizontal thruster.',
+              2: 'Reversing the front propellers would pull the nose violently downward and cause an immediate flip/loss of lift rather than controlled forward flight.',
+              3: 'Internal shifting masses cannot generate an external horizontal force in mid-air; external aerodynamic thrust must be tilted.',
+            },
+            brief: 'In quadcopter 6-DOF dynamics, horizontal translation is directly coupled to attitude. To move in X or Y, the flight controller tilts the collective thrust vector in the desired direction.',
+          },
+          {
+            tag: 'VOL 02 • Q03 // MIXER MATRIX & DIFFERENTIAL THRUST',
+            question: 'In an X-configuration quadcopter, if the flight controller commands a pure Roll-Right torque while maintaining constant hover altitude, how must the motor mixer adjust the 4 rotors?',
+            options: [
+              'Increase both left-side rotors and decrease both right-side rotors by an equal amount.',
+              'Increase only the front-right rotor.',
+              'Decrease all four rotors simultaneously.',
+              'Increase the two CW rotors and decrease the two CCW rotors.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Speeding up only the front-right rotor would lift the front-right corner—pitching the nose up AND rolling left while also increasing total lift.',
+              2: 'Decreasing all four rotors equally only reduces vertical thrust (causing the drone to descend) without creating any roll moment.',
+              3: 'Adjusting the CW pair against the CCW pair creates a pure YAW torque, not a roll torque.',
+            },
+            brief: 'The control allocation (mixer) matrix maps desired [Thrust, Roll, Pitch, Yaw] into 4 motor commands. Raising the left pair and lowering the right pair equally generates a pure roll moment while keeping total lift and net yaw torque unchanged.',
+          },
+          {
+            tag: 'VOL 02 • Q04 // BODY FRAME VS. INERTIAL FRAME',
+            question: 'Why must a flight controller constantly apply a rotation matrix R (from Body Frame to Earth/Inertial Frame) when computing navigation accelerations?',
+            options: [
+              'Because the onboard IMU measures forces and rates along the tilting airframe axes, whereas navigation requires coordinates aligned with gravity and the world.',
+              'Because the Earth rotates too fast for microcontrollers to track.',
+              'Because Body Frame uses metric units and Inertial Frame uses imperial units.',
+              'Rotation matrices are only needed for fixed-wing aircraft.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Earth\'s rotation rate (~0.004°/s) is tiny compared to drone maneuvers and is not the reason we transform body-mounted sensor vectors.',
+              2: 'Both Body and Inertial coordinate frames use the exact same SI metric units—the difference is their 3D orientation, not their units.',
+              3: 'Every 3D aerial robot—multirotors, helicopters, and fixed-wings alike—needs coordinate frame transformations to navigate.',
+            },
+            brief: 'Sensors are bolted to the Body Frame (B). Transforming thrust and acceleration vectors via the attitude rotation matrix R_B→E lets the autopilot know which way is truly "up", "north", and "east" in the world frame.',
+          },
+          {
+            tag: 'VOL 02 • Q05 // QUATERNIONS VS. EULER ANGLES',
+            question: 'Why do modern flight controllers represent 3D orientation internally using unit quaternions (q₀, q₁, q₂, q₃) instead of pure Euler angles (roll, pitch, yaw)?',
+            options: [
+              'Quaternions avoid Gimbal Lock singularities at ±90° pitch and are computationally efficient without heavy trigonometry.',
+              'Euler angles cannot represent yaw rotations.',
+              'Quaternions require no gyroscope input.',
+              'Euler angles only work in two dimensions.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Euler angles explicitly include yaw (ψ) as one of their three rotation angles—yaw is not missing from them.',
+              2: 'Quaternions are a mathematical representation of orientation; they still rely on IMU gyroscope and accelerometer measurements to update.',
+              3: 'Euler angles are a standard 3D orientation system (roll, pitch, yaw)—their weakness is mathematical singularity at ±90° pitch, not being 2D.',
+            },
+            brief: 'Euler angles suffer from gimbal lock when pitch approaches ±90°, causing roll and yaw axes to collapse together. Unit quaternions smoothly represent any 3D attitude with zero singularities and fast algebraic updates.',
+          },
+          {
+            tag: 'VOL 02 • Q06 // MOMENTS OF INERTIA & ARM LENGTH',
+            question: 'If you lengthen a quadcopter\'s frame arms (increasing distance L from center of gravity to each motor), how does this affect rotational inertia and control authority?',
+            options: [
+              'Control torque grows linearly with L (τ = F·L), while motor rotational inertia grows with L² (I = m·L²), making the craft naturally more damped and less twitchy.',
+              'Rotational inertia drops to zero as arms get longer.',
+              'Longer arms always make a drone spin faster.',
+              'Arm length has no effect on rigid-body equations of motion.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Moving mass farther from the axis of rotation increases moment of inertia (I = Σm·r²)—it never drops to zero.',
+              2: 'Because rotational inertia grows as L² while torque grows only as L, peak angular acceleration (α = τ/I) actually decreases on longer arms.',
+              3: 'Arm length directly enters both the torque lever arm (τ = F·L) and the inertia tensor I in Euler\'s rigid-body equations.',
+            },
+            brief: 'By Euler\'s rigid-body equation τ = I·α, placing mass farther from the center increases moment of inertia as L². Longer arms give more prop clearance and smoother stability, while compact arms yield higher angular agility.',
+          },
+          {
+            tag: 'VOL 02 • Q07 // CENTER OF GRAVITY (CG) OFFSET',
+            question: 'What happens dynamically if a drone\'s battery is mounted noticeably off-center (shifting the Center of Gravity toward the rear)?',
+            options: [
+              'The rear motors must continuously run at higher thrust/PWM just to stay level, reducing pitch-back headroom and heating those motors faster.',
+              'The drone automatically becomes more efficient.',
+              'The gyroscope stops measuring pitch rates.',
+              'Only the yaw axis is affected by CG offset.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Uneven motor loading increases total power loss (since power grows super-linearly with thrust) and reduces flight efficiency.',
+              2: 'A MEMS gyroscope measures angular velocity anywhere on a rigid body—shifting the battery does not stop the gyro from working.',
+              3: 'A rear CG offset creates a constant nose-up pitch moment (gravity × lever arm), primarily stressing the pitch axis rather than yaw.',
+            },
+            brief: 'An off-center CG creates a constant gravity torque that the PID controller (specifically the Integral term) must fight continuously. Keeping the battery centered along the CG maximizes balanced thrust authority and flight time.',
+          },
+          {
+            tag: 'VOL 02 • Q08 // THRUST-TO-WEIGHT RATIO (TWR)',
+            question: 'Why do autonomous multirotor designers aim for a maximum Thrust-to-Weight Ratio (TWR) of at least ~2:1 rather than 1.1:1?',
+            options: [
+              'Hovering near 50% throttle leaves ample thrust headroom for attitude stabilization corrections, wind rejection, and climbing without saturating motors.',
+              'Because half of the propellers do not spin during normal flight.',
+              'Because Newton\'s laws require 2N of lift per 1N of weight to hover.',
+              'To prevent the barometer from reading negative pressure.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'All four propellers spin continuously throughout normal quadcopter flight—none are idle.',
+              2: 'Hovering only requires thrust equal to weight (1:1); the extra 2:1 margin is for dynamic control authority and climbing, not static balance.',
+              3: 'Atmospheric pressure is always positive (~101 kPa at sea level) and has nothing to do with a craft\'s thrust-to-weight ratio.',
+            },
+            brief: 'At TWR = 1.1:1, the drone hovers near 90% throttle—leaving almost zero margin for differential thrust corrections. A ~2:1 TWR keeps hover near 50% where motors are responsive and can safely reject disturbances.',
+          },
+          {
+            tag: 'VOL 02 • Q09 // STRUCTURAL STIFFNESS & RESONANCE',
+            question: 'Why is a rigid, well-braced 3D-printed frame preferred over a flimsy, flexible frame for a quadcopter?',
+            options: [
+              'Flexible arms vibrate at low resonant frequencies that corrupt IMU gyro readings and introduce phase lag between motor thrust and chassis tilt.',
+              'Flexible frames generate too much aerodynamic lift.',
+              'Rigid frames conduct electricity between motors.',
+              '3D-printed frames must weigh at least 500 grams to fly.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'A quadcopter\'s arms do not generate useful aerodynamic lift—their job is to rigidly hold the motors and avionics.',
+              2: 'Standard 3D-printing filaments (PLA/PETG) are electrical insulators, not conductors—power travels through copper wires.',
+              3: 'Micro-drones like Flix are deliberately ultralight (well under 100 grams)—a 500 g frame would be far too heavy for tiny brushed motors.',
+            },
+            brief: 'Structural flex acts like an unmodeled spring-damper in your control loop. High stiffness pushes frame resonant modes well above the control bandwidth so the PID loop stays crisp and vibration-free.',
+          },
+          {
+            tag: 'VOL 02 • Q10 // YAW AUTHORITY VS. ROLL/PITCH AUTHORITY',
+            question: 'Why is a quadcopter\'s angular acceleration noticeably weaker in Yaw than in Roll or Pitch?',
+            options: [
+              'Roll and Pitch use direct vertical thrust forces acting on a lever arm (F·L), whereas Yaw relies on much smaller aerodynamic blade drag torque (Q).',
+              'The yaw motors are wired with thinner cables.',
+              'Air resistance does not exist around the roll axis.',
+              'Flight controllers intentionally disable yaw in flight.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'All four motors on a quadcopter participate in roll, pitch, AND yaw using identical wiring—there are no separate "yaw motors".',
+              2: 'Air resistance acts on any moving surface in every axis, including roll.',
+              3: 'Yaw control is always active in flight so the aircraft can hold heading and turn smoothly.',
+            },
+            brief: 'Aerodynamic drag torque Q is an order of magnitude smaller than thrust force times arm length (F·L), and yaw moment of inertia I_zz is the largest of the three axes (I_zz ≈ I_xx + I_yy)—giving yaw naturally slower authority.',
+          },
         ],
-        correct: 2,
-        brief: 'In calculus, integrating a tiny constant bias b yields b·t, which grows without bound. Real MEMS gyroscopes always have small thermal bias, so raw integration alone cannot hold a true level reference.',
       },
       {
-        tag: 'CIPHER 03 // CONTROL THEORY',
-        question: 'You are balancing an inherently unstable inverted system using a PID feedback loop. The system overshoots its target and oscillates like an undamped spring. Which term adds virtual damping to tame the ringing?',
-        options: [
-          'Proportional (P) — multiplies instantaneous error by a gain.',
-          'Integral (I) — sums historical error to eliminate steady-state offset.',
-          'Derivative (D) — opposes rapid rate-of-change (de/dt) to damp overshoot.',
-          'Open-loop feedforward — ignores sensor measurements completely.',
+        id: 'sensors',
+        code: 'VOL 03',
+        shortTitle: 'Sensors & Fusion',
+        title: 'Sensors, Avionics & State Estimation',
+        rankBadge: 'AVIONICS OFFICER',
+        accent: 'emerald',
+        description: 'Gyroscopes, accelerometers, magnetometers, barometers, optical flow, LiDAR/ToF, GPS, and sensor fusion.',
+        questions: [
+          {
+            tag: 'VOL 03 • Q01 // MEMS GYROSCOPE & BIAS DRIFT',
+            question: 'An onboard MEMS gyroscope measures angular velocity ω in the Body Frame. Why can\'t an autopilot integrate gyro readings alone to stay level for several minutes?',
+            options: [
+              'Gyroscopes only work above 100 meters altitude.',
+              'Integrating even a tiny constant zero-rate bias b accumulates unbounded linear drift (b·t) over time.',
+              'Gyroscopes measure linear acceleration instead of rotation.',
+              'Microcontrollers cannot integrate negative numbers.',
+            ],
+            correct: 1,
+            wrongReasons: {
+              0: 'MEMS gyroscopes use internal vibrating proof masses (Coriolis effect) and work identically at sea level, indoors, or in space.',
+              2: 'Linear acceleration is measured by the accelerometer—the gyroscope specifically measures angular rotation rate (rad/s or deg/s).',
+              3: 'Microcontrollers handle signed floating-point and integer math effortlessly, including negative angular rates.',
+            },
+            brief: 'Gyroscopes are fast and immune to linear acceleration, making them ideal for short-term rate control—but bias and noise integrate into steady drift, requiring fusion with an absolute gravity reference.',
+          },
+          {
+            tag: 'VOL 03 • Q02 // MEMS ACCELEROMETER & VIBRATION',
+            question: 'A 3-axis accelerometer senses specific force (gravity minus linear acceleration). Why is raw accelerometer data too noisy to use by itself for fast attitude control?',
+            options: [
+              'Motor/propeller vibrations and horizontal flight accelerations mix with gravity, corrupting the instantaneous tilt angle.',
+              'Accelerometers only update once per minute.',
+              'Accelerometers cannot detect gravity indoors.',
+              'They require a GPS lock to turn on.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Modern MEMS accelerometers sample at hundreds to thousands of Hz (hundreds of times per second), not once per minute.',
+              2: 'Gravity acts just as strongly indoors as outdoors, so accelerometers sense the gravity vector anywhere on Earth.',
+              3: 'An accelerometer is a completely self-contained inertial chip and has zero dependency on GPS satellites.',
+            },
+            brief: 'Over long time scales, the accelerometer reliably points along Earth\'s gravity vector (no drift!). Over short time scales, propeller vibration and dynamic acceleration make it noisy—the exact opposite trade-off of a gyroscope.',
+          },
+          {
+            tag: 'VOL 03 • Q03 // SENSOR FUSION (COMPLEMENTARY / MADGWICK / EKF)',
+            question: 'How does an Attitude & Heading Reference System (AHRS) combine a gyroscope and accelerometer to estimate clean, drift-free roll and pitch?',
+            options: [
+              'Sensor fusion (Complementary, Madgwick, or Kalman filter) trusts the gyro for high-frequency motion and uses the accelerometer\'s gravity vector to slowly correct long-term drift.',
+              'It ignores the gyroscope whenever the motors are spinning.',
+              'It multiplies the two raw readings together.',
+              'It alternates between sensors every 10 seconds.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Ignoring the gyroscope while motors spin would leave the drone blind to fast tilt rates right when vibrations are highest—causing an instant crash.',
+              2: 'Multiplying angular velocity (rad/s) by acceleration (m/s²) doesn\'t produce a valid physical angle.',
+              3: 'Switching blindly every 10 seconds would create sudden jumps in estimated attitude and still suffer 10 seconds of vibration or drift.',
+            },
+            brief: 'Sensor fusion acts like a high-pass filter on the gyro and a low-pass filter on the accelerometer, giving you the best of both worlds: crisp, low-latency response with zero long-term tilt drift.',
+          },
+          {
+            tag: 'VOL 03 • Q04 // MAGNETOMETER (COMPASS) & MAGNETIC INTERFERENCE',
+            question: 'A 3-axis magnetometer senses Earth\'s magnetic field to prevent Yaw drift (which gravity cannot observe). What is the biggest practical challenge when mounting a magnetometer on a compact drone?',
+            options: [
+              'High-current DC power wires and motor magnets generate strong local magnetic fields (hard/soft iron interference) that skew heading readings.',
+              'Earth\'s magnetic field disappears inside buildings made of wood.',
+              'Magnetometers only work when the drone is upside down.',
+              'Magnetometers draw more current than the four motors combined.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Wood is non-magnetic and completely transparent to Earth\'s magnetic field (though steel rebar inside concrete can distort it).',
+              2: 'A 3-axis magnetometer measures magnetic field components in X, Y, and Z in any 3D orientation.',
+              3: 'MEMS magnetometer chips consume only a few milliamps—thousands of times less current than the propulsion motors.',
+            },
+            brief: 'By Ampère\'s Law, DC battery/motor currents create magnetic fields right next to the board. That is why compasses need careful calibration, distance from power buses, or twisted power leads.',
+          },
+          {
+            tag: 'VOL 03 • Q05 // BAROMETER (ALTITUDE SENSING)',
+            question: 'A MEMS barometer (like the BMP280 on a 10-DOF IMU) estimates relative altitude by measuring atmospheric pressure. Why do flight builders often cover the barometer port with open-cell foam?',
+            options: [
+              'To shield the sensitive pressure diaphragm from direct propeller downwash gusts and sunlight heating while still letting ambient static pressure equalize.',
+              'To seal the sensor completely airtight so pressure never changes.',
+              'To absorb Wi-Fi signals.',
+              'To increase the weight of the IMU board.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Sealing a barometer airtight would trap a fixed pocket of air inside, making it completely unable to detect altitude changes!',
+              2: 'Open-cell foam is RF-transparent and has nothing to do with absorbing Wi-Fi radio waves.',
+              3: 'Weight is the enemy of every micro-drone—foam weighs almost nothing and is used purely for airflow/light damping.',
+            },
+            brief: 'Dynamic pressure blasts from spinning propellers look like fake altitude spikes to an exposed barometer. Open-cell foam damps airflow turbulence while allowing true ambient static pressure changes through.',
+          },
+          {
+            tag: 'VOL 03 • Q06 // OPTICAL FLOW SENSOR (INDOOR VELOCITY)',
+            question: 'When flying autonomously indoors where GPS is unavailable, how does a downward-facing Optical Flow sensor help a drone hold position without drifting sideways?',
+            options: [
+              'It tracks pixel motion of floor textures frame-by-frame—and combined with height-above-ground, computes horizontal ground velocity.',
+              'It shoots a radio beam at the ceiling to measure compass heading.',
+              'It measures air temperature beneath the propellers.',
+              'It weighs the battery in real time.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Optical flow sensors use a tiny downward-facing camera chip (like an optical mouse), not an upward radio beam.',
+              2: 'Temperature readings cannot tell a drone which horizontal direction it is drifting.',
+              3: 'Optical sensors track visual motion patterns and cannot measure battery mass.',
+            },
+            brief: 'Optical flow measures angular visual motion (rad/s) across the ground. Scaling that angular flow by altitude (from a rangefinder) and compensating for drone tilt yields accurate indoor velocity estimation.',
+          },
+          {
+            tag: 'VOL 03 • Q07 // TIME-OF-FLIGHT (ToF) / LiDAR & ULTRASONIC',
+            question: 'Why are downward-facing Time-of-Flight (ToF) laser rangefinders or ultrasonic sensors paired with barometers for autonomous takeoff and low-altitude hover?',
+            options: [
+              'Barometers have ~0.5–1 m noise and drift with room pressure, whereas ToF/LiDAR measures exact Height Above Ground (AGL) down to centimeter precision.',
+              'ToF sensors work up to 10 kilometers altitude.',
+              'Ultrasonic sensors replace the need for a gyroscope.',
+              'Barometers cannot measure altitude below 50 meters.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Compact micro-UAV ToF laser sensors only reach a few meters (typically 2–4 m), nowhere near 10 kilometers.',
+              2: 'A rangefinder only measures distance to the floor—it cannot measure 3-axis roll/pitch/yaw rotation rates like a gyroscope.',
+              3: 'Barometers work right down to sea level and below; their limitation is pressure noise and drift, not a 50-meter floor cutoff.',
+            },
+            brief: 'Near the ground, a 50 cm barometer error means crashing into the floor. A tiny laser ToF or sonar rangefinder gives millimeter-to-centimeter AGL accuracy for smooth autonomous hover and landing.',
+          },
+          {
+            tag: 'VOL 03 • Q08 // GNSS / GPS LIMITATIONS',
+            question: 'Global Navigation Satellite Systems (GPS/GNSS) provide absolute world position outdoors. Why does GPS fail or become dangerously unreliable indoors or between tall buildings?',
+            options: [
+              'Weak satellite radio signals are blocked by roofs and bounce off walls (multipath interference), causing multi-meter position jumps.',
+              'Satellites turn off over cities.',
+              'GPS antennas only work when moving faster than 50 km/h.',
+              'Indoor Wi-Fi uses the exact same frequency as GPS L1.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Navigation satellites broadcast continuously over the entire globe—they never switch off over urban areas.',
+              2: 'GPS receivers can calculate a position fix while completely stationary at 0 km/h.',
+              3: 'GPS L1 broadcasts at 1.575 GHz, whereas Wi-Fi operates at 2.4 GHz and 5 GHz—they do not share the same frequency.',
+            },
+            brief: 'GPS requires clear line-of-sight to at least 4 satellites for 3D position + clock offset. Indoors, autonomous drones rely instead on visual-inertial odometry (VIO), optical flow, or motion-capture cameras.',
+          },
+          {
+            tag: 'VOL 03 • Q09 // BATTERY VOLTAGE & ADC SENSING',
+            question: 'Why do microcontrollers use a resistive voltage divider (e.g., two 10 kΩ resistors) to monitor a 1S 3.7V–4.2V LiPo battery on an analog ADC pin?',
+            options: [
+              'To scale the 4.2V full-charge voltage safely down into the MCU\'s ADC input range (e.g., 0–2.5V or 0–3.1V) while drawing minimal trickle current.',
+              'To boost the battery voltage to 12V for the ADC.',
+              'To charge the LiPo battery through the analog pin.',
+              'To convert DC battery voltage into PWM pulses.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Passive resistors can only divide (step down) a voltage—they can never boost voltage higher, and 12V would instantly destroy a 3.3V ADC.',
+              2: 'An ADC pin is a high-impedance measurement input and cannot source charging current into a LiPo battery.',
+              3: 'Two resistors form a purely analog DC divider; they do not generate digital PWM pulses.',
+            },
+            brief: 'Feeding 4.2V directly into a 3.3V ADC pin can clip readings or damage the silicon. A high-value voltage divider scales V_bat down cleanly so the firmware can warn on low voltage or compensate thrust as battery voltage drops.',
+          },
+          {
+            tag: 'VOL 03 • Q10 // SPI VS. I2C BUS & SENSOR ALIGNMENT',
+            question: 'Why do high-performance flight controllers prefer wiring the IMU over SPI rather than standard I2C whenever possible?',
+            options: [
+              'SPI supports much higher clock speeds (several MHz vs. 400 kHz) and full-duplex transfers, slashing sensor readout latency and bus lockups.',
+              'SPI requires only a single wire with no ground.',
+              'I2C cannot transmit negative numbers.',
+              'SPI automatically calibrates the accelerometer without code.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'SPI actually uses MORE wires than I2C (SCK, MOSI, MISO, CS, plus GND)—its advantage is speed and determinism, not fewer wires.',
+              2: 'I2C transmits raw binary bytes, which represent signed negative numbers just as easily as SPI.',
+              3: 'SPI is strictly a digital communication bus; sensor calibration is still handled in firmware.',
+            },
+            brief: 'Lower sensor bus latency means less phase lag in the flight control loop and more CPU time free for filtering, telemetry, and autonomy—while rigid mounting ensures the IMU axes stay aligned with the airframe.',
+          },
         ],
-        correct: 2,
-        brief: 'In a 2nd-order rotational system, Kp acts like torsional spring stiffness while Kd acts like viscous damping. Increasing Kd opposes angular velocity, absorbing overshoot energy so the system settles cleanly.',
       },
       {
-        tag: 'CIPHER 04 // POWER ELECTRONICS',
-        question: 'A 3.3V logic pin can safely output ~20 mA, but a compact brushed DC actuator draws 2–3 A under load. Why do we switch it with a verified logic-level N-channel MOSFET (like UMW 100N03A) and avoid problematic KIA 100N03A batches?',
-        options: [
-          'A true logic-level MOSFET reaches low R_DS(on) at V_GS = 3.3V so it switches full current via PWM without overheating; poor-threshold parts stay resistive and overheat.',
-          'MOSFETs convert 3.7V DC into 120V AC.',
-          'KIA variants are optical sensors that block Wi-Fi signals.',
-          'Connecting two 3.3V GPIO pins in parallel safely supplies 5 A.',
+        id: 'control',
+        code: 'VOL 04',
+        shortTitle: 'Control & PID',
+        title: 'Control, Stabilization & Autonomous Flight',
+        rankBadge: 'AUTOPILOT COMMANDER',
+        accent: 'sky',
+        description: 'PID tuning, cascaded loops, loop latency, PWM/MOSFET power stages, saturation, simulation, and MAVLink.',
+        questions: [
+          {
+            tag: 'VOL 04 • Q01 // OPEN-LOOP INSTABILITY',
+            question: 'If you set all four motors of a quadcopter to an identical fixed PWM value with no sensor feedback (open-loop), what happens immediately after liftoff?',
+            options: [
+              'It hovers steadily like a hot air balloon.',
+              'Tiny motor/air asymmetries cause an initial tilt that diverges rapidly until the craft flips over.',
+              'It automatically levels itself using aerodynamic dihedral.',
+              'It climbs straight up at a constant 1 m/s.',
+            ],
+            correct: 1,
+            wrongReasons: {
+              0: 'A hot air balloon is passively stable because its center of buoyancy sits above its center of mass; a quadcopter has no such passive restoring force.',
+              2: 'Standard flat X-frame quadcopters lack fixed wings or dihedral surfaces that could passively self-level them.',
+              3: 'Without feedback, even a 1% thrust mismatch between motors creates an uncorrected torque that tilts and flips the craft within a fraction of a second.',
+            },
+            brief: 'Unlike a pendulum hanging below its pivot, a quadcopter is inherently open-loop unstable—like balancing a broomstick on your finger. Continuous high-speed closed-loop feedback is mandatory for flight.',
+          },
+          {
+            tag: 'VOL 04 • Q02 // PROPORTIONAL (P) GAIN',
+            question: 'In a PID stabilization controller, what is the role of the Proportional (P) term, and what happens if P gain is set way too high?',
+            options: [
+              'P applies a restoring torque proportional to current error; too much P causes rapid, sustained or growing oscillations around the setpoint.',
+              'P removes battery voltage sag; too much P makes the craft unresponsive.',
+              'P only acts when the drone is landed.',
+              'Higher P always makes a drone smoother without limit.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'P gain responds to attitude/rate error rather than battery sag, and cranking P too high makes the drone hyper-reactive and oscillatory, not unresponsive.',
+              2: 'P is the primary restoring force active throughout the entire flight, not on the ground.',
+              3: 'Every physical system has inertia and delay—pushing P too high always causes overshoot and violent oscillation.',
+            },
+            brief: 'Think of P as a virtual spring pulling the drone back to its target angle or rate. Too little P feels sluggish; too much P causes overshoot and high-frequency "P-oscillation".',
+          },
+          {
+            tag: 'VOL 04 • Q03 // DERIVATIVE (D) GAIN & NOISE',
+            question: 'The Derivative (D) term reacts to the rate of change of error (de/dt) to damp overshoot like a shock absorber. What is the main practical danger of setting D gain too high?',
+            options: [
+              'Differentiation amplifies high-frequency gyroscope/vibration noise, causing hot motors and high-pitched jitter ("D-term buzz").',
+              'High D makes the drone completely ignore pilot stick inputs.',
+              'High D turns off the integral term permanently.',
+              'High D causes the drone to drift slowly over 10 minutes.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Pilot stick inputs still enter the setpoint—high D resists rapid changes, it does not disconnect your controller.',
+              2: 'P, I, and D are summed in parallel; raising D does not disable the I-term.',
+              3: 'Slow 10-minute drift is a low-frequency bias issue, whereas the derivative term responds to fast, high-frequency changes.',
+            },
+            brief: 'Because taking a derivative amplifies high-frequency noise, flight controllers apply low-pass filtering to gyro data before computing the D-term—balancing crisp damping against motor heat.',
+          },
+          {
+            tag: 'VOL 04 • Q04 // INTEGRAL (I) GAIN & WINDUP',
+            question: 'The Integral (I) term sums past errors to eliminate steady-state offsets (like a slightly off-center battery or steady wind). What is "Integrator Windup" before takeoff?',
+            options: [
+              'While sitting tilted on the floor, the I-term accumulates a huge error sum—causing the drone to violently flip the instant you throttle up.',
+              'The propellers physically wind up the motor wires.',
+              'The battery charges itself during hover.',
+              'The CPU clock speeds up until it overheats.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: '"Windup" is a classic control-theory term for an unbounded mathematical integral sum—not physical wires twisting around a shaft.',
+              2: 'Micro-drone brushed motors and MOSFETs do not perform regenerative braking to recharge the LiPo in hover.',
+              3: 'The microcontroller clock frequency is fixed by its crystal/PLL and never speeds up due to PID math.',
+            },
+            brief: 'To prevent integrator windup, flight firmware clamps the I-term within safe bounds and resets/disables integration while disarmed or at low throttle on the ground.',
+          },
+          {
+            tag: 'VOL 04 • Q05 // CASCADED CONTROL ARCHITECTURE',
+            question: 'Autonomous flight stacks use a cascaded (nested) control architecture. Which loop must run the fastest on the innermost level?',
+            options: [
+              'Outer waypoint navigation loop (position).',
+              'Innermost angular-rate PID loop (gyro rate), wrapped by a slower attitude loop and an outer position/mission loop.',
+              'Battery telemetry logging loop.',
+              'Ground-station GUI rendering loop.',
+            ],
+            correct: 1,
+            wrongReasons: {
+              0: 'Position changes much more slowly than rotational rate—running position faster than inner rate stabilization breaks cascade time-scale separation.',
+              2: 'Battery voltage changes slowly over seconds and only needs low-rate logging (~1–10 Hz).',
+              3: 'The ground-station display runs on your laptop for human eyes (~30–60 Hz), completely outside the real-time onboard flight loop.',
+            },
+            brief: 'Cascaded loops separate time scales: the inner rate loop (e.g., 250–1000 Hz) kills fast torque disturbances; the middle attitude loop commands target rates; and the outer position loop commands target tilt angles.',
+          },
+          {
+            tag: 'VOL 04 • Q06 // LOOP LATENCY & PHASE MARGIN',
+            question: 'Why does excessive time delay (latency) between reading the IMU and updating motor PWM destabilize a quadcopter?',
+            options: [
+              'Time delay adds phase lag (Δφ = -ω·τ) that erodes stability phase margin, eventually turning negative feedback into positive feedback that amplifies oscillations.',
+              'Delayed PWM signals make batteries discharge backwards.',
+              'The IMU turns off if not read every 100 microseconds.',
+              'Phase lag only affects fixed-wing rudders.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'PWM timing delay never reverses battery current polarity.',
+              2: 'An IMU keeps running happily even if you read it slowly—the problem is that your control loop gets stale data and reacts too late.',
+              3: 'Phase lag destabilizes ANY fast closed-loop feedback system, and open-loop-unstable quadcopters are especially sensitive to it.',
+            },
+            brief: 'If your corrective push arrives half a cycle late, you end up pushing *with* the wobble instead of against it! Fast deterministic loops and low-latency SPI sensors preserve healthy phase margin.',
+          },
+          {
+            tag: 'VOL 04 • Q07 // PWM, MOSFETS & PULL-DOWN SAFETY',
+            question: 'Why does a microcontroller drive brushed drone motors through logic-level N-channel MOSFETs with 10 kΩ gate pull-down resistors instead of directly from GPIO pins?',
+            options: [
+              'GPIO pins cannot supply multi-amp motor current; MOSFETs switch amps efficiently via PWM, and pull-down resistors guarantee motors stay OFF while MCU pins float during boot.',
+              'MOSFETs convert 3.7V DC into 220V AC.',
+              'Pull-down resistors make the propellers spin twice as fast.',
+              'GPIO pins can only output analog voltages.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'MOSFETs here act as rapid low-side DC switches for 3.7V motors—they do not invert or step voltage up to 220V AC.',
+              2: 'A gate pull-down resistor holds the transistor safely OFF at reset; it does not boost motor RPM.',
+              3: 'Standard microcontroller GPIO pins output digital HIGH/LOW (and digital PWM) signals, not true continuous analog voltages.',
+            },
+            brief: 'A logic-level MOSFET saturated at 3.3V gate drive has milliohm resistance (minimal heat), while the 10 kΩ pull-down resistor drains stray gate charge at reset so props never spin unexpectedly on power-up.',
+          },
+          {
+            tag: 'VOL 04 • Q08 // ACTUATOR SATURATION & AIRMODE',
+            question: 'What happens when a pilot commands 100% throttle AND a sharp roll maneuver simultaneously on a quadcopter?',
+            options: [
+              'Actuator saturation — motors cannot exceed 100% PWM, so the mixer must scale/prioritize attitude torques (e.g., lowering the opposite motors) to avoid losing roll/pitch control.',
+              'The motors automatically spin at 150% duty cycle.',
+              'The flight controller ignores the throttle command permanently.',
+              'The battery doubles its voltage to compensate.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'A PWM duty cycle is physically capped between 0% (fully off) and 100% (continuously on)—150% duty cycle is impossible.',
+              2: 'The flight controller still tracks throttle; it simply clamps/scales motor outputs within [0%, 100%] to preserve attitude authority.',
+              3: 'A LiPo cell\'s voltage actually sags slightly under heavy load—it can never double its voltage.',
+            },
+            brief: 'Motors have hard physical limits (0% to 100% PWM). Smart mixer desaturation preserves roll/pitch stabilization authority even at extreme high or low throttle.',
+          },
+          {
+            tag: 'VOL 04 • Q09 // SIMULATION BEFORE FLIGHT (SITL)',
+            question: 'Why do autonomous flight developers run Software-in-the-Loop (SITL) physics simulations (such as Gazebo running the exact flight controller code) before testing new control algorithms on real hardware?',
+            options: [
+              'You can safely catch inverted signs, unstable PID gains, and autonomous logic bugs in virtual physics without breaking propellers or burning motors.',
+              'Simulators physically charge the real drone battery over USB.',
+              'Real drones cannot run C++ code until compiled in Gazebo.',
+              'Gazebo automatically solders the circuit board.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'Gazebo is a software physics simulator running on your PC—it has no power-charging circuit for a LiPo battery.',
+              2: 'You can compile and flash C++ directly to an ESP32 from Arduino IDE without Gazebo; simulation is a safety and iteration superpower.',
+              3: 'If only! Gazebo simulates virtual aerodynamics and sensors, while soldering is still a hands-on bench mission.',
+            },
+            brief: 'One flipped minus sign in a PID loop causes an instant real-world crash. Running the exact firmware in Gazebo lets you verify stabilization, flight modes, and Python autonomy scripts with zero hardware risk.',
+          },
+          {
+            tag: 'VOL 04 • Q10 // MAVLINK TELEMETRY & BENCH SAFETY',
+            question: 'Before powering a newly built Wi-Fi / MAVLink drone for its very first bench test of motor spin direction and PID response, what is the golden rule of flight ops?',
+            options: [
+              'Remove ALL propellers first! Verify CW/CCW spin order, IMU axis signs, and emergency disarm safely before installing blades.',
+              'Tape the drone to a helium balloon.',
+              'Test at 100% throttle indoors with propellers installed to check thrust immediately.',
+              'Disable the emergency kill switch so Wi-Fi packets never interrupt flight.',
+            ],
+            correct: 0,
+            wrongReasons: {
+              1: 'A helium balloon neither prevents spinning blades from cutting wires/fingers nor lets you accurately verify PID response.',
+              2: 'Running 100% throttle with props on before checking motor order or IMU signs is the fastest way to launch an out-of-control drone into a wall or ceiling.',
+              3: 'Never disable your emergency disarm/kill switch—it is your primary safety net during every bench and flight test.',
+            },
+            brief: 'Props-off bench verification is non-negotiable in UAV operations. Confirming motor mapping, rotation directions, IMU orientation, and clean MAVLink/gamepad disarm prevents runaway surprises on maiden flight.',
+          },
         ],
-        correct: 0,
-        brief: 'At 3.3V gate drive, a MOSFET with too high a threshold voltage stays partially ON in its resistive region, wasting I²·R heat and starving the load. Verified logic-level MOSFETs like UMW 100N03A saturate cleanly.',
-      },
-      {
-        tag: 'CIPHER 05 // CIRCUIT PROTECTION',
-        question: 'During the brief milliseconds a microcontroller takes to boot, its GPIO pins float at undefined voltages. What passive component guarantees MOSFET-driven actuators stay safely OFF at power-up?',
-        options: [
-          'A 50 A fuse wired in series with the USB port.',
-          'A 10 kΩ pull-down resistor from each MOSFET gate to ground.',
-          'A capacitor wired directly across the LiPo charger.',
-          'An LED placed across the SPI clock line.',
-        ],
-        correct: 1,
-        brief: 'MOSFET gates act like tiny capacitors—stray charge on a floating boot pin can trigger full-power spin-up. Four 10 kΩ pull-downs hold gates safely at 0V during boot, while two extra 10 kΩ resistors form a battery voltage divider.',
-      },
-      {
-        tag: 'CIPHER 06 // SENSOR FUSION',
-        question: 'To compute drift-free 3D roll and pitch in real time, a system merges a fast gyroscope (clean short-term, drifts long-term) with an accelerometer (tracks gravity long-term, noisy under vibration). What is this called?',
-        options: [
-          'Sensor fusion (Complementary, Madgwick, or Kalman filtering).',
-          'Fast Fourier audio compression.',
-          'Pulse-Width Modulation (PWM) stepping.',
-          'Static linear regression once per minute.',
-        ],
-        correct: 0,
-        brief: 'Sensor fusion trusts the gyroscope for high-frequency rotation while using the accelerometer\'s gravity vector to continuously correct long-term drift—delivering rock-solid attitude estimates.',
-      },
-      {
-        tag: 'CIPHER 07 // POWER DELIVERY & SAG',
-        question: 'A compact 1S 3.7V LiPo (800–1000 mAh 25C) powers four high-burst actuators over 26 AWG silicone wire. Why can an optional 5V step-up boost converter still prevent mid-operation resets?',
-        options: [
-          'It doubles the battery\'s energy capacity in milliamp-hours.',
-          'Burst current causes transient battery voltage sag (V = V_oc − I·R_int); a 5V boost keeps the flight computer\'s power rail rock-solid against brownouts.',
-          'It eliminates the need for 10 kΩ pull-down resistors.',
-          'It cools the motors using Peltier refrigeration.',
-        ],
-        correct: 1,
-        brief: 'Under sudden full-throttle demand, internal cell and connector resistance can briefly pull a 1S LiPo below 3.5V. Boosting the avionics rail to 5V isolates the microcontroller from brownout resets.',
-      },
-      {
-        tag: 'CIPHER 08 // AVIONICS ARCHITECTURE',
-        question: 'Now the signal is clearing: why pair a dual-core 240 MHz ESP32-S3 N16R8 with a GY-91 9-axis IMU wired over SPI instead of I2C?',
-        options: [
-          'SPI delivers multi-MHz low-latency sensor reads for tight PID loops, while dual cores separate real-time flight stabilization from Wi-Fi/MAVLink telemetry.',
-          'SPI disables the gyroscope so only the BMP280 barometer runs.',
-          'The two CPU cores mechanically spin two of the rotors.',
-          'I2C cannot transmit negative angles.',
-        ],
-        correct: 0,
-        brief: 'High-speed SPI minimizes IMU read latency and phase lag. Meanwhile, Core 1 runs the deterministic Flix flight loop while Core 0 handles Wi-Fi / MAVLink / Xbox controller bridging with 16 MB Flash & 8 MB PSRAM to spare.',
-      },
-      {
-        tag: 'CIPHER 09 // PROPULSION & CAD CLEARANCE',
-        question: 'Your 8520 coreless motors must be exact 3.7V rated (not 3.7V–6V) with 1.0 mm shafts. If you upgrade from stock 65 mm propellers to 75 mm propellers, what CAD adjustment is mandatory?',
-        options: [
-          'None — 75 mm blades drop straight onto the stock 65 mm frame.',
-          'Extend the 3D-printed arm geometry in CAD to preserve positive blade-tip clearance, and verify exact 3.7V windings for full RPM on 1S power.',
-          'Reverse all four motors so blades push air upward.',
-          'Print the frame at 5% infill so the arms bend away from the props.',
-        ],
-        correct: 1,
-        brief: '3.7V–6V motors have lower KV and spin too slowly on a 1S LiPo. Upgrading from 65 mm to 75 mm props adds 10 mm across adjacent rotor diameters, requiring longer CAD arms so blade tips never collide.',
-      },
-      {
-        tag: 'CIPHER 10 // FINAL BENCH PROTOCOL',
-        question: 'You\'ve soldered the ESP32-S3, GY-91, MOSFETs, and 8520 motors onto your 3D-printed Flix frame. What is the mandatory Mech-Division safety rule before first power-up?',
-        options: [
-          'Press-fit all propellers tightly and test at 100% throttle indoors.',
-          'Keep ALL propellers removed! Verify CW/CCW spin orientation, IMU axis signs, and PID response safely on the bench first.',
-          'Disable the IMU so the drone ignores tilt during testing.',
-          'Charge the 1S LiPo to 6.0V for extra lift margin.',
-        ],
-        correct: 1,
-        brief: 'A single inverted IMU axis or swapped motor pin creates positive feedback and instant full-throttle runaway. Always verify motor direction and PID stabilization on the bench with propellers OFF first.',
       },
     ];
 
     /**
-     * Complete 9-Item MK-S3 Hardware & Build Checklist
+     * 17-Item MK-S3 Hardware & Build Manifest (Full Flix GitHub Table,
+     * from Microcontroller Board to Tape — excluding RC Receiver & Boost Converter,
+     * with each 3D-printed part as its own toggleable item)
      */
     const PARTS_DATA = [
       {
         id: 'esp32s3',
-        name: 'Flight Computer (MCU)',
+        name: 'Microcontroller Board',
         qty: '1x',
-        spec: 'ESP32-S3 N16R8 (240 MHz Dual-Core, 16 MB Flash, 8 MB PSRAM)',
-        note: 'The upgraded brain of MK-S3. Runs the ~2k-line open-source Flix firmware on one core for deterministic PID loops while the second core handles Wi-Fi / MAVLink telemetry and Xbox controller control.',
+        spec: 'ESP32-S3 N16R8 (ESP32 Mini / ESP32-S3 / ESP32-C3 supported)',
+        note: 'The flight computer brain running the open-source Flix firmware, attitude filter, PID loops, PWM outputs, and Wi-Fi / MAVLink comms.',
         warning: null,
-        badge: 'DUAL-CORE S3',
+        badge: 'AWAITING DELIVERY',
       },
       {
-        id: 'imu',
-        name: '9-Axis SPI IMU + Barometer',
+        id: 'gy91',
+        name: 'IMU (and Barometer) Board',
         qty: '1x',
-        spec: 'GY-91 (MPU-9250 9-Axis IMU + BMP280 Barometer, SPI Bus)',
-        note: 'High-speed SPI inertial sensor board mounted rigidly and flat near the center of gravity. Streams low-latency gyro/accel data for real-time sensor fusion plus barometric pressure for altitude experiments.',
+        spec: 'GY-91 (MPU-9250 9-axis + BMP280, SPI) or compatible IMU',
+        note: 'Streams high-speed 3-axis gyroscope and accelerometer data over SPI so the flight controller can estimate roll, pitch, and yaw in real time.',
         warning: null,
-        badge: 'SPI BUS',
+        badge: 'AWAITING DELIVERY',
       },
       {
         id: 'motors',
-        name: 'Brushed Coreless Motors',
+        name: 'Motors',
         qty: '4x (2 CW, 2 CCW)',
-        spec: '8520 3.7V brushed coreless motors — 1.0 mm shaft, exact 3.7V rating',
-        note: 'Lightweight, high-RPM coreless actuators generating lift and differential thrust. Must be exact 3.7V-rated windings (avoid 3.7V–6V variants, which spin too slowly on a 1S LiPo).',
+        spec: '8520 3.7V brushed coreless motors — exact 3.7V rating',
+        note: 'High-RPM brushed actuators providing lift and differential thrust. Must be exact 3.7V (not 3.7V–6V ranged) and match the propeller shaft hole diameter.',
         warning: null,
         badge: 'EXACT 3.7V ONLY',
       },
       {
         id: 'props',
-        name: 'Propellers (1.0 mm Shaft)',
+        name: 'Propellers (Rotors)',
         qty: '4x (2 CW, 2 CCW)',
-        spec: '65 mm (stock Flix frame) or 75 mm (requires longer CAD arms)',
-        note: 'Matched CW/CCW blades press-fit onto 1.0 mm motor shafts to cancel yaw torque. 65 mm fits stock STL arms directly; 75 mm boosts thrust margin but requires extending arm clearance in CAD.',
+        spec: '65 mm (or 55 mm stock / 75 mm extended CAD) matching motor shaft',
+        note: 'Matched 2 CW (type A) and 2 CCW (type B) blades converting motor torque into lift while canceling net reaction yaw torque.',
         warning: null,
-        badge: '65 MM / 75 MM CAD',
+        badge: 'AWAITING DELIVERY',
       },
       {
         id: 'mosfets',
-        name: 'Logic-Level MOSFETs',
+        name: 'MOSFETs (Transistors)',
         qty: '4x',
-        spec: 'UMW 100N03A (or verified 3.3V logic-level N-channel analog)',
-        note: 'High-speed PWM power switches allowing 3.3V ESP32-S3 GPIOs to throttle 2–3 A per motor channel cleanly with minimal voltage drop.',
-        warning: 'DO NOT use KIA 100N03A — problematic batches fail to fully saturate at 3.3V gate drive, causing overheating or weak thrust.',
-        badge: null,
+        spec: 'UMW 100N03A (or compatible logic-level N-channel analog)',
+        note: 'Electronic power switches allowing 3.3V microcontroller PWM pins to safely throttle high motor current without overheating.',
+        warning: 'DO NOT use KIA 100N03A or unverified manufacturers — they may not switch cleanly at 3.3V gate drive.',
+        badge: 'AWAITING DELIVERY',
       },
       {
         id: 'resistors',
-        name: 'Pull-Down & Divider Resistors',
+        name: 'Pull-Down & Voltage Measurement Resistors',
         qty: '6x',
-        spec: '10 kΩ resistors + 26 AWG flexible silicone wire',
-        note: 'Four 10 kΩ resistors act as MOSFET gate pull-downs (safe OFF on boot), two form a battery voltage divider for ADC telemetry, and 26 AWG silicone wire handles motor current without transmitting vibration.',
+        spec: '10 kΩ resistors',
+        note: 'Four pull MOSFET gates to ground so motors stay safely OFF at boot; two form an optional voltage divider for battery ADC monitoring.',
         warning: null,
-        badge: null,
+        badge: 'AWAITING DELIVERY',
       },
       {
-        id: 'lipo',
-        name: '1S High-Discharge LiPo Battery',
+        id: 'battery',
+        name: '3.7V Li-Po Battery',
         qty: '1x',
-        spec: '1S 3.7V LiPo (800–1000 mAh, 25C, MX2.0 connector + 1S charger)',
-        note: '25C discharge rating provides 20–25 A burst headroom to minimize voltage sag during aggressive throttle punches while keeping takeoff weight agile.',
+        spec: 'LW 952540 or compatible (25C+ discharge, ~1000 mAh recommended)',
+        note: 'High-discharge 1S LiPo cell supplying burst current for all four motors while minimizing voltage sag during full-throttle maneuvers.',
         warning: null,
-        badge: '25C // MX2.0',
+        badge: 'AWAITING DELIVERY',
       },
       {
-        id: 'boost',
-        name: 'Optional: 5V Boost Converter',
+        id: 'battery_cable',
+        name: 'Battery Connector Cable',
         qty: '1x',
-        spec: 'Compact 5V step-up boost module',
-        note: 'Isolates the ESP32-S3 avionics rail from transient 1S LiPo voltage sag under heavy throttle, preventing mid-flight brownout resets.',
+        spec: 'MX2.0 2P female connector cable',
+        note: 'Provides a clean, plug-and-play power disconnect between the 1S LiPo pack and the drone power bus.',
         warning: null,
-        badge: 'OPTIONAL',
+        badge: 'TO SCRAMBLE',
       },
       {
-        id: 'frame',
-        name: '3D-Printed X-Frame (CAD)',
+        id: 'charger',
+        name: 'Li-Po Battery Charger',
+        qty: '1x',
+        spec: '1S 3.7V Li-Po charger (USB or dedicated)',
+        note: 'Safely recharges the 1S LiPo pack to 4.2V between bench tests and flight sessions.',
+        warning: null,
+        badge: 'AWAITING DELIVERY',
+      },
+      {
+        id: 'screws_imu',
+        name: 'Screws for IMU Board Mounting',
+        qty: '2x',
+        spec: 'M3x5 screws',
+        note: 'Rigidly fastens the GY-91 IMU board to the airframe to keep sensor axes aligned and reduce vibration noise.',
+        warning: null,
+        badge: 'TO SCRAMBLE',
+      },
+      {
+        id: 'screws_frame',
+        name: 'Screws for Frame Assembly',
+        qty: '4x',
+        spec: 'M1.4x5 micro screws',
+        note: 'Secures the 3D-printed top cover to the main chassis frame around the electronics stack.',
+        warning: null,
+        badge: 'TO SCRAMBLE',
+      },
+      {
+        id: 'frame_main',
+        name: 'Frame Main Part (3D Printed)',
+        qty: '1x',
+        spec: 'Flix STL / STEP — 0.2 mm layer, 0.4 mm line, 100% infill',
+        note: 'Primary X-frame structural chassis holding all four 8520 motors and the lower electronics bay.',
+        warning: null,
+        badge: '3D PRINTED',
+      },
+      {
+        id: 'frame_top',
+        name: 'Frame Top Part (3D Printed)',
+        qty: '1x',
+        spec: 'Flix STL / STEP — University 3D Printer',
+        note: 'Upper protective shell and mounting deck that locks the MCU and wiring cleanly into the frame.',
+        warning: null,
+        badge: '3D PRINTED',
+      },
+      {
+        id: 'imu_washers',
+        name: 'Washers for IMU Board Mounting (3D Printed)',
+        qty: '2x',
+        spec: 'Flix STL / STEP — University 3D Printer',
+        note: '3D-printed standoffs/washers that seat the IMU board level and isolated from frame fasteners.',
+        warning: null,
+        badge: '3D PRINTED',
+      },
+      {
+        id: 'controller',
+        name: 'Controller',
+        qty: '1x',
+        spec: 'Xbox Two-Stick Gamepad (Wi-Fi / MAVLink) or CC2500 TX',
+        note: 'Connects to your PC/laptop to pilot the drone manually over Wi-Fi via QGroundControl or custom Python scripts.',
+        warning: null,
+        badge: 'TO SCRAMBLE',
+      },
+      {
+        id: 'wires',
+        name: 'Wires',
         qty: '1 set',
-        spec: 'Flix Repository STL/STEP Models (University 3D Printer)',
-        note: 'Lightweight PLA/PETG X-frame printed at the university lab. Keeps motors, ESP32-S3, and GY-91 rigidly aligned—extend arm lengths in CAD if running 75 mm props.',
+        spec: '26 AWG flexible silicone wire (recommended)',
+        note: 'Low-resistance hookup wire for power distribution, MOSFET switching legs, and SPI IMU connections without excessive voltage drop.',
         warning: null,
-        badge: 'UNI 3D PRINT',
+        badge: 'TO SCRAMBLE',
+      },
+      {
+        id: 'tape',
+        name: 'Tape & Double-Sided Tape',
+        qty: '1 set',
+        spec: 'Electrical / Kapton tape + double-sided mounting tape',
+        note: 'Secures the LiPo battery, insulates solder joints against shorts, and keeps loose motor leads clear of spinning props.',
+        warning: null,
+        badge: 'TO SCRAMBLE',
       },
     ];
 
@@ -1050,26 +1932,102 @@
      */
     const state = {
       currentScreen: 1,
-      quizIndex: 0,
-      quizAnswers: {},
-      quizCompleted: false,
-      readiness: { printer: false, solder: false, xbox: false },
+      activeModuleId: QUIZ_MODULES[0].id,
+      moduleIndex: {},       // { [moduleId]: currentQuestionIndex }
+      moduleSolved: {},      // { [moduleId]: { [qIdx]: true } }
+      moduleWrongPicks: {},  // { [moduleId]: { [qIdx]: number[] } }
+      moduleLastWrong: {},   // { [moduleId]: { [qIdx]: number } }
+      moduleWrongCount: {},  // { [moduleId]: number } (total wrong attempts in module)
+      completedModules: {},  // { [moduleId]: true }
+      quizCompleted: false,  // True once ALL 4 full 10-question modules are cleared
+      readiness: {
+        printer: false,
+        solder: false,
+        xbox: false,
+      },
       missionUnlocked: false,
       checkedParts: {},
+      completedInterim: {},
+      announcedMilestones: {},
       resetConfirmPending: false,
-      quizResetConfirmPending: false,
+      quizResetPending: false,
+      quizResetAllPending: false,
+      fullResetPending: false,
       launchTimers: [],
+      toastTimer: null,
+      countdownInterval: null,
     };
 
     /**
-     * Boot Application
+     * Helper: Get Active Module Object & Progress Metrics
+     */
+    function getActiveModule() {
+      return QUIZ_MODULES.find((m) => m.id === state.activeModuleId) || QUIZ_MODULES[0];
+    }
+
+    function getModuleStats(mod) {
+      const solvedMap = state.moduleSolved[mod.id] || {};
+      const solvedCount = Object.keys(solvedMap).filter((k) => solvedMap[k]).length;
+      const wrongCount = state.moduleWrongCount[mod.id] || 0;
+      const total = mod.questions.length;
+      const isComplete = solvedCount === total || !!state.completedModules[mod.id];
+      return { solvedMap, solvedCount, wrongCount, total, isComplete };
+    }
+
+    function getAcademyTotals() {
+      let totalSolved = 0;
+      let totalWrong = 0;
+      let totalQuestions = 0;
+      let modulesCleared = 0;
+      QUIZ_MODULES.forEach((mod) => {
+        const stats = getModuleStats(mod);
+        totalSolved += stats.solvedCount;
+        totalWrong += stats.wrongCount;
+        totalQuestions += stats.total;
+        if (stats.isComplete) modulesCleared++;
+      });
+      return { totalSolved, totalWrong, totalQuestions, modulesCleared };
+    }
+
+    /**
+     * Initialize application on DOM load
      */
     function init() {
-      document.getElementById('github-reveal-link').href = MISSION_CONFIG.repoUrl;
-      document.getElementById('github-overlay-link').href = MISSION_CONFIG.repoUrl;
-
+      // Support ?reset=1 query parameter for quick live testing
       try {
-        if (localStorage.getItem(STORAGE_KEYS.UNLOCKED) === 'true') {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('reset') === '1') {
+          localStorage.removeItem(STORAGE_KEYS.PARTS);
+          localStorage.removeItem(STORAGE_KEYS.UNLOCKED);
+          localStorage.removeItem(STORAGE_KEYS.QUIZ);
+          localStorage.removeItem(STORAGE_KEYS.INTERIM);
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+        }
+      } catch (err) {
+        console.warn('Query param reset check skipped.', err);
+      }
+
+      // Sync GitHub links from MISSION_CONFIG
+      const revealLink = document.getElementById('github-reveal-link');
+      const overlayLink = document.getElementById('github-overlay-link');
+      if (revealLink) revealLink.href = MISSION_CONFIG.repoUrl;
+      if (overlayLink) overlayLink.href = MISSION_CONFIG.repoUrl;
+
+      // Initialize default per-module state
+      QUIZ_MODULES.forEach((mod) => {
+        state.moduleIndex[mod.id] = 0;
+        state.moduleSolved[mod.id] = {};
+        state.moduleWrongPicks[mod.id] = {};
+        state.moduleLastWrong[mod.id] = {};
+        state.moduleWrongCount[mod.id] = 0;
+      });
+
+      // Restore persisted state
+      try {
+        const savedUnlock = localStorage.getItem(STORAGE_KEYS.UNLOCKED);
+        if (savedUnlock === 'true') {
           state.missionUnlocked = true;
           state.quizCompleted = true;
           state.readiness = { printer: true, solder: true, xbox: true };
@@ -1079,11 +2037,42 @@
         if (savedQuiz) {
           const parsed = JSON.parse(savedQuiz);
           if (parsed && typeof parsed === 'object') {
-            state.quizIndex = Number.isInteger(parsed.quizIndex)
-              ? Math.min(Math.max(parsed.quizIndex, 0), QUIZ_DATA.length - 1)
-              : 0;
-            state.quizAnswers = parsed.quizAnswers || {};
-            state.quizCompleted = !!parsed.quizCompleted || state.missionUnlocked;
+            if (parsed.activeModuleId && QUIZ_MODULES.some((m) => m.id === parsed.activeModuleId)) {
+              state.activeModuleId = parsed.activeModuleId;
+            }
+            if (parsed.moduleIndex && typeof parsed.moduleIndex === 'object') {
+              QUIZ_MODULES.forEach((mod) => {
+                const idx = parsed.moduleIndex[mod.id];
+                state.moduleIndex[mod.id] = Number.isInteger(idx)
+                  ? Math.min(Math.max(idx, 0), mod.questions.length - 1)
+                  : 0;
+              });
+            }
+            if (parsed.moduleSolved && typeof parsed.moduleSolved === 'object') {
+              QUIZ_MODULES.forEach((mod) => {
+                state.moduleSolved[mod.id] = parsed.moduleSolved[mod.id] || {};
+              });
+            }
+            if (parsed.moduleWrongPicks && typeof parsed.moduleWrongPicks === 'object') {
+              QUIZ_MODULES.forEach((mod) => {
+                state.moduleWrongPicks[mod.id] = parsed.moduleWrongPicks[mod.id] || {};
+              });
+            }
+            if (parsed.moduleLastWrong && typeof parsed.moduleLastWrong === 'object') {
+              QUIZ_MODULES.forEach((mod) => {
+                state.moduleLastWrong[mod.id] = parsed.moduleLastWrong[mod.id] || {};
+              });
+            }
+            if (parsed.moduleWrongCount && typeof parsed.moduleWrongCount === 'object') {
+              QUIZ_MODULES.forEach((mod) => {
+                state.moduleWrongCount[mod.id] = Number(parsed.moduleWrongCount[mod.id]) || 0;
+              });
+            }
+            if (parsed.completedModules && typeof parsed.completedModules === 'object') {
+              state.completedModules = parsed.completedModules;
+            }
+            const totals = getAcademyTotals();
+            state.quizCompleted = totals.modulesCleared === QUIZ_MODULES.length || state.missionUnlocked;
           }
         }
 
@@ -1091,55 +2080,716 @@
         if (savedParts) {
           state.checkedParts = JSON.parse(savedParts) || {};
         }
+
+        const savedInterim = localStorage.getItem(STORAGE_KEYS.INTERIM);
+        if (savedInterim) {
+          state.completedInterim = JSON.parse(savedInterim) || {};
+        }
       } catch (err) {
-        console.warn('LocalStorage unavailable; using session-only mode.', err);
+        console.warn('LocalStorage unavailable, running in session-only mode.', err);
       }
 
+      renderModuleSelector();
       renderQuizQuestion();
       renderPartsList();
-      renderShipmentsStrip();
-      startCountdown();
       updateProgress();
       syncReadinessUI();
-      updateNavUI();
+      renderShipments();
+      renderLocalScramble();
+      renderInterimOps();
+      renderArchiveQuizLinks();
+      startCountdown();
+
+      // Sync initial screen from URL hash if valid and unlocked
+      const hashToScreen = {
+        '#dossier': 1,
+        '#decryption': 2,
+        '#declassified': 3,
+        '#manifest': 4,
+      };
+      const initialScreen = hashToScreen[window.location.hash] || 1;
+      navigateTo(initialScreen, false);
+
+      // Listen for browser Back/Forward hash navigation
+      window.addEventListener('hashchange', () => {
+        const target = hashToScreen[window.location.hash] || 1;
+        if (target !== state.currentScreen) {
+          navigateTo(target, false);
+        }
+      });
     }
 
     /**
-     * Screen Navigation (Screens 3 & 4 strictly locked until decrypted)
+     * Persist Multi-Volume Quiz State to localStorage
      */
-    function navigateTo(screenNum) {
-      if ((screenNum === 3 || screenNum === 4) && !state.missionUnlocked) {
+    function saveQuizState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.QUIZ,
+          JSON.stringify({
+            activeModuleId: state.activeModuleId,
+            moduleIndex: state.moduleIndex,
+            moduleSolved: state.moduleSolved,
+            moduleWrongPicks: state.moduleWrongPicks,
+            moduleLastWrong: state.moduleLastWrong,
+            moduleWrongCount: state.moduleWrongCount,
+            completedModules: state.completedModules,
+            quizCompleted: state.quizCompleted,
+          })
+        );
+      } catch (err) {
+        console.warn('Could not persist quiz state.', err);
+      }
+    }
+
+    /**
+     * Switch Between the 4 Themed Autonomous Flight Volumes
+     */
+    function selectQuizModule(moduleId) {
+      if (!QUIZ_MODULES.some((m) => m.id === moduleId)) return;
+      state.activeModuleId = moduleId;
+      saveQuizState();
+      renderModuleSelector();
+      renderQuizQuestion();
+    }
+
+    /**
+     * Jump Directly to Any Quiz Volume from the End-of-Mission Training Archive
+     */
+    function openQuizModuleFromArchive(moduleId, replayFresh = false) {
+      if (!QUIZ_MODULES.some((m) => m.id === moduleId)) return;
+      state.activeModuleId = moduleId;
+      if (replayFresh) {
+        state.moduleIndex[moduleId] = 0;
+        state.moduleSolved[moduleId] = {};
+        state.moduleWrongPicks[moduleId] = {};
+        state.moduleLastWrong[moduleId] = {};
+        state.moduleWrongCount[moduleId] = 0;
+        delete state.completedModules[moduleId];
+        saveQuizState();
+      }
+      renderModuleSelector();
+      renderQuizQuestion();
+      renderArchiveQuizLinks();
+      navigateTo(2);
+    }
+
+    /**
+     * Render the 4-Volume Selector Cards
+     */
+    function renderModuleSelector() {
+      const grid = document.getElementById('module-selector-grid');
+      if (!grid) return;
+
+      grid.innerHTML = QUIZ_MODULES.map((mod) => {
+        const stats = getModuleStats(mod);
+        const isActive = mod.id === state.activeModuleId;
+        const pct = Math.round((stats.solvedCount / stats.total) * 100);
+
+        let cardBorder = 'bg-[#0e1420]/90 border-slate-800 hover:border-slate-700';
+        if (isActive) {
+          cardBorder = 'bg-cyan-500/10 border-cyan-400/70 shadow-[0_0_20px_rgba(34,211,238,0.14)]';
+        } else if (stats.isComplete) {
+          cardBorder = 'bg-emerald-500/5 border-emerald-500/40 hover:border-emerald-400/60';
+        }
+
+        const statusBadge = stats.isComplete
+          ? `<span class="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">CLEARED ✓</span>`
+          : stats.solvedCount > 0
+            ? `<span class="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35">${stats.solvedCount}/${stats.total}</span>`
+            : `<span class="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">0/${stats.total}</span>`;
+
+        return `
+          <button
+            onclick="selectQuizModule('${mod.id}')"
+            class="text-left rounded-xl border p-3.5 transition-all duration-200 flex flex-col justify-between gap-2.5 cursor-pointer ${cardBorder}"
+          >
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] font-bold tracking-wider ${isActive ? 'text-cyan-300' : 'text-slate-400'}">${mod.code}</span>
+                ${statusBadge}
+              </div>
+              <div class="font-bold text-sm text-white leading-snug">${mod.shortTitle}</div>
+              <p class="text-[11px] text-slate-400 leading-snug line-clamp-2">${mod.description}</p>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between font-mono text-[10px]">
+                <span class="text-emerald-400">✓ ${stats.solvedCount}</span>
+                <span class="${stats.wrongCount > 0 ? 'text-rose-400' : 'text-slate-500'}">✗ ${stats.wrongCount}</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300 ${stats.isComplete ? 'bg-emerald-400' : 'bg-cyan-400'}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Render End-of-Mission Training Archive Cards (Access & Replay Any Quiz Anytime)
+     */
+    function renderArchiveQuizLinks() {
+      const container = document.getElementById('archive-quiz-links');
+      const pill = document.getElementById('archive-score-pill');
+      if (!container) return;
+
+      const totals = getAcademyTotals();
+      if (pill) {
+        pill.textContent = `${totals.totalSolved} / ${totals.totalQuestions} SOLVED • ${totals.totalWrong} ERRORS`;
+      }
+
+      container.innerHTML = QUIZ_MODULES.map((mod) => {
+        const stats = getModuleStats(mod);
+        return `
+          <div class="rounded-lg bg-[#0e1420]/95 border ${stats.isComplete ? 'border-emerald-500/35' : 'border-slate-800'} p-3 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-[10px] font-bold text-cyan-400">${mod.code}</span>
+                <span class="font-mono text-[10px] ${stats.isComplete ? 'text-emerald-300 font-bold' : 'text-slate-400'}">
+                  ${stats.solvedCount}/${stats.total} ✓ • ${stats.wrongCount} ✗
+                </span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-white mt-0.5">${mod.shortTitle}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button
+                onclick="openQuizModuleFromArchive('${mod.id}', false)"
+                class="flex-1 font-mono text-[10px] font-bold px-2.5 py-1.5 rounded-md bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 transition-colors cursor-pointer"
+              >
+                ${stats.isComplete ? 'Review' : 'Launch'}
+              </button>
+              <button
+                onclick="openQuizModuleFromArchive('${mod.id}', true)"
+                class="font-mono text-[10px] font-bold px-2.5 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition-colors cursor-pointer"
+                title="Replay this volume from scratch"
+              >
+                Replay
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Two-click inline replay/reset for the CURRENTLY ACTIVE Volume only
+     */
+    function handleQuizReset() {
+      const btn = document.getElementById('quiz-reset-btn');
+      if (!state.quizResetPending) {
+        state.quizResetPending = true;
+        if (btn) btn.textContent = 'Confirm?';
+        setTimeout(() => {
+          state.quizResetPending = false;
+          if (btn) btn.textContent = 'Replay Vol';
+        }, 3000);
         return;
       }
 
+      state.quizResetPending = false;
+      if (btn) btn.textContent = 'Replay Vol';
+      const mod = getActiveModule();
+      state.moduleIndex[mod.id] = 0;
+      state.moduleSolved[mod.id] = {};
+      state.moduleWrongPicks[mod.id] = {};
+      state.moduleLastWrong[mod.id] = {};
+      state.moduleWrongCount[mod.id] = 0;
+      delete state.completedModules[mod.id];
+
+      const totals = getAcademyTotals();
+      state.quizCompleted = totals.modulesCleared === QUIZ_MODULES.length || state.missionUnlocked;
+
+      saveQuizState();
+      renderModuleSelector();
+      renderQuizQuestion();
+      renderArchiveQuizLinks();
+      syncReadinessUI();
+    }
+
+    /**
+     * Two-click inline reset for ALL 4 Quiz Volumes (keeps unlocked dossier & parts safe)
+     */
+    function handleAllQuizReset() {
+      const btn = document.getElementById('quiz-reset-all-btn');
+      if (!state.quizResetAllPending) {
+        state.quizResetAllPending = true;
+        if (btn) btn.textContent = 'Reset All 4?';
+        setTimeout(() => {
+          state.quizResetAllPending = false;
+          if (btn) btn.textContent = 'Reset All';
+        }, 3000);
+        return;
+      }
+
+      state.quizResetAllPending = false;
+      if (btn) btn.textContent = 'Reset All';
+      QUIZ_MODULES.forEach((mod) => {
+        state.moduleIndex[mod.id] = 0;
+        state.moduleSolved[mod.id] = {};
+        state.moduleWrongPicks[mod.id] = {};
+        state.moduleLastWrong[mod.id] = {};
+        state.moduleWrongCount[mod.id] = 0;
+      });
+      state.completedModules = {};
+      state.quizCompleted = state.missionUnlocked;
+
+      saveQuizState();
+      renderModuleSelector();
+      renderQuizQuestion();
+      renderArchiveQuizLinks();
+      syncReadinessUI();
+    }
+
+    /**
+     * Two-click inline full re-encrypt (clears all progress & locks screens 3/4)
+     */
+    function handleFullReset() {
+      const btn = document.getElementById('full-reset-btn');
+      if (!state.fullResetPending) {
+        state.fullResetPending = true;
+        if (btn) btn.textContent = '[Confirm Re-Encrypt?]';
+        setTimeout(() => {
+          state.fullResetPending = false;
+          if (btn) btn.textContent = '[Re-Encrypt]';
+        }, 3000);
+        return;
+      }
+
+      state.fullResetPending = false;
+      if (btn) btn.textContent = '[Re-Encrypt]';
+      state.activeModuleId = QUIZ_MODULES[0].id;
+      QUIZ_MODULES.forEach((mod) => {
+        state.moduleIndex[mod.id] = 0;
+        state.moduleSolved[mod.id] = {};
+        state.moduleWrongPicks[mod.id] = {};
+        state.moduleLastWrong[mod.id] = {};
+        state.moduleWrongCount[mod.id] = 0;
+      });
+      state.completedModules = {};
+      state.quizCompleted = false;
+      state.readiness = { printer: false, solder: false, xbox: false };
+      state.missionUnlocked = false;
+      state.checkedParts = {};
+      state.completedInterim = {};
+      state.announcedMilestones = {};
+
+      try {
+        localStorage.removeItem(STORAGE_KEYS.PARTS);
+        localStorage.removeItem(STORAGE_KEYS.UNLOCKED);
+        localStorage.removeItem(STORAGE_KEYS.QUIZ);
+        localStorage.removeItem(STORAGE_KEYS.INTERIM);
+      } catch (err) {
+        console.warn('Could not clear localStorage.', err);
+      }
+
+      renderModuleSelector();
+      renderQuizQuestion();
+      renderPartsList();
+      updateProgress();
+      syncReadinessUI();
+      renderShipments();
+      renderLocalScramble();
+      renderInterimOps();
+      renderArchiveQuizLinks();
+      navigateTo(1);
+    }
+
+    /**
+     * Display Tactical Clearance Unlocked / Milestone HUD Toast
+     */
+    function showClearanceBanner(rank, title, message, tone = 'emerald') {
+      const toast = document.getElementById('clearance-toast');
+      const iconWrap = document.getElementById('toast-icon-wrap');
+      const rankEl = document.getElementById('toast-rank');
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-msg');
+      if (!toast) return;
+
+      const styles = {
+        emerald: {
+          border: 'border-emerald-400/50 shadow-[0_0_35px_rgba(16,185,129,0.28)]',
+          icon: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300',
+          rank: 'text-emerald-300',
+        },
+        cyan: {
+          border: 'border-cyan-400/50 shadow-[0_0_35px_rgba(34,211,238,0.28)]',
+          icon: 'bg-cyan-500/15 border-cyan-400/40 text-cyan-300',
+          rank: 'text-cyan-300',
+        },
+        amber: {
+          border: 'border-amber-400/50 shadow-[0_0_35px_rgba(245,158,11,0.25)]',
+          icon: 'bg-amber-500/15 border-amber-400/40 text-amber-300',
+          rank: 'text-amber-300',
+        },
+      };
+      const palette = styles[tone] || styles.emerald;
+
+      toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] w-[92vw] max-w-lg rounded-2xl bg-[#0b1220]/95 backdrop-blur-md border p-4 sm:p-5 toast-active ${palette.border}`;
+      if (iconWrap) iconWrap.className = `w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${palette.icon}`;
+      if (rankEl) {
+        rankEl.textContent = rank;
+        rankEl.className = `font-mono text-[10px] font-bold tracking-[0.18em] uppercase ${palette.rank}`;
+      }
+      if (titleEl) titleEl.textContent = title;
+      if (msgEl) msgEl.textContent = message;
+
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        dismissClearanceBanner();
+      }, 5200);
+    }
+
+    function dismissClearanceBanner() {
+      const toast = document.getElementById('clearance-toast');
+      if (toast) toast.classList.add('hidden');
+      if (state.toastTimer) {
+        clearTimeout(state.toastTimer);
+        state.toastTimer = null;
+      }
+    }
+
+    /**
+     * Handle Quiz Option Selection within the Active Volume
+     * - Wrong answer: logs wrong attempt, marks ONLY that option wrong, shows a specific
+     *   explanation of why THAT answer is wrong, and does NOT reveal the right answer yet.
+     * - Right answer: marks cipher solved, displays the declassified brief, and unlocks Next.
+     */
+    function selectQuizOption(idx) {
+      const mod = getActiveModule();
+      const qIdx = state.moduleIndex[mod.id] || 0;
+      const q = mod.questions[qIdx];
+
+      if (!state.moduleSolved[mod.id]) state.moduleSolved[mod.id] = {};
+      if (!state.moduleWrongPicks[mod.id]) state.moduleWrongPicks[mod.id] = {};
+      if (!state.moduleLastWrong[mod.id]) state.moduleLastWrong[mod.id] = {};
+
+      // Ignore clicks if already solved
+      if (state.moduleSolved[mod.id][qIdx]) return;
+
+      const wrongArr = state.moduleWrongPicks[mod.id][qIdx] || [];
+      const wasModComplete = !!state.completedModules[mod.id];
+
+      if (idx === q.correct) {
+        state.moduleSolved[mod.id][qIdx] = true;
+        delete state.moduleLastWrong[mod.id][qIdx];
+
+        const stats = getModuleStats(mod);
+        if (stats.solvedCount === stats.total) {
+          state.completedModules[mod.id] = true;
+        }
+        const totals = getAcademyTotals();
+        if (totals.modulesCleared === QUIZ_MODULES.length) {
+          state.quizCompleted = true;
+        }
+
+        saveQuizState();
+        renderModuleSelector();
+        renderQuizQuestion();
+        renderArchiveQuizLinks();
+        checkUnlockReady();
+
+        // Trigger creative Clearance Unlocked notifications on module milestones
+        const midKey = `${mod.id}_mid`;
+
+        if (stats.solvedCount === 5 && !state.announcedMilestones[midKey]) {
+          state.announcedMilestones[midKey] = true;
+          showClearanceBanner(
+            `${mod.code} // HALFWAY VERIFIED`,
+            `${mod.shortTitle}: 5 / 10 Ciphers Cracked`,
+            `Sharp instincts, Operative! Keep pushing through ${mod.title} to earn your ${mod.rankBadge} wing.`,
+            'amber'
+          );
+        } else if (stats.solvedCount === stats.total && !wasModComplete) {
+          const errorSummary = stats.wrongCount === 0 ? 'FLAWLESS 0-ERROR RUN!' : `${stats.wrongCount} wrong ${stats.wrongCount === 1 ? 'attempt' : 'attempts'} logged.`;
+          if (totals.modulesCleared === QUIZ_MODULES.length) {
+            showClearanceBanner(
+              'ACADEMY MASTERED // 40 OF 40 CIPHERS',
+              'ALL 4 VOLUMES PASSED — LAB GATE OPEN!',
+              `Legendary! All 4 classified volumes cleared (${errorSummary}). Arm your 3 Field Equipment Switches below to declassify your mission!`,
+              'emerald'
+            );
+          } else {
+            const remainingMods = QUIZ_MODULES.length - totals.modulesCleared;
+            showClearanceBanner(
+              `WING EARNED // ${mod.rankBadge}`,
+              `${mod.code} Passed (${errorSummary})`,
+              `${totals.modulesCleared} / ${QUIZ_MODULES.length} Readiness Evaluation volumes cleared. Complete the remaining ${remainingMods} ${remainingMods === 1 ? 'volume' : 'volumes'} to unlock the Field Equipment Check!`,
+              'cyan'
+            );
+          }
+        }
+      } else {
+        // Wrong answer: record specific wrong pick without revealing the correct option
+        if (!wrongArr.includes(idx)) {
+          wrongArr.push(idx);
+          state.moduleWrongPicks[mod.id][qIdx] = wrongArr;
+          state.moduleWrongCount[mod.id] = (state.moduleWrongCount[mod.id] || 0) + 1;
+        }
+        state.moduleLastWrong[mod.id][qIdx] = idx;
+
+        saveQuizState();
+        renderModuleSelector();
+        renderQuizQuestion();
+        renderArchiveQuizLinks();
+      }
+    }
+
+    /**
+     * Render Current Quiz Question, Right/Wrong Counters, Clearance Badge & Feedback
+     */
+    function renderQuizQuestion() {
+      const mod = getActiveModule();
+      const qIdx = state.moduleIndex[mod.id] || 0;
+      const q = mod.questions[qIdx];
+      const stats = getModuleStats(mod);
+      const totals = getAcademyTotals();
+
+      const progressLabel = document.getElementById('quiz-progress-label');
+      const rightLabel = document.getElementById('quiz-right-label');
+      const wrongLabel = document.getElementById('quiz-wrong-label');
+      const academyLabel = document.getElementById('academy-total-label');
+      const progressBar = document.getElementById('quiz-progress-bar');
+
+      if (progressLabel) progressLabel.textContent = `${mod.code} (${mod.shortTitle.toUpperCase()}): ${stats.solvedCount} / ${stats.total} SOLVED`;
+      if (rightLabel) rightLabel.textContent = `✓ RIGHT: ${stats.solvedCount}`;
+      if (wrongLabel) wrongLabel.textContent = `✗ WRONG: ${stats.wrongCount}`;
+      if (academyLabel) academyLabel.textContent = `ACADEMY: ${totals.totalSolved} / ${totals.totalQuestions}`;
+      if (progressBar) progressBar.style.width = `${Math.round((stats.solvedCount / stats.total) * 100)}%`;
+
+      const badge = document.getElementById('clearance-badge');
+      if (badge) {
+        if (totals.modulesCleared === QUIZ_MODULES.length) {
+          badge.textContent = 'CHIEF FLIGHT OPS';
+          badge.className = 'stamp-declassified font-mono text-xs font-bold px-3 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/60';
+        } else if (totals.modulesCleared >= 1) {
+          badge.textContent = `CLEARANCE LVL ${totals.modulesCleared}`;
+          badge.className = 'stamp-declassified font-mono text-xs font-bold px-3 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+        } else if (totals.totalSolved >= 4) {
+          badge.textContent = 'EVALUATING';
+          badge.className = 'font-mono text-xs font-bold px-3 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/40 tracking-wider';
+        } else {
+          badge.textContent = 'TOP SECRET';
+          badge.className = 'stamp-secret font-mono text-xs font-bold px-3 py-1 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40';
+        }
+      }
+
+      const qTag = document.getElementById('quiz-question-tag');
+      const qText = document.getElementById('quiz-question-text');
+      const statusBadge = document.getElementById('quiz-status-badge');
+      const optionsEl = document.getElementById('quiz-options');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (qTag) qTag.textContent = q.tag;
+      if (qText) qText.textContent = q.question;
+
+      const isSolved = !!(state.moduleSolved[mod.id] && state.moduleSolved[mod.id][qIdx]);
+      const wrongPicks = (state.moduleWrongPicks[mod.id] && state.moduleWrongPicks[mod.id][qIdx]) || [];
+      const lastWrongIdx = state.moduleLastWrong[mod.id] ? state.moduleLastWrong[mod.id][qIdx] : undefined;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (optionsEl) {
+        optionsEl.innerHTML = q.options
+          .map((optText, idx) => {
+            let classes = 'bg-slate-900/80 hover:bg-slate-800/90 border-slate-700/80 cursor-pointer';
+            let letterClasses = 'bg-slate-800 text-slate-300';
+            let disabledAttr = '';
+
+            if (isSolved) {
+              if (idx === q.correct) {
+                classes = 'bg-emerald-500/15 border-emerald-500 cursor-default';
+                letterClasses = 'bg-emerald-500/30 text-emerald-200';
+              } else if (wrongPicks.includes(idx)) {
+                classes = 'bg-rose-500/10 border-rose-500/40 opacity-55 cursor-default';
+                letterClasses = 'bg-rose-500/20 text-rose-300';
+              } else {
+                classes = 'bg-slate-900/40 border-slate-800/70 opacity-50 cursor-default';
+              }
+              disabledAttr = 'disabled';
+            } else if (wrongPicks.includes(idx)) {
+              classes = 'bg-rose-500/15 border-rose-500/70 opacity-80 cursor-pointer';
+              letterClasses = 'bg-rose-500/30 text-rose-200';
+            }
+
+            return `
+              <button onclick="selectQuizOption(${idx})" ${disabledAttr} class="w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-start gap-3 ${classes}">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded mt-0.5 shrink-0 ${letterClasses}">${letters[idx]}</span>
+                <span class="text-sm sm:text-base text-slate-200">${optText}</span>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      if (isSolved) {
+        if (statusBadge) {
+          statusBadge.textContent = 'CIPHER VERIFIED ✓';
+          statusBadge.className = 'font-mono text-xs font-bold text-emerald-400';
+        }
+        if (feedbackEl) {
+          feedbackEl.className = 'rounded-xl p-4 sm:p-5 text-sm leading-relaxed border space-y-2 bg-emerald-500/10 border-emerald-500/40 text-emerald-100';
+          feedbackEl.innerHTML = `
+            <div class="font-mono text-xs font-bold tracking-wider uppercase text-emerald-300">
+              ✓ ACCESS GRANTED // ${mod.code} DECLASSIFIED BRIEF
+            </div>
+            <p class="text-slate-200 leading-relaxed">${q.brief}</p>
+          `;
+        }
+        if (nextBtn) {
+          nextBtn.classList.remove('hidden');
+          if (qIdx === stats.total - 1) {
+            const nextUnfinished = QUIZ_MODULES.find((m) => m.id !== mod.id && !getModuleStats(m).isComplete);
+            if (nextUnfinished) {
+              nextBtn.textContent = `Continue to ${nextUnfinished.code}: ${nextUnfinished.shortTitle} →`;
+            } else {
+              nextBtn.textContent = 'Proceed to Field Equipment Check ↓';
+            }
+          } else {
+            nextBtn.textContent = 'Next Cipher →';
+          }
+        }
+      } else if (lastWrongIdx !== undefined) {
+        const specificReason = (q.wrongReasons && q.wrongReasons[lastWrongIdx])
+          ? q.wrongReasons[lastWrongIdx]
+          : 'That hypothesis does not match the governing flight physics—analyze the remaining options and try again.';
+        if (statusBadge) {
+          statusBadge.textContent = `INCORRECT (${wrongPicks.length} ${wrongPicks.length === 1 ? 'ERR' : 'ERRS'}) — RETRY`;
+          statusBadge.className = 'font-mono text-xs font-bold text-rose-400';
+        }
+        if (feedbackEl) {
+          feedbackEl.className = 'rounded-xl p-4 sm:p-5 text-sm leading-relaxed border space-y-2 bg-rose-500/10 border-rose-500/45 text-rose-100';
+          feedbackEl.innerHTML = `
+            <div class="font-mono text-xs font-bold tracking-wider uppercase text-rose-300">
+              ✗ OPTION ${letters[lastWrongIdx]} REJECTED // ANALYZE &amp; RETRY
+            </div>
+            <p class="text-slate-200 leading-relaxed">${specificReason}</p>
+            <p class="font-mono text-[11px] text-amber-300 pt-1">&gt; THE CORRECT ANSWER REMAINS CLASSIFIED — SELECT ANOTHER OPTION TO PROVE READINESS.</p>
+          `;
+        }
+        if (nextBtn) nextBtn.classList.add('hidden');
+      } else {
+        if (statusBadge) {
+          statusBadge.textContent = 'AWAITING INPUT';
+          statusBadge.className = 'font-mono text-xs text-amber-400';
+        }
+        if (feedbackEl) feedbackEl.classList.add('hidden');
+        if (nextBtn) nextBtn.classList.add('hidden');
+      }
+
+      if (prevBtn) {
+        prevBtn.disabled = qIdx === 0;
+      }
+
+      const readinessPanel = document.getElementById('readiness-panel');
+      if (readinessPanel) {
+        if (state.quizCompleted) {
+          readinessPanel.classList.remove('hidden');
+        } else {
+          readinessPanel.classList.add('hidden');
+        }
+      }
+    }
+
+    function prevQuizQuestion() {
+      const mod = getActiveModule();
+      const qIdx = state.moduleIndex[mod.id] || 0;
+      if (qIdx > 0) {
+        state.moduleIndex[mod.id] = qIdx - 1;
+        saveQuizState();
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuizQuestion() {
+      const mod = getActiveModule();
+      const qIdx = state.moduleIndex[mod.id] || 0;
+      if (qIdx < mod.questions.length - 1) {
+        state.moduleIndex[mod.id] = qIdx + 1;
+        saveQuizState();
+        renderQuizQuestion();
+      } else {
+        const stats = getModuleStats(mod);
+        if (stats.solvedCount === stats.total) {
+          state.completedModules[mod.id] = true;
+        }
+        const totals = getAcademyTotals();
+        if (totals.modulesCleared === QUIZ_MODULES.length) {
+          state.quizCompleted = true;
+        }
+        saveQuizState();
+
+        const nextUnfinished = QUIZ_MODULES.find((m) => m.id !== mod.id && !getModuleStats(m).isComplete);
+        if (nextUnfinished) {
+          selectQuizModule(nextUnfinished.id);
+          const quizCard = document.getElementById('quiz-card');
+          if (quizCard) {
+            quizCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else {
+          renderModuleSelector();
+          renderQuizQuestion();
+          renderArchiveQuizLinks();
+          const panel = document.getElementById('readiness-panel');
+          if (panel) {
+            panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+    }
+
+    /**
+     * Navigate smoothly between unlocked screens with URL hash sync
+     */
+    function navigateTo(screenNum, updateHash = true) {
+      if ((screenNum === 3 || screenNum === 4) && !state.missionUnlocked) {
+        screenNum = 1;
+      }
+
       state.currentScreen = screenNum;
-      document.querySelectorAll('.screen').forEach((el) => el.classList.remove('active'));
+
+      document.querySelectorAll('.screen').forEach((el) => {
+        el.classList.remove('active');
+      });
+
       const target = document.getElementById(`screen-${screenNum}`);
-      if (target) target.classList.add('active');
+      if (target) {
+        target.classList.add('active');
+      }
+
+      if (updateHash && SCREEN_HASHES[screenNum]) {
+        try {
+          if (window.location.hash !== SCREEN_HASHES[screenNum]) {
+            window.history.pushState(null, '', SCREEN_HASHES[screenNum]);
+          }
+        } catch (err) {
+          // Ignore pushState restrictions in sandboxed environments
+        }
+      }
 
       updateNavUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    /**
+     * Update Top Navigation Bar & Status Indicator
+     */
     function updateNavUI() {
-      // Update top status dot & title once declassified
       const dotPing = document.getElementById('nav-dot-ping');
       const dotCore = document.getElementById('nav-dot-core');
-      const navTitle = document.getElementById('nav-title');
       const statusPill = document.getElementById('nav-status-pill');
 
       if (state.missionUnlocked) {
         if (dotPing) dotPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
         if (dotCore) dotCore.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400';
-        if (navTitle) navTitle.innerHTML = 'PROJECT FLIX // <span class="text-cyan-400">MK-S3</span>';
         if (statusPill) {
-          statusPill.textContent = 'OPEN';
+          statusPill.textContent = 'DECLASSIFIED';
           statusPill.className = 'sm:hidden font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
         }
       } else {
         if (dotPing) dotPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75';
         if (dotCore) dotCore.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500';
-        if (navTitle) navTitle.innerHTML = 'DIRECTIVE: <span class="text-cyan-400">MK-S3</span>';
         if (statusPill) {
           statusPill.textContent = 'LOCKED';
           statusPill.className = 'sm:hidden font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40';
@@ -1152,6 +2802,7 @@
 
         const isLocked = (i === 3 || i === 4) && !state.missionUnlocked;
         const isActive = state.currentScreen === i;
+
         btn.disabled = isLocked;
 
         if (isActive) {
@@ -1165,190 +2816,23 @@
     }
 
     /**
-     * Screen 2: Progressive 10-Step Quiz Logic
-     */
-    function saveQuizState() {
-      try {
-        localStorage.setItem(
-          STORAGE_KEYS.QUIZ,
-          JSON.stringify({
-            quizIndex: state.quizIndex,
-            quizAnswers: state.quizAnswers,
-            quizCompleted: state.quizCompleted,
-          })
-        );
-      } catch (err) {
-        console.warn('Could not persist quiz state.', err);
-      }
-    }
-
-    function handleQuizReset() {
-      const btn = document.getElementById('quiz-reset-btn');
-      if (!state.quizResetConfirmPending) {
-        state.quizResetConfirmPending = true;
-        btn.textContent = 'Confirm?';
-        btn.className = 'font-mono text-[11px] px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/50 transition-colors cursor-pointer';
-        setTimeout(() => {
-          if (state.quizResetConfirmPending) {
-            state.quizResetConfirmPending = false;
-            btn.textContent = 'Reset';
-            btn.className = 'font-mono text-[11px] px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition-colors cursor-pointer';
-          }
-        }, 3000);
-        return;
-      }
-
-      state.quizResetConfirmPending = false;
-      state.quizIndex = 0;
-      state.quizAnswers = {};
-      state.quizCompleted = false;
-      saveQuizState();
-      btn.textContent = 'Reset';
-      btn.className = 'font-mono text-[11px] px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition-colors cursor-pointer';
-      renderQuizQuestion();
-      syncReadinessUI();
-    }
-
-    function renderQuizQuestion() {
-      const q = QUIZ_DATA[state.quizIndex];
-      const total = QUIZ_DATA.length;
-      const answeredCount = Object.keys(state.quizAnswers).length;
-      const correctCount = Object.entries(state.quizAnswers).filter(
-        ([idx, ans]) => QUIZ_DATA[Number(idx)] && QUIZ_DATA[Number(idx)].correct === ans
-      ).length;
-
-      document.getElementById('quiz-progress-label').textContent = `DECRYPTION PROGRESS: ${answeredCount} / ${total}`;
-      document.getElementById('quiz-score-label').textContent = `VERIFIED: ${correctCount} / ${answeredCount}`;
-      document.getElementById('quiz-progress-bar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
-
-      const badge = document.getElementById('clearance-badge');
-      if (state.quizIndex <= 3) {
-        badge.textContent = 'TOP SECRET';
-        badge.className = 'stamp-secret font-mono text-xs font-bold px-3 py-1 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40';
-      } else if (state.quizIndex <= 6) {
-        badge.textContent = 'DECRYPTING';
-        badge.className = 'stamp-secret font-mono text-xs font-bold px-3 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/40';
-      } else {
-        badge.textContent = 'SIGNAL CLEAR';
-        badge.className = 'stamp-declassified font-mono text-xs font-bold px-3 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
-      }
-
-      document.getElementById('quiz-question-tag').textContent = q.tag;
-      document.getElementById('quiz-question-text').textContent = q.question;
-
-      const selectedIdx = state.quizAnswers[state.quizIndex];
-      const hasAnswered = selectedIdx !== undefined;
-      const letters = ['A', 'B', 'C', 'D'];
-
-      document.getElementById('quiz-options').innerHTML = q.options
-        .map((optText, idx) => {
-          let classes = 'bg-slate-900/80 hover:bg-slate-800/90 border-slate-700/80';
-          let letterClasses = 'bg-slate-800 text-slate-300';
-
-          if (hasAnswered) {
-            if (idx === q.correct) {
-              classes = 'bg-emerald-500/15 border-emerald-500';
-              letterClasses = 'bg-emerald-500/30 text-emerald-200';
-            } else if (idx === selectedIdx && idx !== q.correct) {
-              classes = 'bg-rose-500/15 border-rose-500';
-              letterClasses = 'bg-rose-500/30 text-rose-200';
-            } else {
-              classes = 'bg-slate-900/40 border-slate-800/70 opacity-60';
-            }
-          }
-
-          return `
-            <button onclick="selectQuizOption(${idx})" class="w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-start gap-3 cursor-pointer ${classes}">
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded mt-0.5 shrink-0 ${letterClasses}">${letters[idx]}</span>
-              <span class="text-sm sm:text-base text-slate-200">${optText}</span>
-            </button>
-          `;
-        })
-        .join('');
-
-      const statusBadge = document.getElementById('quiz-status-badge');
-      const feedbackEl = document.getElementById('quiz-feedback');
-      const prevBtn = document.getElementById('quiz-prev-btn');
-      const nextBtn = document.getElementById('quiz-next-btn');
-
-      if (hasAnswered) {
-        const isCorrect = selectedIdx === q.correct;
-        statusBadge.textContent = isCorrect ? 'VERIFIED ✓' : 'LOGGED // REVIEW';
-        statusBadge.className = isCorrect
-          ? 'font-mono text-xs font-bold text-emerald-400'
-          : 'font-mono text-xs font-bold text-amber-400';
-
-        feedbackEl.className = isCorrect
-          ? 'rounded-xl p-4 sm:p-5 text-sm leading-relaxed border space-y-2 bg-emerald-500/10 border-emerald-500/40 text-emerald-100'
-          : 'rounded-xl p-4 sm:p-5 text-sm leading-relaxed border space-y-2 bg-amber-500/10 border-amber-500/40 text-amber-100';
-
-        feedbackEl.innerHTML = `
-          <div class="font-mono text-xs font-bold tracking-wider uppercase ${isCorrect ? 'text-emerald-300' : 'text-amber-300'}">
-            ${isCorrect ? '✓ VERIFIED' : '✗ REVIEW — CORRECT ANSWER HIGHLIGHTED'} // MECH-ENG BRIEF
-          </div>
-          <p class="text-slate-200 leading-relaxed">${q.brief}</p>
-        `;
-
-        nextBtn.classList.remove('hidden');
-        nextBtn.textContent =
-          state.quizIndex === total - 1
-            ? 'Proceed to Lab Readiness ↓'
-            : 'Next Cipher →';
-      } else {
-        statusBadge.textContent = 'AWAITING INPUT';
-        statusBadge.className = 'font-mono text-xs text-amber-400';
-        feedbackEl.classList.add('hidden');
-        nextBtn.classList.add('hidden');
-      }
-
-      prevBtn.disabled = state.quizIndex === 0;
-
-      const readinessPanel = document.getElementById('readiness-panel');
-      if (state.quizCompleted) {
-        readinessPanel.classList.remove('hidden');
-      } else {
-        readinessPanel.classList.add('hidden');
-      }
-    }
-
-    function selectQuizOption(idx) {
-      state.quizAnswers[state.quizIndex] = idx;
-      if (state.quizIndex === QUIZ_DATA.length - 1) {
-        state.quizCompleted = true;
-      }
-      saveQuizState();
-      renderQuizQuestion();
-      checkUnlockReady();
-    }
-
-    function prevQuizQuestion() {
-      if (state.quizIndex > 0) {
-        state.quizIndex--;
-        saveQuizState();
-        renderQuizQuestion();
-      }
-    }
-
-    function nextQuizQuestion() {
-      if (state.quizIndex < QUIZ_DATA.length - 1) {
-        state.quizIndex++;
-        saveQuizState();
-        renderQuizQuestion();
-      } else {
-        state.quizCompleted = true;
-        saveQuizState();
-        renderQuizQuestion();
-        document.getElementById('readiness-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-
-    /**
-     * Hardware Readiness Switches & Mission Unlock
+     * Toggle Lab Readiness Switch
      */
     function toggleReadiness(key) {
       state.readiness[key] = !state.readiness[key];
       syncReadinessUI();
       checkUnlockReady();
+
+      const allArmed = state.readiness.printer && state.readiness.solder && state.readiness.xbox;
+      if (allArmed && state.quizCompleted && !state.announcedMilestones.labArmed) {
+        state.announcedMilestones.labArmed = true;
+        showClearanceBanner(
+          'FINAL AUTHORIZATION // LAB GEAR ARMED',
+          'All Systems Green — Ready to Declassify!',
+          '3D printer, soldering station, and Xbox controller confirmed. Hit "Declassify MK-S3 Dossier" to reveal your mission.',
+          'emerald'
+        );
+      }
     }
 
     function syncReadinessUI() {
@@ -1358,6 +2842,7 @@
       keys.forEach((key) => {
         const isArmed = state.readiness[key];
         if (isArmed) armedCount++;
+
         const btn = document.getElementById(`toggle-${key}`);
         if (!btn) return;
         const pill = btn.querySelector('.toggle-pill');
@@ -1387,23 +2872,29 @@
     function checkUnlockReady() {
       const allArmed = state.readiness.printer && state.readiness.solder && state.readiness.xbox;
       const ready = state.quizCompleted && allArmed;
+
       const btn = document.getElementById('unlock-btn');
       const btnText = document.getElementById('unlock-btn-text');
       const hint = document.getElementById('unlock-hint');
+
       if (!btn) return;
 
       if (ready) {
         btn.disabled = false;
         btn.className = 'w-full sm:w-auto py-3.5 px-7 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all duration-300 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.4)] cursor-pointer';
-        btnText.textContent = 'Declassify & Reveal Mission';
-        hint.textContent = 'ALL SYSTEMS GREEN // CLEARANCE GRANTED';
-        hint.className = 'font-mono text-xs text-emerald-400';
+        if (btnText) btnText.textContent = 'Declassify MK-S3 Dossier';
+        if (hint) {
+          hint.textContent = 'ALL SYSTEMS GREEN // CLEARANCE GRANTED';
+          hint.className = 'font-mono text-xs text-emerald-400';
+        }
       } else {
         btn.disabled = true;
         btn.className = 'w-full sm:w-auto py-3.5 px-7 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all duration-300 bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed';
-        btnText.textContent = 'Arm All 3 Switches to Decrypt';
-        hint.textContent = 'ARM ALL 3 SWITCHES TO DECLASSIFY DOSSIER';
-        hint.className = 'font-mono text-xs text-slate-400';
+        if (btnText) btnText.textContent = 'Arm All 3 Switches to Decrypt';
+        if (hint) {
+          hint.textContent = 'ARM ALL 3 SWITCHES TO DECLASSIFY DOSSIER';
+          hint.className = 'font-mono text-xs text-slate-400';
+        }
       }
     }
 
@@ -1415,10 +2906,16 @@
         console.warn('Could not persist unlock state.', err);
       }
       navigateTo(3);
+      showClearanceBanner(
+        'TOP SECRET // DOSSIER DECLASSIFIED',
+        'Congratulations, Chief Engineer!',
+        'Clearance Level MAX granted. Welcome to PROJECT FLIX // MK-S3 — happy birthday, let\'s build an autonomous drone.',
+        'emerald'
+      );
     }
 
     /**
-     * Screen 4: Parts Checklist, Progress & Launch Gate
+     * Render Interactive 17-Item Hardware & Build Checklist
      */
     function renderPartsList() {
       const container = document.getElementById('parts-list');
@@ -1430,9 +2927,11 @@
         let badgeHtml = '';
         if (part.badge) {
           let badgeColor = 'bg-amber-500/15 text-amber-300 border-amber-500/40';
-          if (part.badge === 'OPTIONAL') badgeColor = 'bg-slate-800 text-slate-300 border-slate-700';
-          else if (part.badge === 'UNI 3D PRINT') badgeColor = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
-          else if (part.badge === 'DUAL-CORE S3' || part.badge === 'SPI BUS') badgeColor = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35';
+          if (part.badge === '3D PRINTED') {
+            badgeColor = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+          } else if (part.badge === 'TO SCRAMBLE') {
+            badgeColor = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40';
+          }
           badgeHtml = `<span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded border ${badgeColor}">${part.badge}</span>`;
         }
 
@@ -1455,7 +2954,7 @@
             class="group rounded-2xl border p-4 sm:p-5 transition-all duration-200 cursor-pointer select-none ${
               isChecked
                 ? 'bg-emerald-500/5 border-emerald-500/40'
-                : 'bg-[#0e1420]/95 hover:bg-[#141c2c] border-slate-800 hover:border-slate-700'
+                : 'bg-[#0e1420]/95 hover:bg-[#141d2e]/95 border-slate-800 hover:border-slate-700'
             }"
           >
             <div class="flex items-start gap-4">
@@ -1473,7 +2972,9 @@
 
               <div class="flex-1 min-w-0 space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="font-bold text-base sm:text-lg transition-colors ${isChecked ? 'text-slate-400 line-through' : 'text-white'}">
+                  <h3 class="font-bold text-base sm:text-lg transition-colors ${
+                    isChecked ? 'text-slate-400 line-through' : 'text-white'
+                  }">
                     ${part.name}
                   </h3>
                   <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
@@ -1498,6 +2999,9 @@
       }).join('');
     }
 
+    /**
+     * Toggle Checked State for a Part & Persist to localStorage
+     */
     function togglePart(partId) {
       state.checkedParts[partId] = !state.checkedParts[partId];
       try {
@@ -1507,27 +3011,63 @@
       }
       renderPartsList();
       updateProgress();
+      renderShipments();
+      renderLocalScramble();
+
+      const total = PARTS_DATA.length;
+      const checkedCount = PARTS_DATA.filter((p) => state.checkedParts[p.id]).length;
+      if (checkedCount === Math.ceil(total / 2) && !state.announcedMilestones.halfParts) {
+        state.announcedMilestones.halfParts = true;
+        showClearanceBanner(
+          'LOGISTICS MILESTONE // 50%+ READY',
+          'Half the MK-S3 Manifest Cleared!',
+          'Bench inventory is stacking up fast. Keep checking off parts as the supply drop arrives.',
+          'cyan'
+        );
+      } else if (checkedCount === total && !state.announcedMilestones.allParts) {
+        state.announcedMilestones.allParts = true;
+        showClearanceBanner(
+          'FULL MANIFEST CLEARED // BUILD AUTHORIZED',
+          '17 / 17 Parts Verified — Launch Gate Open!',
+          'Every single component is accounted for. Hit "Start Constructing on GitHub" to initiate build launch!',
+          'emerald'
+        );
+      }
     }
 
+    /**
+     * Update Hardware Readiness Progress Bar & Authorize Build Launch Gate
+     */
     function updateProgress() {
       const total = PARTS_DATA.length;
       const checkedCount = PARTS_DATA.filter((p) => state.checkedParts[p.id]).length;
       const remaining = total - checkedCount;
       const percent = Math.round((checkedCount / total) * 100);
 
-      document.getElementById('progress-label').textContent = `${checkedCount} / ${total} Parts Ready — ${percent}%`;
-      document.getElementById('progress-bar').style.width = `${percent}%`;
+      const label = document.getElementById('progress-label');
+      const bar = document.getElementById('progress-bar');
+
+      if (label) {
+        label.textContent = `${checkedCount} / ${total} Parts Ready — ${percent}%`;
+      }
+      if (bar) {
+        bar.style.width = `${percent}%`;
+      }
 
       const panel = document.getElementById('launch-panel');
       const dot = document.getElementById('launch-status-dot');
       const statusText = document.getElementById('launch-status-text');
       const launchBtn = document.getElementById('launch-github-btn');
 
+      if (!panel || !launchBtn) return;
+
       if (checkedCount === total) {
         panel.className = 'rounded-2xl bg-gradient-to-r from-emerald-500/10 via-[#0e1420] to-cyan-500/10 border border-emerald-400/50 shadow-[0_0_30px_rgba(16,185,129,0.15)] p-6 transition-all duration-300';
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
-        statusText.textContent = 'ALL SYSTEMS VERIFIED — READY FOR BUILD';
-        statusText.className = 'font-mono text-xs font-bold text-emerald-400';
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+        if (statusText) {
+          statusText.textContent = 'ALL SYSTEMS VERIFIED — READY FOR BUILD';
+          statusText.className = 'font-mono text-xs font-bold text-emerald-400';
+        }
         launchBtn.disabled = false;
         launchBtn.className = 'w-full md:w-auto px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all duration-300 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.4)] cursor-pointer';
         launchBtn.innerHTML = `
@@ -1538,9 +3078,11 @@
         `;
       } else {
         panel.className = 'rounded-2xl bg-[#0e1420]/95 border border-slate-800 p-6 transition-all duration-300';
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-600';
-        statusText.textContent = `LOCKED — ${remaining} ${remaining === 1 ? 'PART' : 'PARTS'} REMAINING TO AUTHORIZE BUILD LAUNCH`;
-        statusText.className = 'font-mono text-xs text-amber-400';
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-600';
+        if (statusText) {
+          statusText.textContent = `LOCKED — ${remaining} ${remaining === 1 ? 'PART' : 'PARTS'} REMAINING TO AUTHORIZE BUILD LAUNCH`;
+          statusText.className = 'font-mono text-xs text-amber-400';
+        }
         launchBtn.disabled = true;
         launchBtn.className = 'w-full md:w-auto px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all duration-300 bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed';
         launchBtn.innerHTML = `
@@ -1553,13 +3095,208 @@
     }
 
     /**
-     * Approaching Drone Animation & GitHub Launch
+     * Render Incoming Shipment Manifest (Dynamically omits checked parts)
+     */
+    function renderShipments() {
+      const strip = document.getElementById('shipments-strip');
+      const countLabel = document.getElementById('shipments-count-label');
+      if (!strip) return;
+
+      const remaining = (MISSION_CONFIG.shipments || []).filter(
+        (entry) => !state.checkedParts[entry.partId]
+      );
+
+      if (countLabel) {
+        countLabel.textContent =
+          remaining.length === 0
+            ? 'INCOMING SUPPLY DROP // ALL ITEMS RECEIVED ✓'
+            : `INCOMING SUPPLY DROP // AWAITING DELIVERY (${remaining.length} ${remaining.length === 1 ? 'ITEM' : 'ITEMS'})`;
+        countLabel.className =
+          remaining.length === 0
+            ? 'font-mono text-xs uppercase tracking-widest text-emerald-400'
+            : 'font-mono text-xs uppercase tracking-widest text-amber-400';
+      }
+
+      if (remaining.length === 0) {
+        strip.innerHTML = `
+          <div class="col-span-full rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-4 text-center font-mono text-xs text-emerald-300 font-bold">
+            ✓ ALL INCOMING SUPPLY DROP COMPONENTS CHECKED OFF &amp; VERIFIED ON BENCH
+          </div>
+        `;
+        return;
+      }
+
+      strip.innerHTML = remaining
+        .map(
+          (entry) => `
+            <div class="rounded-xl bg-[#070a10] border border-amber-500/25 p-3.5 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs sm:text-sm font-semibold text-white leading-snug">${entry.item}</span>
+                <span class="font-mono text-[11px] font-bold text-cyan-300 shrink-0">${entry.qty}</span>
+              </div>
+              <span class="self-start font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35">
+                ${entry.status}
+              </span>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    /**
+     * Render Remaining Components Box (Dynamically omits checked parts)
+     */
+    function renderLocalScramble() {
+      const container = document.getElementById('local-scramble-list');
+      const countBadge = document.getElementById('local-scramble-count');
+      if (!container) return;
+
+      const remaining = (MISSION_CONFIG.localScramble || []).filter(
+        (entry) => !state.checkedParts[entry.partId]
+      );
+
+      if (countBadge) {
+        countBadge.textContent =
+          remaining.length === 0
+            ? 'ALL SOURCED ✓'
+            : `${remaining.length} REMAINING ${remaining.length === 1 ? 'ITEM' : 'ITEMS'}`;
+        countBadge.className =
+          remaining.length === 0
+            ? 'font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
+            : 'font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30';
+      }
+
+      if (remaining.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full rounded-lg bg-emerald-500/10 border border-emerald-500/35 p-4 text-center font-mono text-xs text-emerald-300 font-bold">
+            ✓ ALL LOCAL, BENCH &amp; 3D-PRINTED COMPONENTS SOURCED &amp; READY
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = remaining
+        .map((entry) => {
+          let tagClass = 'bg-slate-800 text-slate-300 border-slate-700';
+          if (entry.source === 'UNI 3D PRINTER') {
+            tagClass = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+          } else if (entry.source === 'ALREADY OWNED') {
+            tagClass = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35';
+          }
+          return `
+            <div class="rounded-lg bg-[#0e1420]/90 border border-slate-800 p-3 flex flex-col justify-between gap-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs sm:text-sm font-semibold text-slate-100 leading-snug">${entry.item}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="font-mono text-[11px] text-slate-400">${entry.detail}</span>
+                <span class="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${tagClass}">${entry.source}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Render Pre-Deployment Operations ("In the Meantime" Interactive Prep Directives)
+     */
+    function renderInterimOps() {
+      const container = document.getElementById('interim-ops-list');
+      const countEl = document.getElementById('interim-ops-count');
+      if (!container) return;
+
+      const ops = MISSION_CONFIG.interimOps || [];
+      const doneCount = ops.filter((op) => state.completedInterim[op.id]).length;
+
+      if (countEl) {
+        countEl.textContent = `${doneCount} / ${ops.length} COMPLETED`;
+        countEl.className =
+          doneCount === ops.length
+            ? 'font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/50'
+            : 'font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30';
+      }
+
+      container.innerHTML = ops
+        .map((op) => {
+          const isDone = !!state.completedInterim[op.id];
+          return `
+            <div class="rounded-xl border p-4 flex flex-col justify-between gap-3 transition-all duration-200 ${
+              isDone
+                ? 'bg-emerald-500/10 border-emerald-500/40'
+                : 'bg-[#0e1420]/95 border-slate-800 hover:border-slate-700'
+            }">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-bold tracking-wider ${isDone ? 'text-emerald-300' : 'text-cyan-400'}">${op.code}</span>
+                  <button
+                    onclick="toggleInterimOp('${op.id}')"
+                    class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md border transition-all cursor-pointer ${
+                      isDone
+                        ? 'bg-emerald-400 text-slate-950 border-emerald-400'
+                        : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
+                    }"
+                  >
+                    ${isDone ? 'COMPLETE ✓' : 'MARK DONE'}
+                  </button>
+                </div>
+                <h5 class="text-sm font-bold ${isDone ? 'text-slate-400 line-through' : 'text-white'}">${op.title}</h5>
+                <p class="text-xs leading-relaxed ${isDone ? 'text-slate-500' : 'text-slate-300'}">${op.desc}</p>
+              </div>
+              <div class="pt-1">
+                <a
+                  href="${op.linkUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-cyan-300 hover:text-cyan-200 transition-colors"
+                >
+                  <span>${op.linkLabel}</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Toggle Pre-Deployment Operation Status & Celebrate Full Completion
+     */
+    function toggleInterimOp(opId) {
+      state.completedInterim[opId] = !state.completedInterim[opId];
+      try {
+        localStorage.setItem(STORAGE_KEYS.INTERIM, JSON.stringify(state.completedInterim));
+      } catch (err) {
+        console.warn('Could not persist interim ops state.', err);
+      }
+      renderInterimOps();
+
+      const ops = MISSION_CONFIG.interimOps || [];
+      const doneCount = ops.filter((op) => state.completedInterim[op.id]).length;
+      if (doneCount === ops.length && !state.announcedMilestones.allInterim) {
+        state.announcedMilestones.allInterim = true;
+        showClearanceBanner(
+          'PRE-DEPLOYMENT COMPLETE // OPS READY',
+          'Ahead of Schedule, Operative!',
+          'Simulator studied, 3D frame queued, schematics reviewed, and ground station armed. You are 100% ready for hardware touchdown.',
+          'emerald'
+        );
+      }
+    }
+
+    /**
+     * Trigger Full-Screen Approaching Drone Animation & Open Flix GitHub Repo
      */
     function triggerDroneLaunch() {
       const overlay = document.getElementById('drone-launch-overlay');
       const droneWrap = document.getElementById('approaching-drone-wrap');
       const telemetryMsg = document.getElementById('launch-telemetry-msg');
       const fallbackActions = document.getElementById('launch-fallback-actions');
+
+      if (!overlay || !droneWrap) return;
 
       state.launchTimers.forEach((t) => clearTimeout(t));
       state.launchTimers = [];
@@ -1575,7 +3312,7 @@
 
       state.launchTimers.push(
         setTimeout(() => {
-          telemetryMsg.textContent = 'PID LOOP LOCKED...';
+          telemetryMsg.textContent = 'GY-91 SPI & PID LOOP LOCKED...';
           telemetryMsg.className = 'font-mono text-sm sm:text-base font-bold text-amber-300 tracking-wider';
         }, 800)
       );
@@ -1595,78 +3332,18 @@
       );
     }
 
+    /**
+     * Close the Approaching Drone Launch Overlay
+     */
     function closeDroneLaunchOverlay() {
       state.launchTimers.forEach((t) => clearTimeout(t));
       state.launchTimers = [];
-      document.getElementById('drone-launch-overlay')?.classList.add('hidden');
+      const overlay = document.getElementById('drone-launch-overlay');
+      if (overlay) overlay.classList.add('hidden');
     }
 
     /**
-     * Complete-End Target Arrival Countdown & Shipment Strip
-     */
-    function startCountdown() {
-      const targetMs = new Date(MISSION_CONFIG.targetArrivalISO).getTime();
-      const dateLabel = document.getElementById('countdown-date-label');
-
-      if (!isNaN(targetMs) && dateLabel) {
-        const formatted = new Date(targetMs).toLocaleDateString(undefined, {
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        });
-        dateLabel.textContent = `ESTIMATED ARRIVAL WINDOW: ${formatted}`;
-      }
-
-      function tick() {
-        const diff = Math.max(0, targetMs - Date.now());
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
-
-        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-
-        const tag = document.getElementById('countdown-status-tag');
-        if (diff === 0 && tag) {
-          tag.textContent = 'ARRIVAL WINDOW REACHED';
-          tag.className = 'self-start sm:self-auto font-mono text-xs font-bold px-3 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
-        }
-      }
-
-      tick();
-      setInterval(tick, 1000);
-    }
-
-    function renderShipmentsStrip() {
-      const strip = document.getElementById('shipments-strip');
-      if (!strip) return;
-
-      strip.innerHTML = MISSION_CONFIG.shipments
-        .map((s) => {
-          let cls = 'bg-amber-500/15 text-amber-300 border-amber-500/40';
-          if (s.status === 'CLEARED FOR LAB') cls = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
-          else if (s.status === 'IN TRANSIT') cls = 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40';
-
-          return `
-            <div class="rounded-xl bg-[#070a10]/90 border border-slate-800 p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border ${cls}">${s.status}</span>
-                <span class="font-mono text-[10px] text-slate-500">${s.eta}</span>
-              </div>
-              <div class="text-xs font-semibold text-slate-200">${s.item}</div>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    /**
-     * Copy Markdown Parts List & Inline Two-Click Reset
+     * Copy formatted Markdown parts list to clipboard
      */
     function copyPartsMarkdown() {
       const lines = [
@@ -1676,17 +3353,20 @@
         ...PARTS_DATA.map((p) => {
           const mark = state.checkedParts[p.id] ? 'x' : ' ';
           let line = `- [${mark}] **${p.name} (${p.qty})**: ${p.spec}`;
+          if (p.badge) line += ` _[${p.badge}]_`;
           if (p.warning) line += `\n  - ⚠️ ${p.warning}`;
           return line;
         }),
         '',
-        '## Bench & Flight Safety',
-        '- Keep propellers OFF during initial motor spin and PID bench testing.',
-        '- Stock Flix frame fits 65 mm props; extend CAD arms for 75 mm props.',
+        '## First Flight & Safety Protocol',
+        '- Always verify motor spin and CW/CCW direction without propellers attached first.',
+        '- Confirm GY-91 SPI orientation and PID response on the bench before indoor hover tests.',
+        '- Stock Flix arms fit 65 mm props; extend arm lengths in CAD if upgrading to 75 mm blades.',
       ];
 
+      const markdown = lines.join('\n');
       const textarea = document.createElement('textarea');
-      textarea.value = lines.join('\n');
+      textarea.value = markdown;
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
@@ -1697,7 +3377,7 @@
         showCopySuccess();
       } catch (err) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textarea.value).then(showCopySuccess);
+          navigator.clipboard.writeText(markdown).then(showCopySuccess);
         }
       } finally {
         document.body.removeChild(textarea);
@@ -1714,14 +3394,17 @@
       }, 2000);
     }
 
+    /**
+     * Two-click inline reset for checklist progress
+     */
     function handleResetClick() {
       const btnText = document.getElementById('reset-btn-text');
       if (!state.resetConfirmPending) {
         state.resetConfirmPending = true;
-        btnText.textContent = 'Confirm Reset?';
+        if (btnText) btnText.textContent = 'Confirm Reset?';
         setTimeout(() => {
           state.resetConfirmPending = false;
-          btnText.textContent = 'Reset';
+          if (btnText) btnText.textContent = 'Reset';
         }, 3000);
         return;
       }
@@ -1733,11 +3416,66 @@
       } catch (err) {
         console.warn('Could not clear localStorage.', err);
       }
-      btnText.textContent = 'Reset';
+      if (btnText) btnText.textContent = 'Reset';
       renderPartsList();
       updateProgress();
+      renderShipments();
+      renderLocalScramble();
     }
 
+    /**
+     * Live Target Hardware Arrival Countdown (Bottom of Screen 4)
+     */
+    function startCountdown() {
+      const targetTime = new Date(MISSION_CONFIG.targetArrivalISO).getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+      const dateLabel = document.getElementById('countdown-date-label');
+      const statusTag = document.getElementById('countdown-status-tag');
+
+      if (dateLabel && !Number.isNaN(targetTime)) {
+        const formatted = new Date(targetTime).toLocaleString(undefined, {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        });
+        dateLabel.textContent = `TARGET ARRIVAL WINDOW: ${formatted}`;
+      }
+
+      function tick() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (Number.isNaN(diff) || diff <= 0) {
+          if (daysEl) daysEl.textContent = '00';
+          if (hoursEl) hoursEl.textContent = '00';
+          if (minsEl) minsEl.textContent = '00';
+          if (secsEl) secsEl.textContent = '00';
+          if (statusTag) {
+            statusTag.textContent = 'ARRIVAL WINDOW REACHED';
+            statusTag.className = 'self-start sm:self-auto font-mono text-xs font-bold px-3 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+          }
+          if (state.countdownInterval) clearInterval(state.countdownInterval);
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+        if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
+        if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      tick();
+      state.countdownInterval = setInterval(tick, 1000);
+    }
+
+    // Boot app
     window.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
